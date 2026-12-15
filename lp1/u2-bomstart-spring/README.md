@@ -2,7 +2,10 @@
 
 Sistema de ventas **BomStart** como aplicación web MVC: **Spring Boot 4.1**, **Thymeleaf**, **Bootstrap 5** y **MySQL**. El acceso a datos sigue el **patrón DAO** con dos implementaciones intercambiables: **JDBC** (`JdbcTemplate`, SQL escrito a mano) y **ORM** (JPA/Hibernate con Spring Data).
 
-Estado en S6: landing con Bootstrap, listado de productos desde la base de datos y ruta de verificación. El CRUD llega en S7.
+| Sesión | Qué se agregó |
+|---|---|
+| S6 | Landing con Bootstrap, listado de productos desde la base de datos y ruta `/estado`. |
+| S7 | CRUD completo de productos (registrar, editar, eliminar) con el DAO en JDBC y JPA, mensajes flash, confirmación con modal y regla de código único. |
 
 ## Requisitos
 
@@ -18,7 +21,7 @@ Estado en S6: landing con Bootstrap, listado de productos desde la base de datos
 4. Abre:
     - `http://localhost:8080/estado`: verificación de la conexión.
     - `http://localhost:8080/`: landing.
-    - `http://localhost:8080/productos`: listado.
+    - `http://localhost:8080/productos`: listado y CRUD (Nuevo, Editar, Eliminar).
 
 Hibernate crea la tabla `productos` a partir de la entidad y carga `import.sql` en cada arranque (`ddl-auto=create`).
 
@@ -53,19 +56,22 @@ src/main/java/com/upeu/bomstart/
 │   ├── ProductoDaoJdbc.java       implementación JDBC (JdbcTemplate + RowMapper)
 │   └── ProductoDaoJpa.java        implementación ORM (usa ProductoRepository)
 ├── repository/ProductoRepository.java   Spring Data JPA (consultas derivadas)
-├── services/ProductoService*.java       reglas de negocio
+├── services/
+│   ├── ProductoService*.java      reglas de negocio
+│   └── *Exception.java            ReglaNegocio y RecursoNoEncontrado
 └── controller/
     ├── HomeController.java        GET /  y  GET /estado
-    └── ProductoController.java    GET /productos
+    └── ProductoController.java    CRUD: /productos, /nuevo, /{id}/editar, /guardar, /{id}/eliminar
 src/main/resources/
 ├── application*.properties        configuración por ambientes
 ├── import.sql                     datos de prueba
-├── templates/fragments/layout.html  plantillas reutilizables (head, navbar, footer)
+├── templates/fragments/layout.html  plantillas reutilizables (head, navbar, alertas, footer)
 ├── templates/index.html           landing con Bootstrap
-├── templates/productos/listar.html  listado
-└── static/css/app.css, static/img/
+├── templates/productos/listar.html      listado + modal de eliminación
+├── templates/productos/formulario.html  registrar y editar (th:object, th:field)
+└── static/css/app.css, static/js/confirmar.js, static/img/
 ```
 
 ## Pruebas
 
-`ProductoDaoJpaTests` y `ProductoDaoJdbcTests` arrancan la aplicación con el perfil `demo` (no necesitan MySQL) y comprueban que las dos implementaciones del DAO devuelven lo mismo. En IntelliJ: clic derecho sobre `src/test/java` → **Run 'All Tests'**.
+`ProductoServiceContrato` reúne las pruebas que debe cumplir cualquier implementación del DAO (listar, contar, registrar, código repetido, editar, eliminar, no encontrado). `ProductoDaoJpaTests` y `ProductoDaoJdbcTests` las heredan, arrancan la aplicación con el perfil `demo` (no necesitan MySQL) y solo cambian `bomstart.persistencia`. Cada prueba hace rollback al terminar. En IntelliJ: clic derecho sobre `src/test/java` → **Run 'All Tests'**.

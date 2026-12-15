@@ -4,16 +4,20 @@ import com.upeu.bomstart.models.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
- * Repositorio: acceso a datos. Al extender JpaRepository, Spring Data genera en tiempo de
- * ejecución findAll, findById, save, deleteById, count... sin escribir SQL.
+ * Repositorio de Spring Data JPA. Al extender JpaRepository ya tenemos findAll, findById,
+ * save, deleteById, count... Spring crea la implementación al arrancar.
  *
- * Los métodos declarados aquí son "consultas derivadas": Spring arma el SQL a partir del nombre.
+ * Los métodos de abajo son consultas derivadas: Spring lee el nombre del método y genera el SQL.
  */
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
-    /** SELECT COUNT(*) FROM productos WHERE stock < ? */
     long countByStockLessThan(Integer limite);
 
-    /** SELECT COUNT(*) FROM productos WHERE activo = true */
     long countByActivoTrue();
+
+    /** SELECT COUNT(*) > 0 ... WHERE codigo = ? */
+    boolean existsByCodigo(String codigo);
+
+    /** SELECT COUNT(*) > 0 ... WHERE codigo = ? AND id <> ?  (al editar) */
+    boolean existsByCodigoAndIdNot(String codigo, Long id);
 }

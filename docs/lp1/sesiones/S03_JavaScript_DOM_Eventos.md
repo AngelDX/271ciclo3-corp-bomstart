@@ -454,7 +454,8 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Flanagan, D. (2020). *JavaScript: The definitive guide* (7.ª ed.). O'Reilly Media.
+- Haverbeke, M. (2024). *Eloquent JavaScript* (4.ª ed.). No Starch Press. https://eloquentjavascript.net
+- Haverbeke, M. (2024). *JavaScript elocuente: una introducción moderna a la programación*. Anaya Multimedia.
 - MDN Web Docs. (s. f.). *Introducción al DOM*. Mozilla. https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model/Introduction
 - MDN Web Docs. (s. f.). *Validación de datos de formularios*. Mozilla. https://developer.mozilla.org/es/docs/Learn/Forms/Form_validation
 - Orós, J. (2022). *JavaScript: curso práctico de formación* (1.ª ed.). Alphaeditorial.

@@ -13,7 +13,8 @@
     { n: 3, corto: 'S3', titulo: 'JavaScript, DOM y eventos', guia: 'S03_JavaScript_DOM_Eventos' },
     { n: 4, corto: 'S4', titulo: 'Formularios y procesamiento de datos', guia: 'S04_Formularios_Procesamiento_Datos' },
     { n: 5, corto: 'S5', titulo: 'Repaso y evaluación de la Unidad I', guia: 'S05_Evaluacion_Unidad_1' },
-    { n: 6, corto: 'S6', titulo: 'Frameworks, Bootstrap y Spring Boot', guia: 'S06_Frameworks_Bootstrap_Spring_Boot' }
+    { n: 6, corto: 'S6', titulo: 'Frameworks, Bootstrap y Spring Boot', guia: 'S06_Frameworks_Bootstrap_Spring_Boot' },
+    { n: 7, corto: 'S7', titulo: 'CRUD con DAO en Spring Boot', guia: 'S07_CRUD_DAO_Spring_Boot' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------

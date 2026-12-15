@@ -5,11 +5,15 @@ import com.upeu.bomstart.models.Producto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
  * Implementación del servicio. Spring la crea (es un "bean") y le inyecta el DAO por el
  * constructor: inversión de control. El servicio no sabe si el DAO usa JDBC o JPA.
+ *
+ * @Transactional(readOnly = true) aplica a las consultas; las operaciones que escriben
+ * se marcan con @Transactional para que se confirmen (commit) o se deshagan (rollback) juntas.
  */
 @Service
 @Transactional(readOnly = true)
@@ -23,6 +27,8 @@ public class ProductoServiceImpl implements ProductoService {
     public ProductoServiceImpl(ProductoDao dao) {
         this.dao = dao;
     }
+
+    // ---------------------------------------------------------------- consultas (S6)
 
     @Override
     public List<Producto> listar() {
@@ -42,5 +48,46 @@ public class ProductoServiceImpl implements ProductoService {
     @Override
     public long contarStockBajo() {
         return dao.contarStockBajo(STOCK_MINIMO);
+    }
+
+    // ---------------------------------------------------------------- CRUD (S7)
+
+    @Override
+    public Producto buscar(Long id) {
+        return dao.buscarPorId(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el producto con id " + id + "."));
+    }
+
+    @Override
+    @Transactional
+    public Producto guardar(Producto p) {
+        // 1. Normalizar: el código siempre en mayúsculas y sin espacios alrededor
+        p.setCodigo(p.getCodigo() == null ? null : p.getCodigo().trim().toUpperCase());
+        p.setNombre(p.getNombre() == null ? null : p.getNombre().trim());
+        if (p.getActivo() == null) {
+            p.setActivo(false); // checkbox sin marcar
+        }
+
+        // 2. Reglas de negocio (en S8 se suman las validaciones con anotaciones)
+        if (p.getId() != null) {
+            Producto actual = buscar(p.getId());    // ¿existe lo que se quiere editar?
+            p.setCreado(actual.getCreado());        // la fecha de registro no se edita
+        }
+        if (dao.existeCodigo(p.getCodigo(), p.getId())) {
+            throw new ReglaNegocioException("El código " + p.getCodigo() + " ya está registrado en otro producto.");
+        }
+
+        // 3. Datos que pone el sistema, no el usuario
+        if (p.getId() == null) {
+            p.setCreado(LocalDate.now());
+        }
+        return dao.guardar(p);
+    }
+
+    @Override
+    @Transactional
+    public void eliminar(Long id) {
+        buscar(id); // lanza RecursoNoEncontradoException si no existe
+        dao.eliminar(id);
     }
 }

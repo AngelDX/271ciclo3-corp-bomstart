@@ -41,12 +41,12 @@ Producto U2: Aplicación Web MVC con persistencia mediante DAO (JDBC y ORM), CRU
 Resultado esperado U2: desarrolla una aplicación web MVC empresarial aplicando estructura por capas, JDBC, DAO, CRUD, validaciones, manejo de errores, presentación web, objetos relacionados, operaciones del dominio con cabecera–detalle, consultas y reportes.
 
 !!! info "En preparación"
-    S6 está lista. Las siguientes guías siguen con **Spring Boot + Thymeleaf + Bootstrap + DAO (JDBC y JPA) + MySQL** en detalle; al cierre de la unidad, el mismo CRUD con **Laravel y el TALL stack** (Tailwind CSS, Alpine.js, Laravel, Livewire).
+    S6 y S7 están listas. Las siguientes guías siguen con **Spring Boot + Thymeleaf + Bootstrap + DAO (JDBC y JPA) + MySQL** en detalle; al cierre de la unidad, el mismo CRUD con **Laravel y el TALL stack** (Tailwind CSS, Alpine.js, Laravel, Livewire).
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
 | [S6](sesiones/S06_Frameworks_Bootstrap_Spring_Boot.md) | Arquitectura de aplicaciones Web MVC y acceso inicial a datos | Landing Bootstrap, proyecto Spring Boot | Frameworks CSS, frontend y backend; landing con Bootstrap; proyecto por capas, perfiles, DAO con JDBC y JPA, `/estado` y primer listado. |
-| S7 | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con el DAO en JDBC y JPA, formularios Thymeleaf. |
+| [S7](sesiones/S07_CRUD_DAO_Spring_Boot.md) | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con el DAO en JDBC y JPA, formulario Thymeleaf, PRG, mensajes flash y pruebas de contrato. |
 | S8 | Validación, manejo de errores y presentación del CRUD MVC | Productos | Validación en el servidor, errores controlados, layout reutilizable. |
 | S9 | Gestión de objetos relacionados en aplicaciones MVC | Categorías | Asociación, selección en formularios y reglas de asociación. |
 | S10 | Procesamiento de operaciones del dominio con cabecera–detalle | Ventas | Venta con detalle, cálculos, existencias y registro atómico. |

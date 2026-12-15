@@ -669,7 +669,10 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
+- Richards, M., & Ford, N. (2025). *Fundamentals of software architecture: A modern engineering approach* (2.ª ed.). O'Reilly Media.
+- Reddy, K. S. P., & Upadhyayula, S. (2022). *Beginning Spring Boot 3: Build dynamic cloud-native Java applications and microservices* (2.ª ed.). Apress. https://doi.org/10.1007/978-1-4842-8792-7
+- Tudose, C. (2023). *Java persistence with Spring Data and Hibernate*. Manning.
+- Walls, C. (2022). *Spring in action* (6.ª ed.). Manning.
 - Álvarez Caules, C. (2024). *Arquitectura Java sólida y patrones*. Arquitectura Java.
 - Bootstrap Team. (s. f.). *Bootstrap 5.3 documentation*. https://getbootstrap.com/docs/5.3/
 - Spring. (s. f.). *Spring Boot reference documentation*. https://docs.spring.io/spring-boot/

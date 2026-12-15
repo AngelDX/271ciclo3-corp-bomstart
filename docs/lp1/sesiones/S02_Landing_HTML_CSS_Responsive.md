@@ -520,8 +520,9 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Freeman, E., & Robson, E. (2012). *Head First HTML and CSS* (2.ª ed.). O'Reilly Media.
+- Meyer, E. A., & Weyl, E. (2023). *CSS: The definitive guide* (5.ª ed.). O'Reilly Media.
+- Robbins, J. N. (2025). *Learning web design: A beginner's guide to HTML, CSS, JavaScript, and web images* (6.ª ed.). O'Reilly Media.
 - MDN Web Docs. (s. f.). *Diseño adaptable (responsive design)*. Mozilla. https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Responsive_Design
 - MDN Web Docs. (s. f.). *Usando animaciones CSS*. Mozilla. https://developer.mozilla.org/es/docs/Web/CSS/CSS_animations/Using_CSS_animations
 - MDN Web Docs. (s. f.). *Pseudoclases*. Mozilla. https://developer.mozilla.org/es/docs/Web/CSS/Pseudo-classes
-- MEDIAactive. (2020). *Aprender HTML5, CSS3 y JavaScript con 100 ejercicios* (1.ª ed.). Marcombo.
+- Fernández Casado, P. E. (2023). *Construcción y diseño de páginas web con HTML, CSS y JavaScript*. Ra-Ma; Ediciones de la U.

@@ -3,6 +3,7 @@ package com.upeu.bomstart.dao;
 import com.upeu.bomstart.models.Producto;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * DAO (Data Access Object): el contrato de acceso a datos de Producto.
@@ -16,6 +17,7 @@ import java.util.List;
  */
 public interface ProductoDao {
 
+    // ---- Consultas (S6) ----
     List<Producto> listar();
 
     long contar();
@@ -23,4 +25,17 @@ public interface ProductoDao {
     long contarActivos();
 
     long contarStockBajo(int limite);
+
+    // ---- CRUD (S7) ----
+
+    /** Busca por id. Optional obliga a pensar en el caso "no existe". */
+    Optional<Producto> buscarPorId(Long id);
+
+    /** ¿Otro producto ya usa este código? Al editar se excluye el propio id (puede ser null). */
+    boolean existeCodigo(String codigo, Long excluirId);
+
+    /** Inserta si id es null; si no, actualiza. Devuelve el producto con su id. */
+    Producto guardar(Producto producto);
+
+    void eliminar(Long id);
 }

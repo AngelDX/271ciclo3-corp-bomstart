@@ -431,6 +431,6 @@ Tiempo: 5 min.
 ## Bibliografía
 
 - Fielding, R., Nottingham, M., & Reschke, J. (2022). *HTTP semantics* (RFC 9110). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc9110
-- Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
+- Richards, M., & Ford, N. (2025). *Fundamentals of software architecture: A modern engineering approach* (2.ª ed.). O'Reilly Media.
 - MDN Web Docs. (s. f.). *Generalidades del protocolo HTTP*. Mozilla. https://developer.mozilla.org/es/docs/Web/HTTP/Overview
-- Fernández, P. (2020). *Diseño y construcción de páginas web* (1.ª ed.). RA-MA.
+- Fernández Casado, P. E. (2023). *Construcción y diseño de páginas web con HTML, CSS y JavaScript*. Ra-Ma; Ediciones de la U.

@@ -438,7 +438,7 @@ Tiempo: 5 min.
 
 ## Bibliografía
 
-- Flanagan, D. (2020). *JavaScript: The definitive guide* (7.ª ed.). O'Reilly Media.
+- Haverbeke, M. (2024). *Eloquent JavaScript* (4.ª ed.). No Starch Press. https://eloquentjavascript.net
 - MDN Web Docs. (s. f.). *FormData*. Mozilla. https://developer.mozilla.org/es/docs/Web/API/FormData
 - MDN Web Docs. (s. f.). *Enviar los datos de un formulario*. Mozilla. https://developer.mozilla.org/es/docs/Learn/Forms/Sending_and_retrieving_form_data
 - MDN Web Docs. (s. f.). *Usando Fetch*. Mozilla. https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- El mismo formulario sirve para registrar (id vacío) y para editar (id con valor) -->
+<head th:replace="~{fragments/layout :: head(${producto.id == null ? 'Nuevo producto' : 'Editar producto'})}">
+  <meta charset="UTF-8">
+  <title>Producto · BomStart</title>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('productos')}"></nav>
+
+<main class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a th:href="@{/productos}" href="listar.html">Productos</a></li>
+      <li class="breadcrumb-item active" aria-current="page" th:text="${producto.id == null} ? 'Nuevo' : 'Editar'">Nuevo</li>
+    </ol>
+  </nav>
+
+  <div class="card shadow-sm mx-auto" style="max-width: 760px">
+    <div class="card-header bg-bom text-white">
+      <h1 class="h4 mb-0">
+        <i class="bi" th:classappend="${producto.id == null} ? 'bi-plus-circle' : 'bi-pencil-square'"></i>
+        <span th:text="${producto.id == null} ? 'Nuevo producto' : 'Editar producto'">Nuevo producto</span>
+      </h1>
+    </div>
+    <div class="card-body">
+      <div th:replace="~{fragments/layout :: alertas}"></div>
+
+      <!--
+        th:object enlaza el formulario con el objeto "producto" del Model.
+        th:field="*{codigo}" genera id="codigo", name="codigo" y value="..." a la vez.
+        Al enviar, Spring hace lo contrario: name="codigo" → producto.setCodigo(...)
+      -->
+      <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" action="#">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row g-3">
+          <div class="col-12 col-sm-4">
+            <label for="codigo" class="form-label">Código</label>
+            <input type="text" class="form-control text-uppercase" th:field="*{codigo}"
+                   required maxlength="7" placeholder="ABR-001" pattern="[A-Za-z]{3}-[0-9]{3}"
+                   title="Tres letras, guion y tres números. Ejemplo: ABR-001">
+          </div>
+          <div class="col-12 col-sm-8">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" th:field="*{nombre}" required maxlength="60">
+          </div>
+          <div class="col-12">
+            <label for="descripcion" class="form-label">Descripción <span class="text-secondary">(opcional)</span></label>
+            <textarea class="form-control" th:field="*{descripcion}" rows="2" maxlength="150"></textarea>
+          </div>
+          <div class="col-6 col-md-4">
+            <label for="precio" class="form-label">Precio (S/)</label>
+            <input type="number" class="form-control" th:field="*{precio}" required min="0.10" step="0.01">
+          </div>
+          <div class="col-6 col-md-4">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="number" class="form-control" th:field="*{stock}" required min="0" step="1">
+          </div>
+          <div class="col-12 col-md-4 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+              <!-- Para un checkbox, th:field agrega un campo oculto "_activo": si no se marca, llega false -->
+              <input class="form-check-input" type="checkbox" role="switch" th:field="*{activo}">
+              <label class="form-check-label" th:for="${#ids.prev('activo')}" for="activo1">Activo</label>
+            </div>
+          </div>
+        </div>
+
+        <p class="small text-secondary mt-3 mb-0" th:if="${producto.id != null}">
+          Registrado el <span th:text="${#temporals.format(producto.creado, 'dd/MM/yyyy')}">01/03/2027</span>.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 justify-content-end mt-4">
+          <a th:href="@{/productos}" href="listar.html" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save"></i> <span th:text="${producto.id == null} ? 'Registrar' : 'Guardar cambios'">Registrar</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
