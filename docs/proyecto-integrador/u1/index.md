@@ -18,7 +18,7 @@
 |---|---|---|
 | REQ | {{PRODUCTO_U1_REQ}} | [REQ U1](req-producto.md) |
 | BD1 | {{PRODUCTO_U1_BD1}} | [BD1 U1](bd1-producto.md) |
-| LP1 | Página web interactiva (plantillas + formularios). | [LP1 U1](lp1-producto.md) |
+| LP1 | Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos. | [LP1 U1](lp1-producto.md) |
 
 ## Integración esperada
 

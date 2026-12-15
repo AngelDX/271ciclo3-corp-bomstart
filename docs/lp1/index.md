@@ -1,6 +1,6 @@
 # Lenguaje de Programación I 2027-1
 
-Construye, por incrementos, un **sistema web MVC empresarial**: primero la interfaz interactiva en el navegador (HTML, CSS, Bootstrap y JavaScript), luego la aplicación MVC en el servidor con **Spring Boot**, JDBC y DAO conectada a la base de datos de BD1 y, al final, el control de acceso, las pruebas y la sustentación. El caso del docente es **BomStart**, el sistema de ventas de una bodega; cada equipo trabaja su propio dominio del proyecto integrador.
+Construye, por incrementos, un **sistema web MVC empresarial**: primero la interfaz interactiva en el navegador, solo con HTML, CSS y JavaScript nativos, luego la aplicación MVC en el servidor con **Spring Boot**, JDBC y DAO conectada a la base de datos de BD1 y, al final, el control de acceso, las pruebas y la sustentación. El caso del docente es **BomStart**, el sistema de ventas de una bodega; cada equipo trabaja su propio dominio del proyecto integrador.
 
 **Repositorio:** [upeu271/271ciclo3-corp-bomstart](https://github.com/upeu271/271ciclo3-corp-bomstart)
 
@@ -22,17 +22,17 @@ Resultado esperado del curso: al finalizar el curso, el estudiante desarrolla un
 
 ### U1: Fundamentos del Desarrollo Web
 
-Producto U1: Página web interactiva (plantillas + formularios).
+Producto U1: Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos. Se evalúa con un examen práctico individual (mockup → landing en 2 h 30 min) y un Quizizz.
 
-Resultado esperado U1: construye interfaces web interactivas mediante arquitectura web, plantillas reutilizables, formularios, JavaScript, DOM, eventos y validación del lado del cliente.
+Resultado esperado U1: construye interfaces web interactivas mediante arquitectura web, HTML semántico, CSS responsive mobile first, formularios, JavaScript, DOM, eventos y validación del lado del cliente.
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
 | [S1](sesiones/S01_Arquitectura_Web_HTTP.md) | Arquitectura web, HTTP y estructura de aplicaciones cliente-servidor | Proyecto web, entidad principal | Flujo request-response con DevTools; estructura del proyecto; la entidad de POO como recurso JSON. |
-| [S2](sesiones/S02_Interfaces_HTML_CSS_Bootstrap.md) | Interfaces web con HTML, CSS y plantillas reutilizables (Bootstrap) | Vistas, plantillas, entidad de clasificación | Maquetado semántico y responsive; cabecera y pie como plantillas; relación producto–categoría. |
-| [S3](sesiones/S03_JavaScript_DOM_Eventos.md) | Interactividad web con JavaScript, DOM, eventos y validación de formularios | Productos | Tabla generada desde los datos, filtros con eventos, delegación y validación en vivo. |
+| [S2](sesiones/S02_Landing_HTML_CSS_Responsive.md) | Interfaces web con HTML y CSS nativo | Landing page, entidad de clasificación | Del mockup a la landing: HTML semántico, mobile first, media queries, pseudoclases, animaciones y filtros; relación producto–categoría. |
+| [S3](sesiones/S03_JavaScript_DOM_Eventos.md) | Interactividad web con JavaScript, DOM, eventos y validación de formularios | Productos, menú | Tabla generada desde los datos, filtros con eventos, delegación, menú hamburguesa y validación en vivo. |
 | [S4](sesiones/S04_Formularios_Procesamiento_Datos.md) | Formularios, procesamiento de datos e interacción web | Productos, categorías, inicio | Registro y edición con `FormData`, reglas de negocio, estados de carga y error, resúmenes. |
-| [S5](sesiones/S05_Evaluacion_Unidad_1.md) | Evaluación de la Unidad I | Producto U1 | Evaluación teórico-práctica y sustentación de la página web interactiva. |
+| [S5](sesiones/S05_Evaluacion_Unidad_1.md) | Evaluación de la Unidad I | Producto U1 | Quizizz de HTML, CSS y JS, y examen práctico: mockup → landing page en 2 h 30 min. |
 
 ### U2: Desarrollo de Aplicaciones Web MVC
 
@@ -70,7 +70,7 @@ Resultado esperado U3: integra autenticación, autorización, sesiones, módulos
 
 ```mermaid
 flowchart TB
-    U["Usuario"] --> N["Navegador<br/>HTML + CSS + Bootstrap + JavaScript (U1)"]
+    U["Usuario"] --> N["Navegador<br/>HTML + CSS + JavaScript nativos (U1)"]
     N -->|"HTTP"| C["Controladores Spring MVC (U2)"]
     C --> S["Servicios: reglas de negocio"]
     S --> D["DAO con JDBC"]

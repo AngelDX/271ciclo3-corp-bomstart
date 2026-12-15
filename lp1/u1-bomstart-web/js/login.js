@@ -2,8 +2,7 @@
  * Login (interfaz, S2-S3). Solo valida el formulario en el cliente.
  * La autenticación real (usuarios, hash de contraseñas, sesiones) llega en la Unidad 3, en el servidor.
  */
-(async function () {
-  await window.plantillasListas;
+(function () {
   const formulario = document.getElementById('form-login');
   const verClave = document.getElementById('ver-clave');
   const reglas = {
@@ -16,7 +15,7 @@
     const campo = formulario.clave;
     const mostrar = campo.type === 'password';
     campo.type = mostrar ? 'text' : 'password';
-    verClave.innerHTML = `<i class="bi bi-eye${mostrar ? '-slash' : ''}"></i>`;
+    verClave.textContent = mostrar ? '🙈' : '👁';
     verClave.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
   });
 

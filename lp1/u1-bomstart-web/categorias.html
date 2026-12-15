@@ -4,44 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Categorías · BomStart</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-pagina="categorias">
-  <div data-include="partials/header.html"></div>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="index.html">🏪 BomStart</a>
+      <button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a data-ruta="index" href="index.html">Inicio</a></li>
+          <li><a data-ruta="productos" href="productos.html">Productos</a></li>
+          <li><a data-ruta="categorias" href="categorias.html">Categorías</a></li>
+          <li><a data-ruta="login" href="login.html">Ingresar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <main class="container py-4">
-    <h1 class="h3">Categorías</h1>
-    <p class="text-secondary">Cada producto pertenece a una categoría: una categoría tiene muchos productos (relación 1 a N).</p>
+  <main class="pagina">
+    <div class="contenedor">
+      <h1>Categorías</h1>
+      <p>Cada producto pertenece a una categoría: una categoría tiene muchos productos (relación 1 a N).</p>
 
-    <div class="row g-4">
-      <section class="col-lg-8" aria-label="Lista de categorías">
-        <div class="row g-3" id="lista-categorias"></div>
-      </section>
+      <div class="contacto">
+        <section aria-label="Lista de categorías">
+          <div class="rejilla dos" id="lista-categorias"></div>
+        </section>
 
-      <aside class="col-lg-4">
-        <form class="card card-body" id="form-categoria" novalidate>
-          <h2 class="h5">Nueva categoría</h2>
-          <div class="mb-3">
-            <label for="cat-nombre" class="form-label">Nombre</label>
-            <input id="cat-nombre" name="nombre" class="form-control" required maxlength="40">
-            <div class="invalid-feedback"></div>
-          </div>
-          <div class="mb-3">
-            <label for="cat-descripcion" class="form-label">Descripción <span class="text-secondary small">(opcional)</span></label>
-            <textarea id="cat-descripcion" name="descripcion" class="form-control" rows="3" maxlength="150"></textarea>
-          </div>
-          <button type="submit" class="btn btn-bom"><i class="bi bi-plus-lg"></i> Registrar</button>
-        </form>
-      </aside>
+        <aside>
+          <form class="tarjeta" id="form-categoria" novalidate>
+            <h2>Nueva categoría</h2>
+            <div class="campo">
+              <label for="cat-nombre">Nombre</label>
+              <input id="cat-nombre" name="nombre" required maxlength="40">
+              <span class="ayuda-error"></span>
+            </div>
+            <div class="campo">
+              <label for="cat-descripcion">Descripción (opcional)</label>
+              <textarea id="cat-descripcion" name="descripcion" rows="3" maxlength="150"></textarea>
+            </div>
+            <button type="submit" class="boton">＋ Registrar</button>
+          </form>
+        </aside>
+      </div>
     </div>
   </main>
 
-  <div data-include="partials/footer.html"></div>
+  <footer class="pie">
+    <div class="contenedor">
+      <span>BomStart · Sistema de ventas · Proyecto Integrador Ciclo 3</span>
+      <span>LP1 · UPeU · Ingeniería de Sistemas</span>
+    </div>
+  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/plantillas.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/validaciones.js"></script>

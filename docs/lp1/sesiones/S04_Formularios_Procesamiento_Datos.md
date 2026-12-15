@@ -24,7 +24,7 @@ Un formulario validado todavía no hace nada: los datos siguen en la pantalla. P
 
 Al concluir la clase, estarás en condiciones de:
 
-- **Integrar** plantillas, formularios, validaciones y procesamiento básico de datos en una página web interactiva.
+- **Integrar** la landing page, los formularios, las validaciones y el procesamiento básico de datos en una página web interactiva.
 
 ### 1.4 Producto de sesión
 
@@ -61,14 +61,14 @@ En una ferretería (caso hipotético), el botón **Guardar** tardaba unos segund
 
 - Unidad: U1 - Fundamentos del Desarrollo Web.
 - Producto del curso: Sistema Web MVC Empresarial.
-- Producto de unidad: Página web interactiva (plantillas + formularios).
+- Producto de unidad: Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos.
 - Avance del producto en esta sesión: formularios procesados e integrados; el producto de la unidad queda completo para S5.
 
 **Figura 1. Roadmap del producto de la unidad**
 
 ```mermaid
 flowchart TB
-    A["S1: Estructura y primer recurso web"] --> B["S2: Vistas responsive con plantillas"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
+    A["S1: Estructura y primer recurso web"] --> B["S2: Landing responsive con CSS nativo"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#111;
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class A,B,C done;
@@ -143,8 +143,8 @@ Un servidor tarda y a veces falla. La interfaz debe comunicar en qué estado est
 | Estado | Qué ve el usuario |
 |---|---|
 | Enviando | Botón deshabilitado con indicador de carga (evita el doble envío). |
-| Éxito | Modal cerrado, tabla actualizada, aviso verde. |
-| Error de datos (400, 409) | Campo marcado con el mensaje; el modal sigue abierto. |
+| Éxito | Diálogo cerrado, tabla actualizada, aviso verde. |
+| Error de datos (400, 409) | Campo marcado con el mensaje; el diálogo sigue abierto. |
 | Error del servidor (500) o sin conexión | Aviso rojo; los datos escritos se conservan para reintentar. |
 
 Con `async/await`, el código espera la promesa dentro de un `try/catch`; el `finally` reactiva el botón pase lo que pase.
@@ -210,7 +210,7 @@ function leerProducto(form) {
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();                        // sin recarga: tomamos el control
   if (!validarTodo()) {
-    formulario.querySelector('.is-invalid')?.focus();
+    formulario.querySelector('.es-invalido')?.focus();
     return;
   }
   const producto = leerProducto(formulario);
@@ -231,8 +231,8 @@ Antes de enviar, verifica que el código no esté repetido. Luego registra con e
 ```js
 const repetido = productos.some((p) => p.codigo === producto.codigo && p.id !== Number(id));
 if (repetido) {
-  formulario.codigo.classList.add('is-invalid');
-  formulario.codigo.parentElement.querySelector('.invalid-feedback').textContent = 'Ese código ya existe.';
+  formulario.codigo.classList.add('es-invalido');
+  formulario.codigo.closest('.campo').querySelector('.ayuda-error').textContent = 'Ese código ya existe.';
   formulario.codigo.focus();
   return;
 }
@@ -241,15 +241,15 @@ try {
   await UI.conCarga(botonGuardar, async () => {
     productos.push(await Api.crear('productos', producto));
   });
-  modal.hide();
+  dialogo.close();
   pintar();
   UI.avisar('Producto registrado.');
 } catch (e) {
-  UI.avisar(e.message, 'danger');               // el modal sigue abierto, con los datos
+  UI.avisar(e.message, 'peligro');              // el diálogo sigue abierto, con los datos
 }
 ```
 
-`UI.conCarga` deshabilita el botón y muestra un indicador mientras espera; `UI.avisar` muestra un *toast* de Bootstrap ([`js/ui.js`](https://github.com/upeu271/271ciclo3-corp-bomstart/blob/main/lp1/u1-bomstart-web/js/ui.js)). Recarga la página: el producto sigue ahí, guardado en `localStorage`.
+`UI.conCarga` deshabilita el botón y muestra un indicador mientras espera; `UI.avisar` muestra un aviso flotante hecho con CSS (`@keyframes entrar` y `salir`) ([`js/ui.js`](https://github.com/upeu271/271ciclo3-corp-bomstart/blob/main/lp1/u1-bomstart-web/js/ui.js)). Recarga la página: el producto sigue ahí, guardado en `localStorage`.
 
 **Producto del paso:** registro con regla de negocio, botón en estado de carga y aviso del resultado.
 
@@ -261,7 +261,7 @@ El mismo formulario sirve para registrar y para editar. Un campo oculto `<input 
 function abrirFormulario(producto) {
   formulario.reset();
   Validaciones.limpiar(formulario);
-  tituloModal.textContent = producto ? 'Editar producto' : 'Nuevo producto';
+  tituloDialogo.textContent = producto ? 'Editar producto' : 'Nuevo producto';
   formulario.id.value = producto?.id ?? '';
   if (producto) {
     formulario.codigo.value = producto.codigo;
@@ -271,7 +271,7 @@ function abrirFormulario(producto) {
     formulario.categoriaId.value = producto.categoriaId;
     formulario.activo.checked = producto.activo;
   }
-  modal.show();
+  dialogo.showModal();
 }
 ```
 
@@ -314,7 +314,7 @@ Ejecuta la Tabla 5 completa.
 | Caso | Acción | Resultado esperado |
 |---|---|---|
 | Registro válido | Nuevo producto con datos correctos. | Fila nueva, aviso verde, indicadores actualizados. |
-| Código repetido | Registrar `ABR-001` otra vez. | "Ese código ya existe."; modal abierto. |
+| Código repetido | Registrar `ABR-001` otra vez. | "Ese código ya existe."; diálogo abierto. |
 | Edición | Cambiar el precio del arroz. | Fila actualizada sin recargar. |
 | Doble clic | Clic rápido dos veces en Guardar. | Un solo registro (botón deshabilitado). |
 | Persistencia | Recargar la página. | Los cambios siguen ahí. |
@@ -325,7 +325,7 @@ Ejecuta la Tabla 5 completa.
 
 **Producto del paso:** resúmenes que se recalculan con cada cambio y la tabla de casos de prueba ejecutada.
 
-**Evidencia de aprendizaje:** página web interactiva con plantillas, formularios validados y procesados, regla de negocio y resúmenes (refleja el 1.4).
+**Evidencia de aprendizaje:** página web interactiva con landing responsive, formularios validados y procesados, regla de negocio y resúmenes (refleja el 1.4).
 
 ## 4. Crea: actividad autónoma
 

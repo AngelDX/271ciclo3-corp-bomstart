@@ -9,7 +9,7 @@
 
   var SESIONES = [
     { n: 1, corto: 'S1', titulo: 'Arquitectura web y HTTP', guia: 'S01_Arquitectura_Web_HTTP' },
-    { n: 2, corto: 'S2', titulo: 'Interfaces con HTML, CSS y Bootstrap', guia: 'S02_Interfaces_HTML_CSS_Bootstrap' },
+    { n: 2, corto: 'S2', titulo: 'Landing page con HTML y CSS nativo', guia: 'S02_Landing_HTML_CSS_Responsive' },
     { n: 3, corto: 'S3', titulo: 'JavaScript, DOM y eventos', guia: 'S03_JavaScript_DOM_Eventos' },
     { n: 4, corto: 'S4', titulo: 'Formularios y procesamiento de datos', guia: 'S04_Formularios_Procesamiento_Datos' },
     { n: 5, corto: 'S5', titulo: 'Repaso y evaluación de la Unidad I', guia: 'S05_Evaluacion_Unidad_1' }
@@ -337,10 +337,14 @@
       caja.append(el('p', { html: (i + 1) + '. ' + q.p }));
       var opciones = el('div', { class: 'opciones' });
       var exp = el('div', { class: 'explicacion', 'aria-live': 'polite' });
-      q.o.forEach(function (texto, k) {
-        var b = el('button', { type: 'button', html: texto });
+      // Se mezclan las opciones para que la correcta no quede siempre en el mismo lugar
+      var orden = q.o.map(function (x, k) { return k; });
+      for (var m = orden.length - 1; m > 0; m--) { var r = Math.floor(Math.random() * (m + 1)); var t = orden[m]; orden[m] = orden[r]; orden[r] = t; }
+      orden.forEach(function (k) {
+        var texto = q.o[k];
+        var b = el('button', { type: 'button', html: texto, 'data-k': k });
         b.addEventListener('click', function () {
-          opciones.querySelectorAll('button').forEach(function (x, j) { x.disabled = true; if (j === q.c) x.classList.add('correcta'); });
+          opciones.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (+x.dataset.k === q.c) x.classList.add('correcta'); });
           if (k === q.c) correctas++; else b.classList.add('incorrecta');
           respondidas++;
           exp.innerHTML = (k === q.c ? '<strong class="ok">Correcto.</strong> ' : '<strong class="mal">No es así.</strong> ') + q.e;

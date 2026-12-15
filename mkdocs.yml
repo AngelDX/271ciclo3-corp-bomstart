@@ -88,7 +88,7 @@ nav:
           # - Silabo 2027-1: lp1/silabo_lp1_2027_1.md
       - "I. Fundamentos del Desarrollo Web":
           - "S1 - Arquitectura web, HTTP y cliente-servidor": lp1/sesiones/S01_Arquitectura_Web_HTTP.md
-          - "S2 - Interfaces web con HTML, CSS y plantillas": lp1/sesiones/S02_Interfaces_HTML_CSS_Bootstrap.md
+          - "S2 - Landing page con HTML y CSS nativo": lp1/sesiones/S02_Landing_HTML_CSS_Responsive.md
           - "S3 - JavaScript, DOM, eventos y validación": lp1/sesiones/S03_JavaScript_DOM_Eventos.md
           - "S4 - Formularios y procesamiento de datos": lp1/sesiones/S04_Formularios_Procesamiento_Datos.md
           - "S5 - Evaluación de la Unidad I": lp1/sesiones/S05_Evaluacion_Unidad_1.md

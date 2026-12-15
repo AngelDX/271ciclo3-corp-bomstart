@@ -1,4 +1,4 @@
-/** Utilidades de interfaz compartidas por todas las páginas (S3-S4). */
+/** Utilidades de interfaz compartidas por todas las páginas (S3-S4). Sin librerías. */
 const UI = {
   /** Formatea un número como soles: 24.9 -> "S/ 24.90". */
   soles(valor) {
@@ -12,31 +12,29 @@ const UI = {
     return div.innerHTML;
   },
 
-  /** Muestra un mensaje flotante (toast) de Bootstrap. tipo: success | danger | warning | info */
-  avisar(mensaje, tipo = 'success') {
-    let zona = document.getElementById('zona-avisos');
+  /** Muestra un aviso flotante que se va solo. tipo: '' (éxito) | 'peligro' | 'info' */
+  avisar(mensaje, tipo = '') {
+    let zona = document.querySelector('.zona-avisos');
     if (!zona) {
       zona = document.createElement('div');
-      zona.id = 'zona-avisos';
-      zona.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+      zona.className = 'zona-avisos';
+      zona.setAttribute('aria-live', 'polite');
       document.body.append(zona);
     }
     const aviso = document.createElement('div');
-    aviso.className = `toast align-items-center text-bg-${tipo} border-0`;
-    aviso.setAttribute('role', tipo === 'danger' ? 'alert' : 'status');
-    aviso.innerHTML = `<div class="d-flex"><div class="toast-body">${UI.escapar(mensaje)}</div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>`;
+    aviso.className = `aviso ${tipo}`;
+    aviso.setAttribute('role', tipo === 'peligro' ? 'alert' : 'status');
+    aviso.textContent = mensaje;
     zona.append(aviso);
-    const toast = new bootstrap.Toast(aviso, { delay: 3500 });
-    aviso.addEventListener('hidden.bs.toast', () => aviso.remove());
-    toast.show();
+    // la animación CSS "salir" dura hasta 3.6 s; luego se quita del DOM
+    setTimeout(() => aviso.remove(), 3700);
   },
 
   /** Pone un botón en estado "cargando" mientras se espera una promesa. */
   async conCarga(boton, tarea) {
     const textoOriginal = boton.innerHTML;
     boton.disabled = true;
-    boton.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Guardando...';
+    boton.innerHTML = '<span class="girando" aria-hidden="true"></span> Guardando...';
     try {
       return await tarea();
     } finally {

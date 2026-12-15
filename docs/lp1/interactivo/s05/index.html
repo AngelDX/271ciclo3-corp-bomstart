@@ -3,19 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S5 · Repaso y evaluación de la Unidad I · LP1 BomStart</title>
-  <meta name="description" content="Repasa la Unidad I de LP1: recorrido del producto, autoevaluación con la rúbrica, preguntas de sustentación al azar y simulacro.">
+  <title>S5 · Evaluación de la Unidad I · LP1 BomStart</title>
+  <meta name="description" content="Prepárate para el examen práctico (mockup a landing en 2 h 30 min) y el Quizizz de HTML, CSS y JavaScript de la Unidad I de LP1.">
   <link rel="stylesheet" href="../assets/lp1.css">
   <style>
+    .reloj-grande { font: 800 clamp(2.4rem, 8vw, 4rem) var(--mono); text-align: center; letter-spacing: .04em; }
+    .reloj-grande.urgente { color: var(--error); animation: latido 1s ease-in-out infinite; }
+    @keyframes latido { 50% { opacity: .55; } }
+    .fases { display: grid; gap: .35rem; margin-top: 1rem; }
+    .fase { display: grid; grid-template-columns: 4.5rem 1fr; gap: .6rem; align-items: center; padding: .45rem .6rem; border-radius: 10px; border: 1px solid var(--borde); transition: background .3s, border-color .3s; }
+    .fase small { font: 700 .78rem var(--mono); color: var(--suave); }
+    .fase.actual { background: var(--marca-suave); border-color: var(--marca); }
+    .fase.hecha { opacity: .55; text-decoration: line-through; }
+    .barra-tiempo { height: 10px; background: var(--borde); border-radius: 999px; overflow: hidden; margin-top: .8rem; }
+    .barra-tiempo span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), var(--acento), var(--error)); transition: width 1s linear; }
+    .lista-verif label { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
+    .lista-verif input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--ok); flex: none; }
+    .lista-verif input:checked + span { color: var(--suave); text-decoration: line-through; }
     .rubrica-fila { display: grid; gap: .5rem; padding: .7rem 0; border-bottom: 1px solid var(--borde); }
     @media (min-width: 760px) { .rubrica-fila { grid-template-columns: 2fr 3fr; align-items: center; } }
     .niveles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; }
     .niveles button { border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); padding: .35rem; font: 600 .78rem var(--fuente); cursor: pointer; text-align: left; line-height: 1.3; }
     .niveles button[aria-pressed="true"] { border-color: var(--marca); background: var(--marca-suave); box-shadow: inset 0 0 0 1px var(--marca); }
-    .nota-final { font-size: 2.4rem; font-weight: 800; }
-    .tarjeta-pregunta { font-size: 1.15rem; font-weight: 600; min-height: 4.5rem; display: flex; align-items: center; }
-    .reloj { font: 800 2rem var(--mono); }
-    .reloj.urgente { color: var(--error); }
+    .nota-final { font-size: 2.2rem; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -32,51 +42,62 @@
   <main id="principal" class="contenedor">
     <div class="portada">
       <span class="etiqueta">Unidad 1 · Sesión 5 · Evaluación</span>
-      <h1>Repaso y evaluación de la Unidad I</h1>
-      <p>Hoy presentas tu <strong>página web interactiva (plantillas + formularios)</strong> y respondes la evaluación teórico-práctica. Usa esta página para repasar, autoevaluarte con la rúbrica y practicar la sustentación.</p>
+      <h1>Evaluación de la Unidad I</h1>
+      <p>Dos partes: un <strong>Quizizz</strong> de HTML, CSS y JavaScript, y un <strong>examen práctico individual de 2 h 30 min</strong> en el que conviertes el mockup de una landing page (un caso distinto para cada estudiante) en HTML, CSS y JavaScript nativos. Aquí lo practicas con cronómetro.</p>
       <div class="acciones">
-        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de evaluación</a>
-        <a class="boton" href="#autoevaluacion">Autoevaluación</a>
-        <a class="boton" href="#simulacro">Simulacro</a>
+        <a class="boton primario" data-enlace="guia" href="#">Leer las reglas del examen</a>
+        <a class="boton" href="#simulador">Simulador de 2 h 30 min</a>
+        <a class="boton" href="#simulacro">Simulacro Quizizz</a>
       </div>
     </div>
 
     <section id="recorrido" aria-labelledby="t-rec">
-      <h2 id="t-rec">1. Tu producto, sesión por sesión</h2>
-      <p class="bajada">Cada sesión agregó una capa al producto. Recórrelas y verifica que tu proyecto tenga cada una.</p>
+      <h2 id="t-rec">1. Lo que trajiste de cada sesión</h2>
+      <p class="bajada">Cada sesión te dio una herramienta que vas a usar en el examen.</p>
       <div class="tarjeta" id="recorrido-u1"></div>
     </section>
 
+    <section id="simulador" aria-labelledby="t-sim">
+      <h2 id="t-sim">2. Simulador del examen práctico</h2>
+      <p class="bajada">Elige un mockup de práctica (la landing de cualquier sitio real, en su versión de escritorio), inicia el cronómetro y sigue las fases. Al final, marca la lista de verificación: es la misma que usa el docente.</p>
+      <div class="rejilla dos">
+        <div class="tarjeta">
+          <div class="reloj-grande" id="reloj" aria-live="off">2:30:00</div>
+          <div class="barra-tiempo"><span id="barra"></span></div>
+          <div class="acciones" style="justify-content:center;margin-top:.8rem">
+            <button class="boton primario" id="iniciar" type="button">▶ Iniciar</button>
+            <button class="boton" id="reiniciar" type="button">↺ Reiniciar</button>
+            <label class="pista" style="display:flex;gap:.3rem;align-items:center"><input type="checkbox" id="rapido"> modo demo (×60)</label>
+          </div>
+          <p class="nota" id="aviso-fase" aria-live="polite" style="margin-bottom:0">Cuando inicies, aquí verás qué deberías estar haciendo.</p>
+          <div class="fases" id="fases"></div>
+        </div>
+        <div class="tarjeta lista-verif">
+          <strong>Lista de verificación antes de entregar</strong>
+          <div id="lista"></div>
+          <p class="puntaje" id="cumplidos" aria-live="polite"></p>
+          <button class="boton chico" id="limpiar-lista" type="button">↺ Desmarcar todo</button>
+        </div>
+      </div>
+    </section>
+
     <section id="autoevaluacion" aria-labelledby="t-auto">
-      <h2 id="t-auto">2. Autoevaluación con la rúbrica del producto</h2>
-      <p class="bajada">Elige con honestidad el nivel que alcanza tu equipo en cada criterio del sílabo. La nota es orientativa: la oficial la pone el docente en la sustentación.</p>
+      <h2 id="t-auto">3. Autoevaluación con la rúbrica</h2>
+      <p class="bajada">Califica tu landing de práctica con la rúbrica del examen y escribe tu nota del simulacro de Quizizz. La nota es orientativa: los pesos son una propuesta del docente.</p>
       <div class="tarjeta">
         <div id="rubrica"></div>
-        <div class="fila" style="margin-top:1rem;align-items:center;justify-content:space-between">
-          <div><span class="pista">Nota estimada</span><div class="nota-final" id="nota" aria-live="polite">—</div></div>
-          <div id="consejo" class="nota" style="flex:1 1 320px;margin:0"></div>
+        <div class="fila" style="margin-top:1rem;align-items:end">
+          <div class="campo" style="flex:0 1 220px"><label for="nota-quiz">Nota del Quizizz (0 a 20)</label><input id="nota-quiz" type="number" min="0" max="20" step="0.5" placeholder="p. ej. 16"></div>
+          <div><span class="pista">Examen práctico (70 %)</span><div class="nota-final" id="nota-practica">—</div></div>
+          <div><span class="pista">Producto U1 (70 % + 30 % Quizizz)</span><div class="nota-final" id="nota-producto">—</div></div>
         </div>
+        <div id="consejo" class="nota" aria-live="polite"></div>
       </div>
     </section>
 
-    <section id="sustentacion" aria-labelledby="t-sus">
-      <h2 id="t-sus">3. Práctica de sustentación: pregunta al azar</h2>
-      <p class="bajada">El docente te hará al menos una pregunta individual. Practica: saca una pregunta, responde en voz alta en 60 segundos, mostrando tu código.</p>
-      <div class="tarjeta">
-        <div class="chips" id="sus-filtros" role="group" aria-label="Sesión"></div>
-        <div class="rejilla dos" style="margin-top:1rem;align-items:center">
-          <div class="tarjeta-pregunta" id="sus-pregunta" aria-live="polite">Presiona "Sacar pregunta".</div>
-          <div style="text-align:center"><div class="reloj" id="sus-reloj">60</div>
-            <div class="acciones" style="justify-content:center"><button class="boton primario" id="sus-sacar" type="button">🎲 Sacar pregunta</button><button class="boton" id="sus-pista" type="button">💡 Pista</button></div>
-          </div>
-        </div>
-        <p id="sus-texto-pista" class="nota" hidden></p>
-      </div>
-    </section>
-
-    <section id="simulacro" aria-labelledby="t-sim">
-      <h2 id="t-sim">4. Simulacro de la evaluación teórico-práctica</h2>
-      <p class="bajada">Diez preguntas de S1 a S4, del estilo de la evaluación. Cada respuesta trae la explicación.</p>
+    <section id="simulacro" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Simulacro estilo Quizizz</h2>
+      <p class="bajada">Doce preguntas de HTML, CSS y JavaScript, como las del Quizizz. Cada respuesta trae la explicación.</p>
       <div class="tarjeta" id="quiz-caja"></div>
     </section>
 
@@ -90,113 +111,159 @@
     var N = 5, el = LP1.el;
     LP1.iniciarPagina({ sesion: N });
 
-    // ========== 1. Recorrido del producto ==========
+    // ========== 1. Recorrido ==========
     LP1.recorrido(document.getElementById('recorrido-u1'), {
-      id: 'producto', ancho: 900, alto: 230, descripcion: 'Las cuatro sesiones que construyen el producto de la Unidad I',
+      id: 'producto', ancho: 900, alto: 230, descripcion: 'Las cuatro sesiones que preparan el examen de la Unidad I',
       nodos: [
-        { id: 's1', x: 15, y: 70, w: 180, h: 90, texto: 'S1 · Estructura\ny primer recurso', icono: '🌐' },
-        { id: 's2', x: 240, y: 70, w: 180, h: 90, texto: 'S2 · Vistas y\nplantillas', icono: '🎨' },
-        { id: 's3', x: 465, y: 70, w: 180, h: 90, texto: 'S3 · Vistas dinámicas\ny validación', icono: '⚡' },
+        { id: 's1', x: 15, y: 70, w: 180, h: 90, texto: 'S1 · Web, HTTP\ny estructura', icono: '🌐' },
+        { id: 's2', x: 240, y: 70, w: 180, h: 90, texto: 'S2 · Landing con\nCSS nativo', icono: '🎨' },
+        { id: 's3', x: 465, y: 70, w: 180, h: 90, texto: 'S3 · DOM, eventos\ny validación', icono: '⚡' },
         { id: 's4', x: 690, y: 70, w: 195, h: 90, texto: 'S4 · Formularios\nprocesados', icono: '📝' }
       ],
       aristas: [{ id: 'a1', de: 's1', a: 's2' }, { id: 'a2', de: 's2', a: 's3' }, { id: 'a3', de: 's3', a: 's4' }],
       pasos: [
-        { titulo: 'S1 · Estructura del proyecto y primer recurso', activos: ['s1'], html: '<ul><li>Carpeta del proyecto con <code>index.html</code>, <code>css/</code>, <code>js/</code>, <code>data/</code>.</li><li><code>data/productos.json</code>: tu entidad principal de POO como recurso web.</li><li>Sabes explicar el flujo request-response con DevTools → Network.</li></ul>' },
-        { titulo: 'S2 · Vistas responsive con plantillas reutilizables', activos: ['s1', 's2'], aristas: ['a1'], paquete: { arista: 'a1', texto: '+ vistas' }, html: '<ul><li>HTML semántico (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>).</li><li>Bootstrap 5 + <code>css/app.css</code> propio; se ve bien en móvil.</li><li>Cabecera y pie en <code>partials/</code>, insertados con <code>plantillas.js</code>.</li><li>Entidad de clasificación (p. ej. <code>Categoria</code>) y su relación con la principal.</li></ul>' },
-        { titulo: 'S3 · Interactividad con JavaScript', activos: ['s1', 's2', 's3'], aristas: ['a1', 'a2'], paquete: { arista: 'a2', texto: '+ DOM y eventos' }, html: '<ul><li>La tabla se genera desde los datos (<code>map</code> + plantillas de texto).</li><li>Filtros que reaccionan a eventos <code>input</code> y <code>change</code>.</li><li>Delegación de eventos en la tabla.</li><li>Validación en vivo con mensajes en español, incluida la selección del objeto relacionado.</li></ul>' },
-        { titulo: 'S4 · Formularios procesados e integrados', activos: ['s1', 's2', 's3', 's4'], aristas: ['a1', 'a2', 'a3'], paquete: { arista: 'a3', texto: '+ procesamiento', color: '#1f8a4c' }, html: '<ul><li>Registro y edición con <code>preventDefault</code>, <code>FormData</code> y conversión de tipos.</li><li>Regla de negocio (código no repetido) y estados de carga y error.</li><li>Resúmenes calculados (<code>reduce</code>).</li><li><strong>Esto es tu producto de la Unidad I</strong>, listo para sustentar.</li></ul>' }
+        { titulo: 'S1 · Web, HTTP y estructura del proyecto', activos: ['s1'], html: '<ul><li>Carpetas <code>css/</code>, <code>js/</code>, <code>img/</code> desde el inicio del examen.</li><li>Quizizz: cliente-servidor, métodos y códigos HTTP, partes de una URL.</li></ul>' },
+        { titulo: 'S2 · Landing con CSS nativo (el corazón del examen)', activos: ['s1', 's2'], aristas: ['a1'], paquete: { arista: 'a1', texto: '+ CSS' }, html: '<ul><li>HTML semántico con un solo <code>h1</code>.</li><li>Mobile first: base móvil y media queries con <code>min-width</code>.</li><li>Grid y Flexbox para reproducir el mockup.</li><li>Pseudoclases, transiciones, <code>@keyframes</code> y filtros.</li></ul>' },
+        { titulo: 'S3 · Interacción con JavaScript', activos: ['s1', 's2', 's3'], aristas: ['a1', 'a2'], paquete: { arista: 'a2', texto: '+ JS' }, html: '<ul><li>Menú hamburguesa: un listener de <code>click</code> que alterna una clase.</li><li>Segunda interacción: validación, pestañas, acordeón, modal o contador.</li><li>Quizizz: <code>querySelector</code>, <code>classList</code>, eventos, delegación.</li></ul>' },
+        { titulo: 'S4 · Formularios procesados', activos: ['s1', 's2', 's3', 's4'], aristas: ['a1', 'a2', 'a3'], paquete: { arista: 'a3', texto: '+ formularios', color: '#1f8a4c' }, html: '<ul><li>Si el mockup trae un formulario: <code>preventDefault</code>, validación y mensaje al usuario.</li><li>Quizizz: <code>FormData</code>, conversión de tipos, <code>map</code>, <code>filter</code>, <code>reduce</code>.</li></ul>' }
       ]
     }, N);
 
-    // ========== 2. Rúbrica ==========
-    var CRITERIOS = [
-      { c: 'Explica la arquitectura web, HTTP y la estructura cliente-servidor.', peso: 15 },
-      { c: 'Construye interfaces web con HTML, CSS y plantillas reutilizables.', peso: 25 },
-      { c: 'Aplica JavaScript, DOM, eventos y validación de formularios.', peso: 25 },
-      { c: 'Integra formularios, procesamiento básico de datos y presentación responsive.', peso: 20 },
-      { c: 'Sustenta la página web interactiva como producto de unidad.', peso: 15 }
+    // ========== 2. Simulador de 2 h 30 min ==========
+    var FASES = [
+      [10, 'Analizar el mockup: bloques, etiquetas, columnas, colores.'],
+      [25, 'HTML semántico completo, sin estilos.'],
+      [40, 'CSS base móvil: variables, tipografía, una columna.'],
+      [25, 'Media queries min-width hasta igualar el mockup.'],
+      [20, 'Pseudoclases, transiciones, animación y filtro.'],
+      [20, 'JavaScript: menú hamburguesa y segunda interacción.'],
+      [10, 'Revisión en 375, 768 y 1280 px; comprimir y entregar.']
     ];
-    var NIVELES = [['A', 20, 'Lo cumple completo y lo explica'], ['B', 15, 'Lo cumple con detalles menores'], ['C', 10, 'Lo cumple a medias'], ['D', 5, 'Apenas o no lo cumple']];
-    var elegidos = LP1.almacen.leer('rubrica-u1', {});
-    var cont = document.getElementById('rubrica');
+    var TOTAL = 150 * 60;
+    var contFases = document.getElementById('fases');
+    var acumulado = 0;
+    FASES.forEach(function (f, i) {
+      var desde = acumulado; acumulado += f[0];
+      contFases.append(el('div', { class: 'fase', 'data-i': i, html: '<small>' + desde + '–' + acumulado + ' min</small><span>' + f[1] + '</span>' }));
+    });
+    var estado = LP1.almacen.leer('examen-u1', { transcurrido: 0 });
+    var corriendo = false, intervalo = null, ultimo = 0;
+    var reloj = document.getElementById('reloj'), barra = document.getElementById('barra'), bIni = document.getElementById('iniciar');
+    function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+    function pintarReloj() {
+      var resta = TOTAL - estado.transcurrido;
+      reloj.textContent = fmt(resta);
+      reloj.classList.toggle('urgente', resta <= 15 * 60 && resta > 0);
+      barra.style.width = Math.min(100, estado.transcurrido / TOTAL * 100) + '%';
+      var min = estado.transcurrido / 60, acu = 0, actual = FASES.length - 1;
+      for (var i = 0; i < FASES.length; i++) { if (min < acu + FASES[i][0]) { actual = i; break; } acu += FASES[i][0]; }
+      contFases.querySelectorAll('.fase').forEach(function (f, i) { f.classList.toggle('actual', estado.transcurrido > 0 && i === actual && resta > 0); f.classList.toggle('hecha', i < actual && estado.transcurrido > 0); });
+      var aviso = document.getElementById('aviso-fase');
+      if (resta <= 0) aviso.innerHTML = '<strong class="mal">⏰ Tiempo terminado.</strong> En el examen real, lo que no subiste no cuenta: entrega siempre con 5 minutos de margen.';
+      else if (estado.transcurrido > 0) aviso.innerHTML = '<strong>Ahora:</strong> ' + FASES[actual][1] + (resta <= 15 * 60 ? ' <strong class="mal">¡Quedan menos de 15 minutos!</strong>' : '');
+      LP1.almacen.guardar('examen-u1', estado);
+    }
+    function tic(ahora) {
+      var factor = document.getElementById('rapido').checked ? 60 : 1;
+      estado.transcurrido = Math.min(TOTAL, estado.transcurrido + (ahora - ultimo) / 1000 * factor);
+      ultimo = ahora; pintarReloj();
+      if (estado.transcurrido >= TOTAL) pausar();
+    }
+    function pausar() { corriendo = false; clearInterval(intervalo); bIni.textContent = estado.transcurrido >= TOTAL ? '▶ Iniciar' : '▶ Continuar'; }
+    bIni.addEventListener('click', function () {
+      if (corriendo) return pausar();
+      if (estado.transcurrido >= TOTAL) estado.transcurrido = 0;
+      corriendo = true; ultimo = performance.now(); bIni.textContent = '⏸ Pausar';
+      intervalo = setInterval(function () { tic(performance.now()); }, 250);
+    });
+    document.getElementById('reiniciar').addEventListener('click', function () { pausar(); estado.transcurrido = 0; bIni.textContent = '▶ Iniciar'; pintarReloj(); });
+    pintarReloj();
+
+    var REQUISITOS = [
+      'Carpetas: index.html, css/estilos.css, js/app.js, img/.',
+      'HTML semántico: header, nav, main, section, footer; un solo h1.',
+      'Todas las imágenes con alt; todos los campos con label.',
+      'Etiqueta meta viewport.',
+      'CSS base para el celular, sin media queries.',
+      'Dos o más media queries con min-width.',
+      'Se ve bien en 375, 768 y 1280 px, sin desplazamiento horizontal.',
+      'Tres o más pseudoclases distintas y un pseudoelemento.',
+      'Una transición en un cambio de estado.',
+      'Una animación con @keyframes.',
+      'Un filtro CSS (filter o backdrop-filter).',
+      'Menú hamburguesa funcionando en el celular.',
+      'Una segunda interacción con JavaScript.',
+      'Consola sin errores rojos.',
+      'Sin frameworks, librerías ni plantillas; sin IA.',
+      'Colores, tipografía y orden fieles al mockup.',
+      'Carpeta ApellidoNombre_Caso## comprimida y subida; commit hecho.'
+    ];
+    var marcados = LP1.almacen.leer('lista-u1', {});
+    var lista = document.getElementById('lista');
+    function contar() {
+      var n = REQUISITOS.filter(function (r, i) { return marcados[i]; }).length;
+      document.getElementById('cumplidos').innerHTML = n + ' / ' + REQUISITOS.length + ' requisitos' + (n === REQUISITOS.length ? ' · <span class="ok">¡Listo para entregar! 🎉</span>' : '');
+    }
+    REQUISITOS.forEach(function (r, i) {
+      var c = el('input', { type: 'checkbox' }); c.checked = !!marcados[i];
+      c.addEventListener('change', function () { marcados[i] = c.checked; LP1.almacen.guardar('lista-u1', marcados); contar(); });
+      var l = el('label', {}, [c, el('span', { texto: r })]); lista.append(l);
+    });
+    document.getElementById('limpiar-lista').addEventListener('click', function () { marcados = {}; LP1.almacen.guardar('lista-u1', marcados); lista.querySelectorAll('input').forEach(function (c) { c.checked = false; }); contar(); });
+    contar();
+
+    // ========== 3. Rúbrica ==========
+    var CRITERIOS = [
+      { c: 'Fidelidad al mockup y estructura semántica', peso: 20 },
+      { c: 'Responsive mobile first y media queries', peso: 25 },
+      { c: 'Pseudoclases y pseudoelementos', peso: 15 },
+      { c: 'Transiciones, animaciones y filtros', peso: 20 },
+      { c: 'Interacción con JavaScript', peso: 15 },
+      { c: 'Organización del código y entrega', peso: 5 }
+    ];
+    var NIVELES = [['A', 20, 'Completo'], ['B', 15, 'Detalles menores'], ['C', 10, 'A medias'], ['D', 5, 'Casi nada']];
+    var elegidos = LP1.almacen.leer('rubrica-examen-u1', {});
+    var cont = document.getElementById('rubrica'), notaQuiz = document.getElementById('nota-quiz');
+    notaQuiz.value = LP1.almacen.leer('nota-quiz-u1', '');
     CRITERIOS.forEach(function (cr, i) {
       var niveles = el('div', { class: 'niveles', role: 'group', 'aria-label': 'Nivel del criterio ' + (i + 1) });
       NIVELES.forEach(function (n) {
         var b = el('button', { type: 'button', 'aria-pressed': String(elegidos[i] === n[0]), html: '<strong>' + n[0] + '</strong> · ' + n[1] + ' pts<br><span class="pista">' + n[2] + '</span>' });
-        b.addEventListener('click', function () { elegidos[i] = n[0]; LP1.almacen.guardar('rubrica-u1', elegidos); niveles.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); calcular(); });
+        b.addEventListener('click', function () { elegidos[i] = n[0]; LP1.almacen.guardar('rubrica-examen-u1', elegidos); niveles.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); calcular(); });
         niveles.append(b);
       });
       cont.append(el('div', { class: 'rubrica-fila' }, [el('div', { html: '<strong>' + (i + 1) + '.</strong> ' + cr.c + ' <span class="pista">(' + cr.peso + ' %)</span>' }), niveles]));
     });
+    notaQuiz.addEventListener('input', function () { LP1.almacen.guardar('nota-quiz-u1', notaQuiz.value); calcular(); });
     function calcular() {
       var total = 0, completos = 0, debiles = [];
       CRITERIOS.forEach(function (cr, i) {
         var n = NIVELES.filter(function (x) { return x[0] === elegidos[i]; })[0];
-        if (n) { completos++; total += cr.peso / 100 * n[1]; if (n[1] <= 10) debiles.push(i + 1); }
+        if (n) { completos++; total += cr.peso / 100 * n[1]; if (n[1] <= 10) debiles.push(cr.c.toLowerCase()); }
       });
-      var nota = document.getElementById('nota'), consejo = document.getElementById('consejo');
-      if (completos < CRITERIOS.length) { nota.textContent = '—'; consejo.innerHTML = 'Elige un nivel en los ' + CRITERIOS.length + ' criterios (' + completos + ' de ' + CRITERIOS.length + ').'; return; }
-      nota.textContent = total.toFixed(1) + ' / 20';
-      nota.className = 'nota-final ' + (total >= 13 ? 'ok' : 'mal');
-      consejo.innerHTML = debiles.length ? 'Refuerza los criterios <strong>' + debiles.join(', ') + '</strong> antes de sustentar. Vuelve a la guía de la sesión correspondiente.' : (total >= 17 ? 'Muy bien. Prepara una demo con un caso de éxito y uno de error.' : 'Vas bien. Sube a nivel A los criterios en B para asegurar la nota.');
+      var np = document.getElementById('nota-practica'), nprod = document.getElementById('nota-producto'), consejo = document.getElementById('consejo');
+      if (completos < CRITERIOS.length) { np.textContent = '—'; nprod.textContent = '—'; consejo.innerHTML = 'Elige un nivel en los ' + CRITERIOS.length + ' criterios (' + completos + ' de ' + CRITERIOS.length + ').'; return; }
+      np.textContent = total.toFixed(1); np.className = 'nota-final ' + (total >= 13 ? 'ok' : 'mal');
+      var q = parseFloat(notaQuiz.value);
+      if (isNaN(q)) { nprod.textContent = '—'; } else { var p = 0.7 * total + 0.3 * Math.min(20, Math.max(0, q)); nprod.textContent = p.toFixed(1); nprod.className = 'nota-final ' + (p >= 13 ? 'ok' : 'mal'); }
+      consejo.innerHTML = debiles.length ? 'Practica de nuevo: <strong>' + debiles.join(', ') + '</strong>. Repasa los laboratorios de S2 (taller de efectos y media queries) y S3.' : 'Vas bien. Repite el simulador con otro mockup y mejora tu tiempo.';
     }
     calcular();
 
-    // ========== 3. Preguntas de sustentación ==========
-    var PREG = [
-      [1, 'Abre DevTools → Network y explica qué peticiones hace tu página al cargar y qué código de estado devolvió cada una.', 'Busca el documento HTML, el CSS, los JS, las plantillas y los JSON. Todos deberían dar 200.'],
-      [1, '¿Por qué tu proyecto no funciona si abres el HTML con doble clic?', 'fetch y file://. Necesitas un servidor HTTP (Live Server).'],
-      [1, '¿Qué diferencia hay entre un 404 y un 500? Da un ejemplo en tu sistema.', '404: el cliente pidió algo que no existe. 500: el servidor falló al atenderlo.'],
-      [1, 'Muestra tu entidad principal en JSON y explica cómo se relaciona con la clase que hiciste en POO.', 'Mismos atributos; el JSON es la forma de texto que viaja por HTTP.'],
-      [2, '¿Por qué usaste <main> y <nav> en lugar de <div>? ¿Qué gana el usuario?', 'Significado, accesibilidad (lectores de pantalla), SEO, código legible.'],
-      [2, 'Si mañana agregamos "Ventas" al menú, ¿cuántos archivos cambias y por qué?', 'Uno: partials/header.html. Es el punto de las plantillas reutilizables.'],
-      [2, 'Muestra tu página en modo móvil. ¿Qué clases de Bootstrap hacen que se reorganice?', 'col-12 col-sm-6 col-lg-3, d-flex, navbar-expand-lg, table-responsive.'],
-      [2, '¿Cómo se relaciona tu entidad de clasificación con la principal? ¿Dónde se ve en la interfaz?', 'categoriaId en el producto; el select del formulario y la columna Categoría.'],
-      [3, 'Explica línea por línea cómo se genera tu tabla a partir de los datos.', 'Api.listar → filter → map con plantilla de texto → join → innerHTML.'],
-      [3, '¿Qué es la delegación de eventos y dónde la usaste?', 'Un listener en el contenedor; el clic sube (burbuja) y closest() encuentra el botón.'],
-      [3, 'Escribe un dato inválido en tu formulario y explica qué validación lo detecta: la de HTML5 o la tuya.', 'validity (required, min...) vs reglas propias (formato del código).'],
-      [3, '¿Por qué usas textContent o escapas el texto antes de usar innerHTML?', 'Para no interpretar HTML escrito por el usuario (inyección).'],
-      [4, '¿Qué pasa en tu código desde que presiono Guardar hasta que veo la fila nueva?', 'submit → preventDefault → validar → FormData → convertir → regla → Api.crear → pintar → aviso.'],
-      [4, '¿Por qué conviertes los valores del FormData? Muestra un caso donde fallaría sin convertir.', 'Todo es string: "5.50" + 1 = "5.501". El checkbox sin marcar no aparece.'],
-      [4, 'Simula que el servidor falla. ¿Qué ve el usuario y qué pasa con lo que escribió?', 'Mensaje de error, botón habilitado, formulario intacto (try/catch).'],
-      [4, '¿Cuándo usarías method="get" y cuándo "post" en un formulario?', 'GET para buscar o filtrar (URL compartible); POST para crear o modificar.']
-    ];
-    var filtro = 0, cf = document.getElementById('sus-filtros');
-    [[0, 'Todas'], [1, 'S1'], [2, 'S2'], [3, 'S3'], [4, 'S4']].forEach(function (f) {
-      var b = el('button', { type: 'button', texto: f[1], 'aria-pressed': String(f[0] === filtro) });
-      b.addEventListener('click', function () { filtro = f[0]; cf.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); });
-      cf.append(b);
-    });
-    var actual = null, cuenta = null, anterior = -1;
-    var reloj = document.getElementById('sus-reloj'), tPista = document.getElementById('sus-texto-pista');
-    document.getElementById('sus-sacar').addEventListener('click', function () {
-      var pool = PREG.map(function (p, i) { return i; }).filter(function (i) { return !filtro || PREG[i][0] === filtro; });
-      var i; do { i = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && i === anterior);
-      anterior = i; actual = PREG[i];
-      var caja = document.getElementById('sus-pregunta');
-      caja.innerHTML = '<span><span class="estado e3">S' + actual[0] + '</span> ' + LP1.escapar(actual[1]) + '</span>';
-      caja.classList.remove('aparecer'); void caja.offsetWidth; caja.classList.add('aparecer');
-      tPista.hidden = true;
-      clearInterval(cuenta); var s = 60; reloj.textContent = s; reloj.classList.remove('urgente');
-      cuenta = setInterval(function () { s--; reloj.textContent = s; if (s <= 10) reloj.classList.add('urgente'); if (s <= 0) { clearInterval(cuenta); reloj.textContent = '⏰'; } }, 1000);
-    });
-    document.getElementById('sus-pista').addEventListener('click', function () {
-      if (!actual) return;
-      tPista.hidden = false; tPista.innerHTML = '<strong>Qué debería mencionar tu respuesta:</strong> ' + LP1.escapar(actual[2]);
-    });
-
-    // ========== 4. Simulacro ==========
+    // ========== 4. Simulacro estilo Quizizz ==========
     LP1.quiz(document.getElementById('quiz-caja'), [
-      { p: '[S1] ¿Qué servicio traduce <code>bomstart.pe</code> a una dirección IP?', o: ['HTTP', 'DNS', 'TLS', 'HTML'], c: 1, e: 'El DNS es la agenda de internet: nombre → IP.' },
-      { p: '[S1] ¿Qué método HTTP corresponde a "registrar un producto nuevo"?', o: ['GET', 'POST', 'DELETE', 'HEAD'], c: 1, e: 'POST crea; GET lee; PUT actualiza; DELETE elimina.' },
-      { p: '[S1] ¿Cuál es la respuesta correcta a <code>DELETE /productos/3</code> cuando se eliminó bien y no hay nada que devolver?', o: ['200 OK con el producto', '204 No Content', '201 Created', '302 Found'], c: 1, e: '204: éxito sin cuerpo de respuesta.' },
-      { p: '[S2] ¿Qué selector CSS elige solo los <code>&lt;li&gt;</code> que son hijos directos de <code>.lista</code>?', o: ['<code>.lista li</code>', '<code>.lista &gt; li</code>', '<code>.lista + li</code>', '<code>li.lista</code>'], c: 1, e: '> es "hijo directo"; el espacio es "descendiente a cualquier nivel".' },
-      { p: '[S2] En Bootstrap, ¿cuántas tarjetas por fila muestra <code>col-sm-6 col-xl-3</code> en una pantalla de 1024 px?', o: ['1', '2', '3', '4'], c: 1, e: '1024 ≥ 576 (sm) pero < 1200 (xl): rige col-sm-6, es decir 2 por fila.' },
-      { p: '[S2] ¿Qué ventaja da <code>box-sizing: border-box</code>?', o: ['Hace la caja invisible', 'El width incluye padding y borde: la caja mide lo que declaras', 'Quita los márgenes', 'Centra el contenido'], c: 1, e: 'Sin él, padding y borde se suman al width declarado.' },
-      { p: '[S3] ¿Qué devuelve <code>document.querySelectorAll(".producto")</code>?', o: ['El primer elemento con esa clase', 'Una lista (NodeList) con todos los elementos con esa clase', 'Un string', 'El número de elementos'], c: 1, e: 'querySelector devuelve uno; querySelectorAll, todos los que coinciden.' },
-      { p: '[S3] ¿En qué orden se ejecutan los listeners de burbuja en <code>tbody &gt; tr &gt; td &gt; button</code> al hacer clic en el botón?', o: ['tbody, tr, td, button', 'button, td, tr, tbody', 'Solo button', 'Al azar'], c: 1, e: 'La burbuja sube desde el objetivo hacia los ancestros.' },
-      { p: '[S4] <code>Object.fromEntries(new FormData(form))</code> devuelve <code>{ stock: "12" }</code>. ¿Qué tipo tiene <code>stock</code>?', o: ['number', 'string', 'boolean', 'undefined'], c: 1, e: 'Todo lo que viene de un formulario es texto hasta que lo conviertes con Number().' },
-      { p: '[S4] ¿Por qué el botón Guardar se deshabilita mientras se espera al servidor?', o: ['Por estética', 'Para evitar envíos duplicados por doble clic', 'Porque lo exige HTML5', 'Para validar'], c: 1, e: 'Un doble clic podría registrar dos veces el mismo producto.' }
+      { p: '[HTML] ¿Qué etiqueta debe aparecer <strong>una sola vez</strong> por página?', o: ['<code>&lt;section&gt;</code>', '<code>&lt;main&gt;</code>', '<code>&lt;article&gt;</code>', '<code>&lt;nav&gt;</code>'], c: 1, e: 'main marca el contenido principal: uno solo por documento.' },
+      { p: '[HTML] ¿Qué atributo hace obligatorio un campo de formulario?', o: ['<code>pattern</code>', '<code>required</code>', '<code>placeholder</code>', '<code>name</code>'], c: 1, e: 'required activa la validación nativa valueMissing.' },
+      { p: '[HTML] ¿Qué une un <code>&lt;label&gt;</code> con su <code>&lt;input&gt;</code>?', o: ['El atributo class', 'El atributo for del label con el id del input', 'El atributo name', 'Estar en la misma línea'], c: 1, e: 'for="correo" en el label apunta al input con id="correo": al hacer clic en el texto se enfoca el campo.' },
+      { p: '[CSS] ¿Qué media query es propia de un CSS mobile first?', o: ['<code>@media (max-width: 900px)</code>', '<code>@media (min-width: 900px)</code>', '<code>@media print</code>', '<code>@media (orientation: portrait)</code>'], c: 1, e: 'Mobile first: la base es el celular y min-width suma reglas desde ese ancho en adelante.' },
+      { p: '[CSS] ¿Qué propiedad crea una rejilla de tres columnas iguales?', o: ['<code>display: flex; flex: 3;</code>', '<code>grid-template-columns: repeat(3, 1fr);</code>', '<code>columns: 3px;</code>', '<code>float: left;</code>'], c: 1, e: 'Con display: grid, repeat(3, 1fr) reparte el espacio en tres partes iguales.' },
+      { p: '[CSS] ¿Qué pseudoelemento inserta contenido antes del contenido de un elemento?', o: ['<code>:before-child</code>', '<code>::before</code>', '<code>:first</code>', '<code>::marker-start</code>'], c: 1, e: '::before (con content) crea un hijo visual al inicio; ::after, al final.' },
+      { p: '[CSS] Quieres que un botón suba suavemente al pasar el mouse. ¿Qué combinación usas?', o: ['<code>animation</code> sin @keyframes', '<code>transition: transform .25s</code> y <code>:hover { transform: translateY(-3px) }</code>', '<code>filter: blur()</code>', '<code>position: absolute</code>'], c: 1, e: 'transition suaviza el cambio entre el estado normal y :hover.' },
+      { p: '[CSS] ¿Qué hace <code>filter: grayscale(1)</code>?', o: ['Oculta el elemento', 'Muestra el elemento en escala de grises', 'Lo hace transparente', 'Lo gira 1 grado'], c: 1, e: 'grayscale(1) quita todo el color; grayscale(0) lo deja como estaba.' },
+      { p: '[CSS] ¿Qué falta para que funcione <code>.titulo { animation: entrar 1s; }</code>?', o: ['Un :hover', 'Definir <code>@keyframes entrar { ... }</code>', 'JavaScript', 'Una media query'], c: 1, e: 'La animación necesita unos @keyframes con el mismo nombre.' },
+      { p: '[JS] ¿Qué código abre y cierra un menú en cada clic?', o: ['<code>menu.classList.add("abierto")</code>', '<code>menu.classList.toggle("abierto")</code>', '<code>menu.style = "abierto"</code>', '<code>menu.innerHTML = "abierto"</code>'], c: 1, e: 'toggle agrega la clase si no está y la quita si está; el CSS hace el resto.' },
+      { p: '[JS] ¿Qué evita que la página se recargue al enviar un formulario?', o: ['<code>return true</code>', '<code>evento.preventDefault()</code>', '<code>form.reset()</code>', '<code>evento.stopPropagation()</code>'], c: 1, e: 'preventDefault cancela el envío tradicional del navegador.' },
+      { p: '[JS] ¿Qué devuelve <code>document.querySelector(".tarjeta")</code>?', o: ['Todas las tarjetas', 'La primera tarjeta que encuentre (o null)', 'Un número', 'El CSS de la tarjeta'], c: 1, e: 'querySelector devuelve el primer elemento que coincide; querySelectorAll, todos.' }
     ], N);
   })();
   </script>

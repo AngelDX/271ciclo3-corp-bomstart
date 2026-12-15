@@ -69,7 +69,7 @@ Artefactos de referencia: [Producto integrado U1](u1/index.md).
 |---|---|---|---|
 | REQ | {{PRODUCTO_U1_REQ}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 | BD1 | {{PRODUCTO_U1_BD1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
-| LP1 | Página web interactiva (plantillas + formularios). | Vistas responsive con plantillas, entidad principal y de clasificación, formularios validados y procesados, `README.md`. | Pantallas que siguen el prototipo de REQ; entidades alineadas al modelo de BD1. |
+| LP1 | Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos. | Examen práctico individual (mockup → landing en 2 h 30 min) y Quizizz; en el proyecto, la landing y la página de la entidad principal. | Pantallas que siguen el prototipo de REQ; entidades alineadas al modelo de BD1. |
 
 ### Entregables de Unidad 2
 

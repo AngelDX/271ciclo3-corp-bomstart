@@ -18,7 +18,7 @@ const Validaciones = {
     categoriaId: (v) => (v ? '' : 'Elige una categoría.'),
   },
 
-  /** Valida un campo, pinta el estado en Bootstrap y devuelve true si es válido. */
+  /** Valida un campo, marca su estado con las clases es-valido / es-invalido y devuelve true si es válido. */
   validarCampo(campo, reglas) {
     let mensaje = '';
     const v = campo.validity; // validación nativa de HTML5 primero, con mensajes en español
@@ -29,10 +29,10 @@ const Validaciones = {
     else if (v.stepMismatch) mensaje = 'El valor no respeta el incremento permitido.';
     else if (v.tooLong) mensaje = `Máximo ${campo.maxLength} caracteres.`;
     else if (reglas[campo.name]) mensaje = reglas[campo.name](campo.value, campo.form);
-    campo.classList.toggle('is-invalid', mensaje !== '');
-    campo.classList.toggle('is-valid', mensaje === '');
+    campo.classList.toggle('es-invalido', mensaje !== '');
+    campo.classList.toggle('es-valido', mensaje === '');
     campo.setAttribute('aria-invalid', String(mensaje !== ''));
-    const ayuda = campo.closest('.input-group, div')?.querySelector('.invalid-feedback');
+    const ayuda = campo.closest('.campo')?.querySelector('.ayuda-error');
     if (ayuda) ayuda.textContent = mensaje;
     return mensaje === '';
   },
@@ -45,7 +45,7 @@ const Validaciones = {
     campos.forEach((campo) => {
       campo.addEventListener('blur', () => Validaciones.validarCampo(campo, reglas));
       campo.addEventListener('input', () => {
-        if (campo.classList.contains('is-invalid') || campo.classList.contains('is-valid')) {
+        if (campo.classList.contains('es-invalido') || campo.classList.contains('es-valido')) {
           Validaciones.validarCampo(campo, reglas);
         }
       });
@@ -55,6 +55,7 @@ const Validaciones = {
 
   /** Quita las marcas de validación (al limpiar o abrir el formulario). */
   limpiar(formulario) {
-    formulario.querySelectorAll('.is-valid, .is-invalid').forEach((c) => c.classList.remove('is-valid', 'is-invalid'));
+    formulario.querySelectorAll('.es-valido, .es-invalido').forEach((c) => c.classList.remove('es-valido', 'es-invalido'));
+    formulario.querySelectorAll('.ayuda-error').forEach((a) => { a.textContent = ''; });
   },
 };

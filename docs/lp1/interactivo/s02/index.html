@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S2 · Interfaces con HTML, CSS y Bootstrap · LP1 BomStart</title>
-  <meta name="description" content="Maqueta semántica, modelo de caja, flexbox, rejilla responsive de Bootstrap y plantillas reutilizables, con laboratorios en vivo.">
+  <title>S2 · Landing page con HTML y CSS nativo · LP1 BomStart</title>
+  <meta name="description" content="Del mockup a la landing: HTML semántico, mobile first, media queries, pseudoclases, transiciones, animaciones y filtros con CSS nativo.">
   <link rel="stylesheet" href="../assets/lp1.css">
   <style>
     /* ---- Maqueta semántica ---- */
@@ -12,7 +12,6 @@
     .maqueta button { border: 2px dashed var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); padding: .7rem; cursor: pointer; font: inherit; text-align: left; transition: background .2s, border-color .2s; }
     .maqueta button[aria-pressed="true"] { background: var(--marca-suave); border-color: var(--marca); border-style: solid; }
     .maqueta .m-main { grid-area: main; min-height: 150px; display: grid; gap: 6px; }
-    .maqueta .m-main > button { min-height: 0; }
     .linea-codigo { display: block; padding: 0 .3rem; border-radius: 4px; transition: background .25s; }
     .linea-codigo.on { background: rgba(245, 165, 36, .3); }
     /* ---- Modelo de caja ---- */
@@ -27,18 +26,56 @@
     .flex-escena .item { background: var(--marca); color: #fff; border-radius: 8px; padding: .6rem .8rem; font: 700 .85rem var(--fuente); transition: all .35s; }
     .flex-escena .item:nth-child(2) { padding-top: 1.4rem; padding-bottom: 1.4rem; background: #1c87bf; }
     .flex-escena .item:nth-child(4) { background: #f5a524; color: #1d2433; }
-    /* ---- Rejilla Bootstrap simulada ---- */
-    .pantalla { margin: .8rem auto 0; border: 10px solid #2b3240; border-radius: 16px; background: #fff; padding: 10px; transition: width .25s; overflow: hidden; }
-    .rej { display: flex; flex-wrap: wrap; margin: -5px; }
-    .rej > div { padding: 5px; transition: width .35s; }
-    .rej .card-sim { background: #e3f0f8; border: 1px solid #b8d8ea; border-radius: 8px; padding: .5rem; font: 600 .75rem var(--fuente); color: #0f5f8c; min-height: 70px; }
+    /* ---- Pantalla simulada (mobile first) ---- */
+    .pantalla { margin: .8rem auto 0; border: 10px solid #2b3240; border-radius: 16px; background: #fff; transition: width .25s; overflow: hidden; color: #1d2433; }
+    .pantalla .p-cab { background: #0f5f8c; color: #fff; padding: .45rem .7rem; display: flex; justify-content: space-between; align-items: center; font: 700 .8rem var(--fuente); }
+    .pantalla .p-menu { display: flex; gap: .7rem; font-weight: 500; }
+    .pantalla .p-hero { background: linear-gradient(135deg, #0f5f8c, #1c87bf); color: #fff; padding: .9rem .7rem; display: grid; gap: .6rem; align-items: center; transition: all .3s; }
+    .pantalla .p-hero b { font-size: 1.1rem; display: block; }
+    .pantalla .p-img { background: rgba(255,255,255,.25); border-radius: 8px; height: 70px; display: grid; place-items: center; font-size: 1.6rem; }
+    .pantalla .p-rej { display: grid; gap: 8px; padding: .7rem; transition: all .3s; }
+    .pantalla .p-card { background: #e3f0f8; border: 1px solid #b8d8ea; border-radius: 8px; padding: .5rem; font: 600 .75rem var(--fuente); color: #0f5f8c; min-height: 56px; }
     .bp { display: flex; gap: 4px; flex-wrap: wrap; margin-top: .5rem; }
     .bp span { font: 700 .75rem var(--mono); padding: .15rem .5rem; border-radius: 6px; background: var(--borde); color: var(--suave); }
     .bp span.on { background: var(--marca); color: #fff; }
+    /* ---- Taller de efectos ---- */
+    .escenario { display: grid; place-items: center; min-height: 260px; border-radius: 12px; background: repeating-conic-gradient(var(--fondo) 0 25%, var(--superficie) 0 50%) 0 0 / 24px 24px; overflow: hidden; }
+    .muestra { width: 180px; height: 180px; border-radius: 18px; display: grid; place-items: center; text-align: center; color: #fff; font: 800 1.1rem var(--fuente);
+      background: linear-gradient(135deg, #f5a524, #c2362b 45%, #6d4bd1 80%, #0f5f8c); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    .muestra span { font-size: 3rem; display: block; }
+    .pestanas-ef { display: flex; gap: .3rem; flex-wrap: wrap; margin-bottom: .8rem; }
+    .pestanas-ef button { border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); border-radius: 999px; padding: .35rem .9rem; font: 700 .85rem var(--fuente); cursor: pointer; }
+    .pestanas-ef button[aria-selected="true"] { background: var(--marca); border-color: var(--marca); color: #fff; }
+    :root[data-tema="oscuro"] .pestanas-ef button[aria-selected="true"] { color: #0b1020; }
+    .deslizador { display: grid; grid-template-columns: 9rem 1fr 4.2rem; gap: .5rem; align-items: center; font: .85rem var(--mono); margin-bottom: .35rem; }
+    .deslizador output { text-align: right; }
+    /* ---- Pseudoclases de estado (demo en vivo) ---- */
+    .demo-estados { display: grid; gap: .8rem; }
+    .demo-estados .d-boton { padding: .6rem 1rem; border-radius: 10px; border: 2px solid #0f5f8c; background: #0f5f8c; color: #fff; font: 700 .95rem var(--fuente); cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+    .demo-estados .d-boton:hover { background: #0a4566; transform: translateY(-3px); box-shadow: 0 8px 18px rgba(15,95,140,.35); }
+    .demo-estados .d-boton:active { transform: translateY(1px) scale(.98); }
+    .demo-estados .d-boton:focus-visible { outline: 3px solid #f5a524; outline-offset: 3px; }
+    .demo-estados input.d-campo { padding: .5rem .7rem; border: 2px solid var(--borde); border-radius: 10px; font: inherit; width: 100%; background: var(--superficie); color: var(--texto); transition: border-color .2s, box-shadow .2s; }
+    .demo-estados input.d-campo:focus { outline: none; border-color: #0f5f8c; box-shadow: 0 0 0 4px rgba(15,95,140,.15); }
+    .demo-estados input.d-campo:user-invalid { border-color: #c2362b; }
+    .demo-estados input.d-campo:valid:not(:placeholder-shown) { border-color: #1f8a4c; }
+    .demo-estados .d-check:checked + span { text-decoration: line-through; color: var(--suave); }
+    .demo-estados ul { margin: 0; padding-left: 1.2rem; }
+    .demo-estados li:nth-child(odd) { background: var(--marca-suave); }
+    .demo-estados li:first-child::before { content: "⭐ "; }
+    .demo-estados a.d-enlace { position: relative; text-decoration: none; font-weight: 700; }
+    .demo-estados a.d-enlace::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: #f5a524; transition: width .25s; }
+    .demo-estados a.d-enlace:hover::after { width: 100%; }
     /* ---- Selectores ---- */
     .muestra-dom { border: 1px solid var(--borde); border-radius: 10px; padding: .8rem; background: var(--fondo); font-size: .9rem; }
     .muestra-dom * { transition: outline .2s, background .2s; }
     .muestra-dom .elegido { outline: 3px solid #f5a524; background: rgba(245,165,36,.18); }
+    @keyframes rebotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+    @keyframes latir { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+    @keyframes girar360 { to { transform: rotate(360deg); } }
+    @keyframes aparecerLab { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes deslizar { 0% { transform: translateX(-120px); } 50% { transform: translateX(120px); } 100% { transform: translateX(-120px); } }
+    @keyframes sacudirLab { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
   </style>
 </head>
 <body>
@@ -55,17 +92,23 @@
   <main id="principal" class="contenedor">
     <div class="portada">
       <span class="etiqueta">Unidad 1 · Sesión 2</span>
-      <h1>Interfaces web con HTML, CSS y plantillas reutilizables</h1>
-      <p>HTML dice <strong>qué es</strong> cada parte, CSS dice <strong>cómo se ve</strong> y las plantillas evitan copiar la misma cabecera en cada página. Hoy armas las vistas de BomStart, responsive, con Bootstrap.</p>
+      <h1>Landing page con HTML y CSS nativo</h1>
+      <p>HTML dice <strong>qué es</strong> cada parte; CSS dice <strong>cómo se ve</strong> en cada pantalla y <strong>cómo se mueve</strong>. Sin frameworks: mobile first, media queries, pseudoclases, transiciones, animaciones y filtros, escritos a mano. Es exactamente lo que harás en el examen práctico.</p>
       <div class="acciones">
         <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la sesión</a>
-        <a class="boton" href="#lab-grid">Rejilla responsive</a>
+        <a class="boton" href="#lab-efectos">Taller de efectos</a>
         <a class="boton" href="#quiz">Mini-quiz</a>
       </div>
     </div>
 
+    <section id="proceso" aria-labelledby="t-pro">
+      <h2 id="t-pro">1. Del mockup a la landing, paso a paso</h2>
+      <p class="bajada">El orden que te ahorra tiempo en el examen de 2 h 30 min. Avanza con los botones o con las flechas ← →.</p>
+      <div class="tarjeta" id="recorrido-proceso"></div>
+    </section>
+
     <section id="semantica" aria-labelledby="t-sem">
-      <h2 id="t-sem">1. Laboratorio: la maqueta semántica de BomStart</h2>
+      <h2 id="t-sem">2. Laboratorio: la maqueta semántica</h2>
       <p class="bajada">Haz clic en una zona de la página: se ilumina su etiqueta en el código y te dice por qué se usa esa y no un <code>&lt;div&gt;</code>.</p>
       <div class="rejilla dos">
         <div class="tarjeta">
@@ -74,22 +117,16 @@
             <button type="button" data-zona="nav" style="grid-area:nav">&lt;nav&gt; Inicio · Productos · Categorías</button>
             <div class="m-main">
               <button type="button" data-zona="main">&lt;main&gt; contenido principal</button>
-              <button type="button" data-zona="section">&lt;section&gt; tabla de productos</button>
+              <button type="button" data-zona="section">&lt;section class="hero"&gt; título y botón</button>
               <button type="button" data-zona="article">&lt;article&gt; tarjeta de categoría</button>
             </div>
-            <button type="button" data-zona="aside" style="grid-area:aside">&lt;aside&gt; formulario nueva categoría</button>
+            <button type="button" data-zona="aside" style="grid-area:aside">&lt;aside&gt; dato extra</button>
             <button type="button" data-zona="footer" style="grid-area:footer">&lt;footer&gt; créditos</button>
           </div>
           <div id="sem-explica" class="nota" aria-live="polite">Elige una zona.</div>
         </div>
         <pre class="codigo" id="sem-codigo" aria-label="Código de la maqueta"></pre>
       </div>
-    </section>
-
-    <section id="plantillas" aria-labelledby="t-pla">
-      <h2 id="t-pla">2. Plantillas reutilizables: escribir la cabecera una sola vez</h2>
-      <p class="bajada">BomStart tiene 4 páginas y una sola cabecera. Mira cómo se arma cada página y qué cambia cuando en la Unidad 2 lo hace el servidor con Thymeleaf.</p>
-      <div class="tarjeta" id="recorrido-plantillas"></div>
     </section>
 
     <section id="lab-caja" aria-labelledby="t-caja">
@@ -113,64 +150,93 @@
 
     <section id="lab-flex" aria-labelledby="t-flex">
       <h2 id="t-flex">4. Laboratorio: Flexbox en acción</h2>
-      <p class="bajada">Flexbox alinea elementos en una fila o columna. Es lo que usa Bootstrap por dentro (<code>d-flex</code>, <code>justify-content-between</code>...). Cambia las propiedades del contenedor.</p>
+      <p class="bajada">Flexbox alinea elementos en una fila o una columna: barra de navegación, botones del hero, tarjetas que se envuelven. Cambia las propiedades del contenedor.</p>
       <div class="tarjeta">
         <div id="flex-controles"></div>
         <div class="rejilla dos" style="margin-top:.8rem">
           <div class="flex-escena" id="flex-escena">
             <div class="item">Arroz</div><div class="item">Leche</div><div class="item">Agua</div><div class="item">Detergente</div><div class="item">Azúcar</div>
           </div>
-          <div><pre class="codigo" id="flex-css"></pre><p class="pista" id="flex-bootstrap"></p></div>
+          <div><pre class="codigo" id="flex-css"></pre><p class="pista" id="flex-uso"></p></div>
         </div>
       </div>
     </section>
 
-    <section id="lab-grid" aria-labelledby="t-grid">
-      <h2 id="t-grid">5. Laboratorio: la rejilla responsive de Bootstrap</h2>
-      <p class="bajada">Bootstrap divide cada fila en <strong>12 columnas</strong>. Con <code>col-12 col-sm-6 col-lg-3</code> una tarjeta ocupa 12, 6 o 3 columnas según el ancho de la pantalla. Arrastra el ancho de la "pantalla" y cambia las clases.</p>
+    <section id="lab-mq" aria-labelledby="t-mq">
+      <h2 id="t-mq">5. Laboratorio: mobile first con media queries</h2>
+      <p class="bajada">Escribe primero la versión del celular y <strong>suma</strong> columnas con <code>@media (min-width: ...)</code>. Elige cuántas columnas quieres en cada tamaño, arrastra el ancho de la "pantalla" y mira qué regla manda.</p>
       <div class="tarjeta">
         <div class="fila">
-          <div class="campo"><label for="g-xs">Base (xs)</label><select id="g-xs"></select></div>
-          <div class="campo"><label for="g-sm">≥ 576 px (sm)</label><select id="g-sm"></select></div>
-          <div class="campo"><label for="g-md">≥ 768 px (md)</label><select id="g-md"></select></div>
-          <div class="campo"><label for="g-lg">≥ 992 px (lg)</label><select id="g-lg"></select></div>
+          <div class="campo"><label for="mq-base">Base (celular)</label><select id="mq-base"></select></div>
+          <div class="campo"><label for="mq-600">min-width: 600px</label><select id="mq-600"></select></div>
+          <div class="campo"><label for="mq-900">min-width: 900px</label><select id="mq-900"></select></div>
+          <div class="campo"><label for="mq-1200">min-width: 1200px</label><select id="mq-1200"></select></div>
         </div>
-        <div class="campo"><label for="g-ancho">Ancho de pantalla: <output id="g-o-ancho">1024</output> px</label><input id="g-ancho" type="range" min="320" max="1400" value="1024" step="2"></div>
-        <div class="chips" id="g-dispositivos"></div>
-        <div class="bp" id="g-bp" aria-live="polite"></div>
-        <pre class="codigo" id="g-codigo"></pre>
-        <div style="overflow-x:auto"><div class="pantalla" id="g-pantalla"><div class="rej" id="g-rej"></div></div></div>
+        <label style="display:flex;gap:.5rem;align-items:center;font-weight:600;margin-bottom:.6rem"><input type="checkbox" id="mq-hero" checked> El hero pasa a dos columnas desde 900 px y el menú se muestra en línea</label>
+        <div class="campo"><label for="mq-ancho">Ancho de pantalla: <output id="mq-o-ancho">375</output> px</label><input id="mq-ancho" type="range" min="320" max="1400" value="375" step="5"></div>
+        <div class="chips" id="mq-dispositivos"></div>
+        <div class="bp" id="mq-bp" aria-live="polite"></div>
+        <div class="rejilla dos" style="margin-top:.6rem">
+          <pre class="codigo" id="mq-codigo"></pre>
+          <div style="overflow:hidden"><div class="pantalla" id="mq-pantalla"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-efectos" aria-labelledby="t-ef">
+      <h2 id="t-ef">6. Taller de efectos: filtros, transformaciones, transiciones y animaciones</h2>
+      <p class="bajada">Elige una pestaña, mueve los controles y copia el CSS generado a tu landing.</p>
+      <div class="tarjeta">
+        <div class="pestanas-ef" role="tablist" id="ef-pestanas"></div>
+        <div class="rejilla dos">
+          <div>
+            <div id="ef-controles"></div>
+            <pre class="codigo" id="ef-codigo"></pre>
+            <p class="nota" id="ef-nota" style="margin-bottom:0"></p>
+          </div>
+          <div class="escenario" id="ef-escenario"><div class="muestra" id="ef-muestra" tabindex="0"><div><span>🛒</span>BomStart</div></div></div>
+        </div>
       </div>
     </section>
 
     <section id="lab-selectores" aria-labelledby="t-sel">
-      <h2 id="t-sel">6. Laboratorio: ¿a quién le aplica mi CSS?</h2>
-      <p class="bajada">Escribe un selector y mira qué elementos atrapa. Prueba los de la lista: etiqueta, clase, id, atributo, descendiente, hijo directo, pseudoclases.</p>
-      <div class="tarjeta">
-        <div class="campo"><label for="sel-entrada">Selector CSS</label><input id="sel-entrada" value=".producto.agotado" spellcheck="false" style="font-family:var(--mono)"></div>
-        <div class="chips" id="sel-ejemplos"></div>
-        <p id="sel-resultado" aria-live="polite" class="pista"></p>
-        <div class="muestra-dom" id="sel-dom">
-          <h3 id="titulo">Productos</h3>
-          <ul class="lista">
-            <li class="producto" data-cat="bebidas">Agua mineral <span class="precio">S/ 1.80</span></li>
-            <li class="producto agotado" data-cat="bebidas">Gaseosa 1.5 L <span class="precio">S/ 6.50</span></li>
-            <li class="producto" data-cat="lacteos">Leche evaporada <span class="precio">S/ 4.30</span></li>
-            <li class="producto oferta" data-cat="abarrotes">Arroz 5 kg <span class="precio">S/ 24.90</span></li>
-          </ul>
-          <p>Total: <span class="precio total">S/ 37.50</span></p>
+      <h2 id="t-sel">7. Laboratorio: selectores y pseudoclases</h2>
+      <p class="bajada">A la izquierda, escribe un selector y mira qué elementos atrapa (incluidas pseudoclases de posición como <code>:nth-child</code>). A la derecha, pseudoclases de <strong>estado</strong> funcionando de verdad: pasa el mouse, haz clic, escribe.</p>
+      <div class="rejilla dos">
+        <div class="tarjeta">
+          <div class="campo"><label for="sel-entrada">Selector CSS</label><input id="sel-entrada" value="li:nth-child(even)" spellcheck="false" style="font-family:var(--mono)"></div>
+          <div class="chips" id="sel-ejemplos"></div>
+          <p id="sel-resultado" aria-live="polite" class="pista"></p>
+          <div class="muestra-dom" id="sel-dom">
+            <h3 id="titulo">Productos</h3>
+            <ul class="lista">
+              <li class="producto" data-cat="bebidas">Agua mineral <span class="precio">S/ 1.80</span></li>
+              <li class="producto agotado" data-cat="bebidas">Gaseosa 1.5 L <span class="precio">S/ 6.50</span></li>
+              <li class="producto" data-cat="lacteos">Leche evaporada <span class="precio">S/ 4.30</span></li>
+              <li class="producto oferta" data-cat="abarrotes">Arroz 5 kg <span class="precio">S/ 24.90</span></li>
+            </ul>
+            <p>Total: <span class="precio total">S/ 37.50</span></p>
+          </div>
+        </div>
+        <div class="tarjeta demo-estados">
+          <div><code>:hover</code> · <code>:active</code> · <code>:focus-visible</code><br><button class="d-boton" type="button">Pásame el mouse y haz clic</button></div>
+          <div><code>:focus</code> · <code>:user-invalid</code> · <code>:valid</code> · <code>::placeholder</code><br><input class="d-campo" type="email" placeholder="escribe un correo" required></div>
+          <div><code>:checked + span</code> (hermano adyacente)<br><label><input class="d-check" type="checkbox"> <span>Reponer stock de arroz</span></label></div>
+          <div><code>li:nth-child(odd)</code> · <code>li:first-child::before</code>
+            <ul><li>Abarrotes</li><li>Bebidas</li><li>Lácteos</li><li>Limpieza</li></ul></div>
+          <div><code>a::after</code> + <code>:hover</code> + <code>transition</code><br><a class="d-enlace" href="#lab-selectores">Enlace con línea que crece</a></div>
         </div>
       </div>
     </section>
 
     <section id="lab-editor" aria-labelledby="t-ed">
-      <h2 id="t-ed">7. Editor en vivo: tarjeta de categoría con Bootstrap</h2>
-      <p class="bajada">Reto: agrega una cuarta tarjeta "Limpieza", cambia el color del borde con tu propia clase y verifica que en el móvil se apilen (achica la vista previa o usa DevTools). Necesitas internet para cargar Bootstrap.</p>
+      <h2 id="t-ed">8. Editor en vivo: mini landing mobile first</h2>
+      <p class="bajada">Reto: (1) agrega una media query <code>min-width: 900px</code> para que las tarjetas pasen a 3 columnas; (2) haz que el título entre con una animación <code>@keyframes</code>; (3) pon las tarjetas en gris (<code>filter</code>) y quita el filtro con <code>:hover</code>. Achica y agranda la vista previa para probar.</p>
       <div id="editor-s2"></div>
     </section>
 
     <section id="quiz" aria-labelledby="t-quiz">
-      <h2 id="t-quiz">8. Mini-quiz</h2>
+      <h2 id="t-quiz">9. Mini-quiz</h2>
       <div class="tarjeta" id="quiz-caja"></div>
     </section>
 
@@ -181,29 +247,51 @@
   <script>
   (function () {
     'use strict';
-    var N = 2, el = LP1.el;
+    var N = 2, el = LP1.el, R = LP1.resaltar;
     LP1.iniciarPagina({ sesion: N });
 
-    // ========== 1. Maqueta semántica ==========
+    // ========== 1. Recorrido: del mockup a la landing ==========
+    LP1.recorrido(document.getElementById('recorrido-proceso'), {
+      id: 'proceso', ancho: 940, alto: 200, descripcion: 'Seis pasos del mockup a la landing page', intervalo: 4500,
+      nodos: [
+        { id: 'mock', x: 10, y: 60, w: 130, h: 80, texto: 'Mockup\n(JPG)', icono: '🖼️' },
+        { id: 'html', x: 165, y: 60, w: 130, h: 80, texto: 'HTML\nsemántico', icono: '🧱' },
+        { id: 'base', x: 320, y: 60, w: 130, h: 80, texto: 'CSS base\nmóvil', icono: '📱' },
+        { id: 'mq', x: 475, y: 60, w: 130, h: 80, texto: 'Media\nqueries', icono: '💻' },
+        { id: 'mov', x: 630, y: 60, w: 130, h: 80, texto: 'Estados y\nmovimiento', icono: '✨' },
+        { id: 'js', x: 785, y: 60, w: 140, h: 80, texto: 'JavaScript\n+ revisión', icono: '⚡' }
+      ],
+      aristas: [{ id: 'a1', de: 'mock', a: 'html' }, { id: 'a2', de: 'html', a: 'base' }, { id: 'a3', de: 'base', a: 'mq' }, { id: 'a4', de: 'mq', a: 'mov' }, { id: 'a5', de: 'mov', a: 'js' }],
+      pasos: [
+        { titulo: 'Analiza el mockup (10 min)', activos: ['mock'], html: '<p>Antes de escribir código, divide la imagen en <strong>bloques</strong>: cabecera, hero, secciones, pie. Para cada uno anota su etiqueta, cuántas columnas tiene en escritorio y cuántas tendrá en el celular. Saca los colores con un cuentagotas y defínelos como variables.</p><pre class="codigo">' + R(':root {\n  --primario: #0f5f8c;\n  --acento: #f5a524;\n  --texto: #1d2433;\n}', 'css') + '</pre>' },
+        { titulo: 'Escribe el HTML completo, sin estilos (25 min)', activos: ['mock', 'html'], aristas: ['a1'], paquete: { arista: 'a1', texto: 'bloques → etiquetas' }, html: '<p>Si la página se entiende sin CSS (títulos en orden, listas, enlaces), la estructura es correcta. Un solo <code>&lt;h1&gt;</code>, <code>alt</code> en cada imagen y <code>&lt;label&gt;</code> en cada campo.</p><pre class="codigo">' + R('<header>...<nav>...</nav></header>\n<main>\n  <section class="hero">...</section>\n  <section class="servicios">...</section>\n</main>\n<footer>...</footer>', 'html') + '</pre>' },
+        { titulo: 'CSS de la pantalla más pequeña (40 min)', activos: ['html', 'base'], aristas: ['a2'], paquete: { arista: 'a2', texto: 'mobile first' }, html: '<p>Sin media queries: todo en <strong>una columna</strong>, letra legible, imágenes con <code>max-width: 100%</code>. Revisa con DevTools en 375 px. Esta es la base de todo.</p><pre class="codigo">' + R('img { max-width: 100%; }\n.rejilla { display: grid; gap: 1rem;\n  grid-template-columns: 1fr; }', 'css') + '</pre>' },
+        { titulo: 'Suma columnas con min-width (25 min)', activos: ['base', 'mq'], aristas: ['a3'], paquete: { arista: 'a3', texto: '@media (min-width)' }, html: '<p>Agranda la vista poco a poco. Donde el diseño "pide" más espacio, agrega una media query. Con mobile first siempre es <code>min-width</code>: "desde este ancho en adelante".</p><pre class="codigo">' + R('@media (min-width: 900px) {\n  .rejilla { grid-template-columns: repeat(3, 1fr); }\n}', 'css') + '</pre>' },
+        { titulo: 'Estados, movimiento y filtros (20 min)', activos: ['mq', 'mov'], aristas: ['a4'], paquete: { arista: 'a4', texto: ':hover · @keyframes · filter', color: '#6d4bd1' }, html: '<p>Pseudoclases en botones, enlaces y campos; una transición en cada cambio de estado; una animación de entrada en el hero; un filtro donde tenga sentido.</p><pre class="codigo">' + R('.boton { transition: transform .25s; }\n.boton:hover { transform: translateY(-2px); }\n.hero h1 { animation: aparecer .8s ease both; }\n.logo-cliente { filter: grayscale(1); }', 'css') + '</pre>' },
+        { titulo: 'JavaScript y revisión final (30 min)', activos: ['mov', 'js'], aristas: ['a5'], paquete: { arista: 'a5', texto: 'menú + interacción', color: '#1f8a4c' }, html: '<p>Menú hamburguesa en el celular y una segunda interacción (validación, pestañas, modal...). Al final, revisa en 375, 768 y 1280 px, que no haya desplazamiento horizontal ni errores en la consola, y entrega.</p>' }
+      ]
+    }, N);
+
+    // ========== 2. Maqueta semántica ==========
     var LINEAS = [
-      ['header', '<header class="navbar bg-bom">'], ['header', '  <a class="navbar-brand">BomStart</a>'],
-      ['nav', '  <nav>'], ['nav', '    <a href="productos.html">Productos</a> ...'], ['nav', '  </nav>'], ['header', '</header>'],
-      ['main', '<main class="container">'], ['section', '  <section aria-labelledby="t-prod">'], ['section', '    <h1 id="t-prod">Productos</h1>'], ['section', '    <table class="table">...</table>'], ['section', '  </section>'],
-      ['article', '  <article class="card">'], ['article', '    <h2>Bebidas</h2> <p>4 productos</p>'], ['article', '  </article>'], ['main', '</main>'],
-      ['aside', '<aside>'], ['aside', '  <form>Nueva categoría...</form>'], ['aside', '</aside>'],
+      ['header', '<header class="cabecera">'], ['header', '  <a class="marca" href="index.html">BomStart</a>'],
+      ['nav', '  <nav aria-label="Principal">'], ['nav', '    <ul class="menu">...</ul>'], ['nav', '  </nav>'], ['header', '</header>'],
+      ['main', '<main>'], ['section', '  <section class="hero">'], ['section', '    <h1>Tu bodega ordenada</h1>'], ['section', '    <a class="boton" href="#">Ver productos</a>'], ['section', '  </section>'],
+      ['article', '  <article class="tarjeta">'], ['article', '    <h3>Bebidas</h3> <p>2 productos</p>'], ['article', '  </article>'],
+      ['aside', '  <aside>Envíos gratis desde S/ 50</aside>'], ['main', '</main>'],
       ['footer', '<footer>BomStart · LP1 · UPeU</footer>']
     ];
     var EXPLICA = {
-      header: '<strong>&lt;header&gt;</strong>: la cabecera con la marca. Se repite en todas las páginas, por eso será una <em>plantilla</em>.',
+      header: '<strong>&lt;header&gt;</strong>: la cabecera con la marca. Va en todas las páginas.',
       nav: '<strong>&lt;nav&gt;</strong>: el menú principal. Los lectores de pantalla permiten saltar directo a la navegación.',
-      main: '<strong>&lt;main&gt;</strong>: el contenido principal. <em>Solo uno por página</em>. Lo que cambia entre páginas vive aquí.',
-      section: '<strong>&lt;section&gt;</strong>: un bloque temático con su propio título (la tabla de productos).',
+      main: '<strong>&lt;main&gt;</strong>: el contenido principal. <em>Solo uno por página</em>.',
+      section: '<strong>&lt;section&gt;</strong>: un bloque temático con su propio título. El hero es la primera sección y lleva el único <code>&lt;h1&gt;</code>.',
       article: '<strong>&lt;article&gt;</strong>: contenido que tiene sentido solo: una tarjeta de categoría podría compartirse aparte.',
-      aside: '<strong>&lt;aside&gt;</strong>: contenido complementario al principal (el formulario lateral).',
-      footer: '<strong>&lt;footer&gt;</strong>: pie de página con créditos. También es plantilla reutilizable.'
+      aside: '<strong>&lt;aside&gt;</strong>: contenido complementario (una promoción, un dato lateral).',
+      footer: '<strong>&lt;footer&gt;</strong>: pie de página con créditos y enlaces secundarios.'
     };
     var pre = document.getElementById('sem-codigo');
-    pre.innerHTML = LINEAS.map(function (l) { return '<span class="linea-codigo" data-zona="' + l[0] + '">' + LP1.resaltar(l[1], 'html') + '</span>'; }).join('');
+    pre.innerHTML = LINEAS.map(function (l) { return '<span class="linea-codigo" data-zona="' + l[0] + '">' + R(l[1], 'html') + '</span>'; }).join('');
     document.querySelectorAll('#maqueta button').forEach(function (b) {
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function () {
@@ -213,34 +301,6 @@
         document.getElementById('sem-explica').innerHTML = EXPLICA[z];
       });
     });
-
-    // ========== 2. Recorrido de plantillas ==========
-    LP1.recorrido(document.getElementById('recorrido-plantillas'), {
-      id: 'plantillas', ancho: 900, alto: 300, descripcion: 'Archivos de plantilla que se combinan en una página',
-      nodos: [
-        { id: 'header', x: 20, y: 20, w: 170, h: 60, texto: 'partials/\nheader.html', icono: '' },
-        { id: 'footer', x: 20, y: 210, w: 170, h: 60, texto: 'partials/\nfooter.html', icono: '' },
-        { id: 'pagina', x: 300, y: 105, w: 180, h: 80, texto: 'productos.html\n(data-include)', icono: '📄' },
-        { id: 'js', x: 300, y: 225, w: 180, h: 56, texto: 'plantillas.js\nfetch()', icono: '' },
-        { id: 'final', x: 590, y: 95, w: 160, h: 100, texto: 'Página completa\nen el navegador', icono: '🖥️' },
-        { id: 'thy', x: 590, y: 220, w: 290, h: 60, texto: 'U2: Thymeleaf th:replace\n(lo hace el servidor)', icono: '' }
-      ],
-      aristas: [
-        { id: 'h-p', de: 'header', a: 'pagina' }, { id: 'f-p', de: 'footer', a: 'pagina' },
-        { id: 'j-p', de: 'js', a: 'pagina', texto: 'inserta' }, { id: 'p-f', de: 'pagina', a: 'final' }, { id: 'p-t', de: 'pagina', a: 'thy' }
-      ],
-      pasos: [
-        { titulo: 'El problema: copiar y pegar', activos: ['pagina'], html: '<p>Si cada página trae su propio menú, al agregar "Ventas" tendrías que editar 4 archivos y alguno se te olvidará. Eso es <strong>duplicación</strong>: el enemigo del mantenimiento.</p>' },
-        { titulo: 'Separar lo que se repite', activos: ['header', 'footer'], html: '<p>La cabecera y el pie se mueven a <code>partials/header.html</code> y <code>partials/footer.html</code>. Ahí viven <strong>una sola vez</strong>.</p>' },
-        { titulo: 'La página deja un "hueco"', activos: ['pagina'], html: '<p>Cada página marca dónde va cada plantilla:</p><pre class="codigo">' + LP1.resaltar('<div data-include="partials/header.html"></div>\n<main>...lo propio de la página...</main>\n<div data-include="partials/footer.html"></div>', 'html') + '</pre>' },
-        { titulo: 'JavaScript pide las plantillas', activos: ['js', 'pagina'], aristas: ['j-p'], paquete: { arista: 'j-p', texto: 'GET partials/header.html' },
-          html: '<p><code>plantillas.js</code> busca los <code>[data-include]</code>, pide cada archivo con <code>fetch</code> (¡una petición HTTP más, como en S1!) y reemplaza el hueco con su contenido. Por eso hay que abrir el proyecto con <strong>Live Server</strong>: con doble clic (<code>file://</code>) el navegador bloquea <code>fetch</code>.</p>' },
-        { titulo: 'La página queda completa', activos: ['header', 'footer', 'pagina', 'final'], aristas: ['h-p', 'f-p', 'p-f'], paquete: { arista: 'p-f', texto: 'header + main + footer', color: '#1f8a4c' },
-          html: '<p>El usuario ve una sola página. Para agregar "Ventas" al menú, cambias <strong>un</strong> archivo. Además, <code>plantillas.js</code> marca como activo el enlace de la página actual.</p>' },
-        { titulo: 'Unidad 2: lo hará el servidor', activos: ['pagina', 'thy'], aristas: ['p-t'], paquete: { arista: 'p-t', texto: 'th:replace', color: '#6d4bd1' },
-          html: '<p>Con Spring Boot, el motor de plantillas <strong>Thymeleaf</strong> arma la página <em>antes</em> de enviarla: <code>&lt;div th:replace="~{fragments/header :: header}"&gt;</code>. Mismo concepto, otro lugar. Lo que aprendes hoy se traslada.</p>' }
-      ]
-    }, N);
 
     // ========== 3. Modelo de caja ==========
     var cAncho = document.getElementById('c-ancho'), cPad = document.getElementById('c-padding'), cBor = document.getElementById('c-borde'), cMar = document.getElementById('c-margin'), cBox = document.getElementById('c-boxsizing');
@@ -253,9 +313,9 @@
       document.getElementById('capa-padding').style.padding = p + 'px';
       var c = document.getElementById('capa-contenido'); c.style.width = contenido + 'px'; c.textContent = contenido + ' px';
       var visible = contenido + 2 * p + 2 * b;
-      document.getElementById('caja-css').innerHTML = LP1.resaltar('.tarjeta {\n  width: ' + w + 'px;\n  padding: ' + p + 'px;\n  border: ' + b + 'px solid #3b4252;\n  margin: ' + m + 'px;' + (bb ? '\n  box-sizing: border-box;' : '') + '\n}', 'css');
+      document.getElementById('caja-css').innerHTML = R('.tarjeta {\n  width: ' + w + 'px;\n  padding: ' + p + 'px;\n  border: ' + b + 'px solid #3b4252;\n  margin: ' + m + 'px;' + (bb ? '\n  box-sizing: border-box;' : '') + '\n}', 'css');
       document.getElementById('caja-calculo').innerHTML = bb
-        ? 'Con <code>border-box</code> el ancho <strong>incluye</strong> padding y borde: la caja mide <strong>' + visible + ' px</strong>, justo lo que pediste. Bootstrap lo activa para todo.'
+        ? 'Con <code>border-box</code> el ancho <strong>incluye</strong> padding y borde: la caja mide <strong>' + visible + ' px</strong>, justo lo que pediste. Por eso se activa al inicio del CSS para todos: <code>*, *::before, *::after { box-sizing: border-box; }</code>.'
         : 'Sin <code>border-box</code> la caja mide ' + w + ' + 2×' + p + ' + 2×' + b + ' = <strong>' + visible + ' px</strong>, no ' + w + '. El margin (' + m + ' px) es espacio <em>fuera</em> de la caja.';
     }
     [cAncho, cPad, cBor, cMar, cBox].forEach(function (x) { x.addEventListener('input', caja); });
@@ -269,20 +329,19 @@
       'flex-wrap': ['nowrap', 'wrap'],
       'gap': ['0px', '8px', '16px']
     };
-    var BS = {
-      'flex-direction': { row: 'flex-row', column: 'flex-column', 'row-reverse': 'flex-row-reverse' },
-      'justify-content': { 'flex-start': 'justify-content-start', center: 'justify-content-center', 'flex-end': 'justify-content-end', 'space-between': 'justify-content-between', 'space-around': 'justify-content-around', 'space-evenly': 'justify-content-evenly' },
-      'align-items': { stretch: 'align-items-stretch', 'flex-start': 'align-items-start', center: 'align-items-center', 'flex-end': 'align-items-end' },
-      'flex-wrap': { nowrap: 'flex-nowrap', wrap: 'flex-wrap' },
-      'gap': { '0px': 'gap-0', '8px': 'gap-2', '16px': 'gap-3' }
+    var USO = {
+      'space-between': 'Típico de la cabecera: logo a la izquierda, menú a la derecha.',
+      'center': 'Típico del hero: título y botones centrados.',
+      'wrap': 'Con <code>wrap</code> los elementos bajan a otra línea cuando no caben: útil en el celular.',
+      'column': 'En columna: así se apilan los bloques en el celular.'
     };
     var estadoFlex = { 'flex-direction': 'row', 'justify-content': 'flex-start', 'align-items': 'stretch', 'flex-wrap': 'nowrap', 'gap': '8px' };
-    var ctrl = document.getElementById('flex-controles');
+    var ctrl = document.getElementById('flex-controles'), ultimo = '';
     Object.keys(FLEX).forEach(function (prop) {
       var chips = el('div', { class: 'chips', role: 'group', 'aria-label': prop });
       FLEX[prop].forEach(function (v) {
         var b = el('button', { type: 'button', texto: v, 'aria-pressed': String(estadoFlex[prop] === v) });
-        b.addEventListener('click', function () { estadoFlex[prop] = v; chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); flex(); });
+        b.addEventListener('click', function () { estadoFlex[prop] = v; ultimo = v; chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); flex(); });
         chips.append(b);
       });
       ctrl.append(el('div', { style: 'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.45rem' }, [el('code', { texto: prop, style: 'min-width:9.5rem' }), chips]));
@@ -290,44 +349,152 @@
     function flex() {
       var esc = document.getElementById('flex-escena'); esc.style.display = 'flex';
       Object.keys(estadoFlex).forEach(function (k) { esc.style.setProperty(k, estadoFlex[k]); });
-      document.getElementById('flex-css').innerHTML = LP1.resaltar('.contenedor {\n  display: flex;\n' + Object.keys(estadoFlex).map(function (k) { return '  ' + k + ': ' + estadoFlex[k] + ';'; }).join('\n') + '\n}', 'css');
-      document.getElementById('flex-bootstrap').innerHTML = 'En Bootstrap: <code>class="d-flex ' + Object.keys(estadoFlex).map(function (k) { return BS[k][estadoFlex[k]]; }).join(' ') + '"</code>';
+      document.getElementById('flex-css').innerHTML = R('.contenedor {\n  display: flex;\n' + Object.keys(estadoFlex).map(function (k) { return '  ' + k + ': ' + estadoFlex[k] + ';'; }).join('\n') + '\n}', 'css');
+      document.getElementById('flex-uso').innerHTML = USO[ultimo] || 'Flexbox trabaja en <strong>una</strong> dimensión. Para filas y columnas a la vez, usa Grid (sección 5).';
     }
     flex();
 
-    // ========== 5. Rejilla Bootstrap ==========
-    var BPS = [['xs', 0], ['sm', 576], ['md', 768], ['lg', 992], ['xl', 1200], ['xxl', 1400]];
-    var sel = { xs: document.getElementById('g-xs'), sm: document.getElementById('g-sm'), md: document.getElementById('g-md'), lg: document.getElementById('g-lg') };
-    var inicial = { xs: '12', sm: '6', md: '', lg: '3' };
+    // ========== 5. Mobile first con media queries ==========
+    var sel = { base: document.getElementById('mq-base'), 600: document.getElementById('mq-600'), 900: document.getElementById('mq-900'), 1200: document.getElementById('mq-1200') };
+    var inicial = { base: '1', 600: '2', 900: '3', 1200: '' };
     Object.keys(sel).forEach(function (k) {
-      var ops = (k === 'xs' ? [] : [['', '(hereda)']]).concat(['12', '6', '4', '3', '2'].map(function (v) { return [v, 'col-' + (k === 'xs' ? '' : k + '-') + v + ' (' + (12 / v) + ' por fila)']; }));
+      var ops = (k === 'base' ? [] : [['', '(sin cambio)']]).concat(['1', '2', '3', '4'].map(function (v) { return [v, v + (v === '1' ? ' columna' : ' columnas')]; }));
       sel[k].innerHTML = ops.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
-      sel[k].value = inicial[k]; sel[k].addEventListener('change', rejilla);
+      sel[k].value = inicial[k]; sel[k].addEventListener('change', mq);
     });
-    var ancho = document.getElementById('g-ancho');
-    [['📱 Móvil', 375], ['📱 Tablet', 820], ['💻 Laptop', 1280]].forEach(function (d) {
-      document.getElementById('g-dispositivos').append(el('button', { type: 'button', texto: d[0] + ' ' + d[1] + ' px', onclick: function () { ancho.value = d[1]; rejilla(); } }));
+    var heroDos = document.getElementById('mq-hero');
+    heroDos.addEventListener('change', mq);
+    var anchoMq = document.getElementById('mq-ancho');
+    anchoMq.addEventListener('input', mq);
+    [['📱 Celular', 375], ['📱 Tablet', 768], ['💻 Laptop', 1280]].forEach(function (d) {
+      document.getElementById('mq-dispositivos').append(el('button', { type: 'button', texto: d[0] + ' ' + d[1] + ' px', onclick: function () { anchoMq.value = d[1]; mq(); } }));
     });
-    ancho.addEventListener('input', rejilla);
-    function rejilla() {
-      var w = +ancho.value; document.getElementById('g-o-ancho').textContent = w;
-      var actual = BPS.filter(function (b) { return w >= b[1]; }).pop()[0];
-      document.getElementById('g-bp').innerHTML = BPS.map(function (b) { return '<span class="' + (b[0] === actual ? 'on' : '') + '">' + b[0] + (b[1] ? ' ≥' + b[1] : '') + '</span>'; }).join('');
-      var span = 12;
-      ['xs', 'sm', 'md', 'lg'].forEach(function (k) { var minimo = BPS.filter(function (b) { return b[0] === k; })[0][1]; if (w >= minimo && sel[k].value) span = +sel[k].value; });
-      var clases = ['xs', 'sm', 'md', 'lg'].filter(function (k) { return sel[k].value; }).map(function (k) { return 'col-' + (k === 'xs' ? '' : k + '-') + sel[k].value; }).join(' ');
-      document.getElementById('g-codigo').innerHTML = LP1.resaltar('<div class="row g-3">\n  <div class="' + clases + '">\n    <article class="card">Abarrotes</article>\n  </div>\n  <!-- ...una por categoría... -->\n</div>', 'html');
-      var pant = document.getElementById('g-pantalla');
-      pant.style.width = Math.min(w, 1100) * (w > 1100 ? 1 : 1) + 'px';
-      pant.style.transform = w > 1100 ? 'scale(' + (1100 / w) + ')' : 'none'; pant.style.transformOrigin = 'top left';
+    function mq() {
+      var w = +anchoMq.value; document.getElementById('mq-o-ancho').textContent = w;
+      var cols = +sel.base.value, regla = 'base';
+      [600, 900, 1200].forEach(function (b) { if (w >= b && sel[b].value) { cols = +sel[b].value; regla = b; } });
+      var heroCols = heroDos.checked && w >= 900;
+      document.getElementById('mq-bp').innerHTML = [['base', 'base'], [600, '≥600'], [900, '≥900'], [1200, '≥1200']].map(function (b) { return '<span class="' + (b[0] === regla ? 'on' : '') + '">' + b[1] + '</span>'; }).join('') + '<span>manda: ' + (regla === 'base' ? 'CSS base' : '@media (min-width: ' + regla + 'px)') + '</span>';
+      var css = '/* Base: celular. Sin media query */\n.tarjetas {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(' + sel.base.value + ', 1fr);\n}';
+      [600, 900, 1200].forEach(function (b) {
+        var reglas = [];
+        if (sel[b].value) reglas.push('  .tarjetas { grid-template-columns: repeat(' + sel[b].value + ', 1fr); }');
+        if (b === 900 && heroDos.checked) { reglas.push('  .hero { grid-template-columns: 1fr 1fr; }'); reglas.push('  .menu { display: flex; }'); reglas.push('  .boton-menu { display: none; }'); }
+        if (reglas.length) css += '\n\n@media (min-width: ' + b + 'px) {\n' + reglas.join('\n') + '\n}';
+      });
+      document.getElementById('mq-codigo').innerHTML = R(css, 'css');
+      var pant = document.getElementById('mq-pantalla');
+      var escala = Math.min(1, 520 / w);
+      pant.style.width = w + 'px'; pant.style.transform = 'scale(' + escala + ')'; pant.style.transformOrigin = 'top left';
+      pant.parentElement.style.height = (pant.offsetHeight * escala + 20) + 'px';
       var nombres = ['Abarrotes', 'Bebidas', 'Lácteos', 'Limpieza', 'Panadería', 'Snacks'];
-      document.getElementById('g-rej').innerHTML = nombres.map(function (n) { return '<div style="width:' + (span / 12 * 100) + '%"><div class="card-sim">' + n + '<br><small>' + span + '/12 col</small></div></div>'; }).join('');
+      pant.innerHTML = '<div class="p-cab"><span>🏪 BomStart</span>' + (heroCols ? '<span class="p-menu"><span>Inicio</span><span>Productos</span><span>Categorías</span></span>' : '<span>☰</span>') + '</div>' +
+        '<div class="p-hero" style="grid-template-columns:' + (heroCols ? '1fr 1fr' : '1fr') + '"><div><b>Tu bodega ordenada</b>Controla tu stock desde el celular.</div><div class="p-img">🖼️</div></div>' +
+        '<div class="p-rej" style="grid-template-columns:repeat(' + cols + ',1fr)">' + nombres.map(function (n) { return '<div class="p-card">' + n + '</div>'; }).join('') + '</div>';
+      pant.parentElement.style.height = (pant.offsetHeight * escala + 24) + 'px';
     }
-    rejilla();
+    mq();
 
-    // ========== 6. Selectores ==========
+    // ========== 6. Taller de efectos ==========
+    var muestra = document.getElementById('ef-muestra');
+    var PESTANAS = {
+      filtros: {
+        nombre: 'Filtros',
+        controles: [['grayscale', 0, 1, 0.05, 0, ''], ['blur', 0, 10, 0.5, 0, 'px'], ['brightness', 0.2, 2, 0.05, 1, ''], ['contrast', 0.2, 2, 0.05, 1, ''], ['saturate', 0, 3, 0.1, 1, ''], ['hue-rotate', 0, 360, 5, 0, 'deg'], ['sepia', 0, 1, 0.05, 0, ''], ['drop-shadow', 0, 30, 1, 0, 'px']],
+        aplicar: function (v) {
+          var partes = [];
+          Object.keys(v).forEach(function (k) {
+            var c = this.controles.filter(function (x) { return x[0] === k; })[0];
+            if (v[k] === c[4]) return;
+            partes.push(k === 'drop-shadow' ? 'drop-shadow(0 ' + v[k] + 'px ' + (v[k] * 1.5) + 'px rgba(0,0,0,.45))' : k + '(' + v[k] + c[5] + ')');
+          }, this);
+          var f = partes.join(' ') || 'none';
+          muestra.style.filter = f; muestra.style.transform = ''; muestra.style.animation = ''; muestra.style.transition = '';
+          return { css: '.logo {\n  filter: ' + f + ';\n}', nota: '<code>filter</code> cambia cómo se <em>pinta</em> el elemento, no su tamaño ni su lugar. Uso típico: logos de clientes en <code>grayscale(1)</code> que recuperan su color con <code>:hover</code>, o <code>drop-shadow</code> que sigue la forma de una imagen PNG o SVG.' };
+        }
+      },
+      transform: {
+        nombre: 'Transformaciones',
+        controles: [['translateX', -100, 100, 1, 0, 'px'], ['translateY', -100, 100, 1, 0, 'px'], ['rotate', -180, 180, 1, 0, 'deg'], ['scale', 0.3, 1.8, 0.05, 1, ''], ['skewX', -40, 40, 1, 0, 'deg']],
+        aplicar: function (v) {
+          var partes = [];
+          Object.keys(v).forEach(function (k) { var c = this.controles.filter(function (x) { return x[0] === k; })[0]; if (v[k] !== c[4]) partes.push(k + '(' + v[k] + c[5] + ')'); }, this);
+          var t = partes.join(' ') || 'none';
+          muestra.style.filter = ''; muestra.style.animation = ''; muestra.style.transition = 'transform .3s ease'; muestra.style.transform = t;
+          return { css: '.tarjeta {\n  transform: ' + t + ';\n}', nota: '<code>transform</code> mueve, gira o escala <strong>sin empujar</strong> a los demás elementos. El orden importa: <code>rotate()</code> antes o después de <code>translate()</code> no da lo mismo.' };
+        }
+      },
+      transicion: {
+        nombre: 'Transiciones',
+        controles: [['duración', 0.1, 2, 0.1, 0.4, 's'], ['retraso', 0, 1, 0.1, 0, 's']],
+        extra: ['ease', 'linear', 'ease-in', 'ease-out', 'ease-in-out', 'cubic-bezier(.68,-0.55,.27,1.55)'],
+        aplicar: function (v, fn) {
+          muestra.style.filter = ''; muestra.style.animation = ''; muestra.style.transform = '';
+          muestra.style.transition = 'transform ' + v['duración'] + 's ' + fn + ' ' + v.retraso + 's, box-shadow ' + v['duración'] + 's ' + fn + ' ' + v.retraso + 's';
+          return { css: '.tarjeta {\n  transition: transform ' + v['duración'] + 's ' + fn + (v.retraso ? ' ' + v.retraso + 's' : '') + ';\n}\n.tarjeta:hover {\n  transform: translateY(-20px) scale(1.08);\n}', nota: '<strong>Pasa el mouse por la tarjeta</strong> (o enfócala con Tab). Una transición necesita <em>dos estados</em> (normal y <code>:hover</code>) y suaviza el cambio entre ellos. Prueba la curva <code>cubic-bezier</code>: rebota.' };
+        }
+      },
+      animacion: {
+        nombre: 'Animaciones',
+        controles: [['duración', 0.3, 4, 0.1, 1.2, 's'], ['repeticiones', 1, 6, 1, 6, '']],
+        extra: ['rebotar', 'latir', 'girar360', 'aparecerLab', 'deslizar', 'sacudirLab'],
+        aplicar: function (v, nombre) {
+          muestra.style.filter = ''; muestra.style.transform = ''; muestra.style.transition = '';
+          var rep = v.repeticiones >= 6 ? 'infinite' : v.repeticiones;
+          muestra.style.animation = 'none'; void muestra.offsetWidth;
+          muestra.style.animation = nombre + ' ' + v['duración'] + 's ease-in-out ' + rep;
+          var KF = { rebotar: '0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-40px); }', latir: '0%, 100% { transform: scale(1); }\n  15% { transform: scale(1.18); }\n  45% { transform: scale(1.12); }', girar360: 'to { transform: rotate(360deg); }', aparecerLab: 'from { opacity: 0; transform: translateY(30px); }\n  to { opacity: 1; transform: none; }', deslizar: '0%, 100% { transform: translateX(-120px); }\n  50% { transform: translateX(120px); }', sacudirLab: '20%, 60% { transform: translateX(-12px); }\n  40%, 80% { transform: translateX(12px); }' };
+          return { css: '@keyframes ' + nombre + ' {\n  ' + KF[nombre] + '\n}\n.tarjeta {\n  animation: ' + nombre + ' ' + v['duración'] + 's ease-in-out ' + rep + ';\n}', nota: 'Una animación no necesita <code>:hover</code>: arranca sola y puede tener muchos pasos (<code>0%</code> a <code>100%</code>). El nombre en <code>animation</code> debe coincidir con el de <code>@keyframes</code>. Con 6 repeticiones el lab usa <code>infinite</code>.' };
+        }
+      }
+    };
+    var actualTab = 'filtros', valores = {}, extraSel = {};
+    var cTabs = document.getElementById('ef-pestanas'), cCtrl = document.getElementById('ef-controles');
+    Object.keys(PESTANAS).forEach(function (k) {
+      var b = el('button', { type: 'button', role: 'tab', texto: PESTANAS[k].nombre, 'aria-selected': String(k === actualTab) });
+      b.addEventListener('click', function () { actualTab = k; cTabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); construir(); });
+      cTabs.append(b);
+    });
+    function construir() {
+      var p = PESTANAS[actualTab]; cCtrl.innerHTML = ''; valores = {};
+      p.controles.forEach(function (c) {
+        valores[c[0]] = c[4];
+        var out = el('output', { texto: c[4] + c[5] });
+        var r = el('input', { type: 'range', min: c[1], max: c[2], step: c[3], value: c[4], 'aria-label': c[0] });
+        r.addEventListener('input', function () { valores[c[0]] = +r.value; out.textContent = r.value + c[5]; efecto(); });
+        cCtrl.append(el('div', { class: 'deslizador' }, [el('span', { texto: c[0] }), r, out]));
+      });
+      if (p.extra) {
+        extraSel[actualTab] = extraSel[actualTab] || p.extra[0];
+        var chips = el('div', { class: 'chips', style: 'margin:.4rem 0 .6rem' });
+        p.extra.forEach(function (x) {
+          var b = el('button', { type: 'button', texto: x.length > 20 ? 'rebote (cubic-bezier)' : x, 'aria-pressed': String(extraSel[actualTab] === x) });
+          b.addEventListener('click', function () { extraSel[actualTab] = x; chips.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); }); efecto(); });
+          chips.append(b);
+        });
+        cCtrl.append(chips);
+      }
+      var reset = el('button', { class: 'boton chico', type: 'button', texto: '↺ Valores iniciales' });
+      reset.addEventListener('click', construir);
+      cCtrl.append(reset);
+      efecto();
+    }
+    function efecto() {
+      var r = PESTANAS[actualTab].aplicar(valores, extraSel[actualTab]);
+      document.getElementById('ef-codigo').innerHTML = R(r.css, 'css');
+      document.getElementById('ef-nota').innerHTML = r.nota;
+    }
+    // la transición necesita un estado :hover real en la muestra
+    var estiloHover = document.createElement('style');
+    estiloHover.textContent = '#ef-muestra:hover, #ef-muestra:focus { box-shadow: 0 24px 40px rgba(0,0,0,.3); } .modo-transicion #ef-muestra:hover, .modo-transicion #ef-muestra:focus { transform: translateY(-20px) scale(1.08) !important; }';
+    document.head.append(estiloHover);
+    var esc = document.getElementById('ef-escenario');
+    cTabs.addEventListener('click', function () { esc.classList.toggle('modo-transicion', actualTab === 'transicion'); });
+    construir();
+
+    // ========== 7. Selectores ==========
     var entradaSel = document.getElementById('sel-entrada');
-    var EJ = ['li', '.producto', '.producto.agotado', '#titulo', '[data-cat="bebidas"]', '.lista > li', 'li .precio', 'li:nth-child(odd)', 'li:not(.agotado)', 'h3 + ul', '.precio.total'];
+    var EJ = ['li', '.producto.agotado', '#titulo', '[data-cat="bebidas"]', '.lista > li', 'li .precio', 'li:first-child', 'li:last-child', 'li:nth-child(even)', 'li:nth-child(3)', 'li:not(.agotado)', 'h3 + ul', '.precio:not(.total)'];
     EJ.forEach(function (s) { document.getElementById('sel-ejemplos').append(el('button', { type: 'button', texto: s, onclick: function () { entradaSel.value = s; probar(); } })); });
     function probar() {
       var dom = document.getElementById('sel-dom');
@@ -341,22 +508,23 @@
     }
     entradaSel.addEventListener('input', probar); probar();
 
-    // ========== 7. Editor en vivo ==========
+    // ========== 8. Editor en vivo ==========
     LP1.editor(document.getElementById('editor-s2'), {
       pestanas: ['html', 'css'], consola: false,
-      cabecera: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">',
-      html: '<main class="container py-3">\n  <h1 class="h4">Categorías</h1>\n  <div class="row g-3">\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Abarrotes</h2>\n          <p class="card-text small text-secondary">Arroz, azúcar, aceite.</p>\n        </div>\n        <div class="card-footer bg-transparent">3 productos</div>\n      </article>\n    </div>\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Bebidas</h2>\n          <p class="card-text small text-secondary">Aguas, gaseosas, jugos.</p>\n        </div>\n        <div class="card-footer bg-transparent">2 productos</div>\n      </article>\n    </div>\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Lácteos</h2>\n          <p class="card-text small text-secondary">Leche, yogur, queso.</p>\n        </div>\n        <div class="card-footer bg-transparent">2 productos</div>\n      </article>\n    </div>\n  </div>\n</main>',
-      css: '/* Tu marca encima de Bootstrap */\n.tarjeta-bom {\n  border-left: 5px solid #0f5f8c;\n  transition: transform .2s, box-shadow .2s;\n}\n.tarjeta-bom:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);\n}'
+      html: '<header class="cabecera">\n  <strong>🏪 BomStart</strong>\n  <nav><a href="#">Inicio</a> <a href="#">Productos</a></nav>\n</header>\n<main>\n  <section class="hero">\n    <h1>Tu bodega ordenada</h1>\n    <p>Controla tu stock desde el celular.</p>\n    <a class="boton" href="#">Empezar</a>\n  </section>\n  <section class="tarjetas">\n    <article class="tarjeta">🌾<h2>Abarrotes</h2></article>\n    <article class="tarjeta">🥤<h2>Bebidas</h2></article>\n    <article class="tarjeta">🥛<h2>Lácteos</h2></article>\n  </section>\n</main>',
+      css: '/* Base: celular */\n* { box-sizing: border-box; }\nbody { margin: 0; font-family: system-ui, sans-serif; }\n.cabecera { display: flex; justify-content: space-between;\n  align-items: center; padding: .8rem 1rem; background: #0f5f8c; color: #fff; }\n.cabecera a { color: #fff; margin-left: .6rem; }\n.hero { padding: 2rem 1rem; text-align: center;\n  background: linear-gradient(135deg, #0f5f8c, #1c87bf); color: #fff; }\n.boton { display: inline-block; padding: .6rem 1.2rem; border-radius: 10px;\n  background: #f5a524; color: #1d2433; text-decoration: none;\n  transition: transform .25s; }\n.boton:hover { transform: translateY(-3px); }\n.tarjetas { display: grid; gap: 1rem; padding: 1rem;\n  grid-template-columns: 1fr; }\n.tarjeta { border: 1px solid #dfe3ec; border-radius: 12px;\n  padding: 1rem; text-align: center; font-size: 2rem; }\n.tarjeta h2 { font-size: 1rem; }\n\n/* Reto 1: @media (min-width: 900px) con 3 columnas */\n/* Reto 2: @keyframes para el h1 */\n/* Reto 3: filter en .tarjeta y :hover sin filtro */'
     });
 
-    // ========== 8. Quiz ==========
+    // ========== 9. Quiz ==========
     LP1.quiz(document.getElementById('quiz-caja'), [
-      { p: '¿Qué etiqueta debe aparecer <strong>una sola vez</strong> por página?', o: ['<code>&lt;section&gt;</code>', '<code>&lt;main&gt;</code>', '<code>&lt;article&gt;</code>', '<code>&lt;nav&gt;</code>'], c: 1, e: 'main marca el contenido principal y solo puede haber uno visible por documento.' },
+      { p: 'En un CSS <strong>mobile first</strong>, ¿cómo se escriben las media queries?', o: ['Con <code>max-width</code>, de grande a pequeño', 'Con <code>min-width</code>, sumando reglas a medida que la pantalla crece', 'No se usan media queries', 'Solo con <code>orientation: landscape</code>'], c: 1, e: 'La base es el celular (sin media query) y cada @media (min-width: …) agrega cambios desde ese ancho en adelante.' },
       { p: 'Una caja tiene <code>width: 200px; padding: 10px; border: 2px</code> sin <code>border-box</code>. ¿Cuánto mide de ancho visible?', o: ['200 px', '212 px', '224 px', '220 px'], c: 2, e: '200 + 2×10 + 2×2 = 224. Con box-sizing: border-box mediría 200.' },
-      { p: 'Con <code>col-12 col-md-6 col-lg-3</code>, ¿cuántas tarjetas por fila hay en una pantalla de 800 px?', o: ['1', '2', '3', '4'], c: 1, e: '800 ≥ 768 (md) pero < 992 (lg): aplica col-md-6, es decir 2 por fila.' },
-      { p: '¿Para qué sirven las plantillas reutilizables (<code>partials/header.html</code>)?', o: ['Para que la página cargue más rápido', 'Para escribir una sola vez lo que se repite y cambiarlo en un solo lugar', 'Para que funcione sin servidor', 'Para reemplazar al CSS'], c: 1, e: 'Evitan la duplicación: si el menú cambia, se edita un archivo. En la U2 Thymeleaf hará lo mismo en el servidor.' },
-      { p: '¿Qué propiedad de flexbox reparte el espacio sobrante <strong>entre</strong> los elementos, dejando el primero y el último pegados a los bordes?', o: ['<code>align-items: center</code>', '<code>justify-content: space-between</code>', '<code>flex-wrap: wrap</code>', '<code>justify-content: center</code>'], c: 1, e: 'space-between pone el espacio solo entre elementos. Es la clase justify-content-between de Bootstrap.' },
-      { p: 'Abriste <code>productos.html</code> con doble clic y no aparece la cabecera. ¿Por qué?', o: ['Falta Bootstrap', 'Con file:// el navegador bloquea fetch; hay que servirla por HTTP (Live Server)', 'El HTML tiene un error', 'La cabecera debe estar en CSS'], c: 1, e: 'Las plantillas se piden con fetch, que necesita un servidor HTTP. Live Server o npx serve lo resuelven.' }
+      { p: 'Con base <code>1fr</code>, <code>@media (min-width: 600px)</code> → 2 columnas y <code>@media (min-width: 900px)</code> → 4 columnas, ¿cuántas columnas hay en 768 px?', o: ['1', '2', '3', '4'], c: 1, e: '768 ≥ 600 pero < 900: manda la media query de 600 px, 2 columnas.' },
+      { p: '¿Cuál es la diferencia entre <code>transition</code> y <code>animation</code>?', o: ['Son iguales', 'La transición suaviza el cambio entre dos estados (p. ej. con :hover); la animación usa @keyframes, puede tener varios pasos y arrancar sola', 'La animación solo funciona con JavaScript', 'La transición solo cambia colores'], c: 1, e: 'transition necesita un cambio de estado; animation + @keyframes no.' },
+      { p: 'Quieres que los logos de clientes se vean en gris y recuperen su color al pasar el mouse. ¿Qué usas?', o: ['<code>opacity</code> y <code>:focus</code>', '<code>filter: grayscale(1)</code> y <code>:hover { filter: none; }</code>', '<code>color: gray</code>', '<code>background: gray</code>'], c: 1, e: 'filter cambia cómo se pinta el elemento; con :hover y una transición el cambio es suave.' },
+      { p: '¿Qué selecciona <code>tbody tr:nth-child(even)</code>?', o: ['La primera fila', 'Las filas pares del cuerpo de la tabla', 'Las filas con la clase even', 'Todas las tablas'], c: 1, e: ':nth-child(even) es una pseudoclase de posición: elige los hijos en posición par (2, 4, 6...).' },
+      { p: 'En el celular aparece una barra de desplazamiento horizontal en tu landing. ¿Cuál es la causa más probable?', o: ['Falta una animación', 'Un elemento con ancho fijo mayor que la pantalla (o una imagen sin max-width: 100%)', 'Usaste demasiadas pseudoclases', 'El HTML no tiene footer'], c: 1, e: 'Anchos fijos en px, imágenes sin max-width o hijos de grid que no se encogen (min-width: 0) desbordan la pantalla.' },
+      { p: '¿Para qué sirve <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>?', o: ['Para el SEO', 'Para que el celular use su ancho real y las media queries funcionen', 'Para cargar más rápido', 'Para usar animaciones'], c: 1, e: 'Sin ella, el celular simula una pantalla de unos 980 px y todo se ve diminuto.' }
     ], N);
   })();
   </script>

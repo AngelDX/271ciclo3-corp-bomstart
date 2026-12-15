@@ -27,7 +27,7 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-`productos.html` con la tabla generada desde `data/productos.json` mediante `js/productos.js`; filtros por texto, categoría y stock bajo que responden a eventos `input` y `change`; delegación de eventos en el `<tbody>`; formulario en un `modal` de Bootstrap con el `<select>` de categorías llenado desde `data/categorias.json`; y validación en vivo con `js/validaciones.js` (HTML5 + reglas propias, mensajes en español).
+`productos.html` con la tabla generada desde `data/productos.json` mediante `js/productos.js`; filtros por texto, categoría y stock bajo que responden a eventos `input` y `change`; delegación de eventos en el `<tbody>`; menú hamburguesa con `js/menu.js`; formulario en un `<dialog>` nativo con el `<select>` de categorías llenado desde `data/categorias.json`; y validación en vivo con `js/validaciones.js` (HTML5 + reglas propias, mensajes en español).
 
 ### 1.5 Metodología
 
@@ -60,14 +60,14 @@ Una distribuidora (caso hipotético) usaba un formulario web para registrar pedi
 
 - Unidad: U1 - Fundamentos del Desarrollo Web.
 - Producto del curso: Sistema Web MVC Empresarial.
-- Producto de unidad: Página web interactiva (plantillas + formularios).
+- Producto de unidad: Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos.
 - Avance del producto en esta sesión: vistas generadas desde los datos, eventos y validación del formulario, incluida la selección del objeto relacionado.
 
 **Figura 1. Roadmap del producto de la unidad**
 
 ```mermaid
 flowchart TB
-    A["S1: Estructura y primer recurso web"] --> B["S2: Vistas responsive con plantillas"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
+    A["S1: Estructura y primer recurso web"] --> B["S2: Landing responsive con CSS nativo"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#111;
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class A,B done;
@@ -89,8 +89,8 @@ flowchart TB
     P -->|innerHTML| T["tbody#tabla-productos"]
     U["Usuario"] -->|"input / change / click"| E["Listeners de eventos"]
     E --> P
-    F["Formulario (modal)"] --> V["js/validaciones.js"]
-    V -->|"is-valid / is-invalid"| F
+    F["Formulario (dialog)"] --> V["js/validaciones.js"]
+    V -->|"es-valido / es-invalido"| F
 ```
 
 Lectura del diagrama: los datos llegan con una petición y `productos.js` los convierte en filas; cada acción del usuario dispara un evento que vuelve a pintar la tabla. El formulario se valida mientras se escribe y marca cada campo como válido o inválido.
@@ -124,7 +124,7 @@ Manipular el DOM es **seleccionar** un nodo y **cambiarlo**.
 | Seleccionar varios | `document.querySelectorAll('[data-ruta]')` |
 | Cambiar texto (seguro) | `elemento.textContent = 'Productos (8)'` |
 | Cambiar HTML | `elemento.innerHTML = '<tr>...</tr>'` |
-| Clases | `elemento.classList.add('is-invalid')`, `.toggle('active', condicion)` |
+| Clases | `elemento.classList.add('es-invalido')`, `.toggle('abierto', condicion)` |
 | Atributos de datos | `fila.dataset.id` lee `data-id` |
 
 Para **generar una vista desde los datos**, se recorre el arreglo con `map`, cada objeto se convierte en un trozo de HTML con una **plantilla de texto** (`` `...${valor}...` ``) y se unen con `join('')`. Si un texto viene del usuario, se **escapa** antes de insertarlo con `innerHTML`, para que no se interprete como HTML (inyección de código).
@@ -153,7 +153,7 @@ En el proyecto, la tabla tiene un único listener en el `<tbody>`; las filas se 
 
 HTML5 trae **validación nativa**: `required`, `type="number"`, `min`, `max`, `step`, `maxlength`, `pattern`. Cada campo expone su estado en `campo.validity` (`valueMissing`, `rangeUnderflow`...). Las reglas del negocio que HTML5 no conoce (el formato `AAA-000` de un código) se agregan con JavaScript.
 
-La **retroalimentación visual** dice qué está mal, dónde y cómo corregirlo, en el momento oportuno: al salir del campo (`blur`) y, una vez marcado, en cada tecla (`input`). Bootstrap aporta las clases `is-valid`, `is-invalid` y el texto `.invalid-feedback`. El formulario lleva `novalidate` para usar nuestros mensajes en español en lugar de las burbujas del navegador.
+La **retroalimentación visual** dice qué está mal, dónde y cómo corregirlo, en el momento oportuno: al salir del campo (`blur`) y, una vez marcado, en cada tecla (`input`). El JavaScript agrega las clases `es-valido` y `es-invalido` y escribe el mensaje en un `<span class="ayuda-error">`; el CSS pinta el borde verde o rojo. El formulario lleva `novalidate` para usar nuestros mensajes en español en lugar de las burbujas del navegador.
 
 La validación del cliente **ayuda al usuario**; no protege los datos, porque cualquiera puede desactivar JavaScript o enviar la petición directamente. En la Unidad 2 el servidor validará otra vez.
 
@@ -178,13 +178,13 @@ Tiempo: 2h.
 
 ### 3.1 Verificar el punto de partida
 
-Las vistas de S2 se cargan con sus plantillas, y `data/productos.json` y `data/categorias.json` responden `200`. Abre la consola (`F12` → Console) y prueba:
+La landing de S2 se ve bien en 375 y 1280 px, y `data/productos.json` y `data/categorias.json` responden `200`. Abre la consola (`F12` → Console) y prueba:
 
 ```js
 document.querySelectorAll('[data-ruta]').length
 ```
 
-**Producto del paso:** vistas de S2 funcionando y consola lista para experimentar.
+**Producto del paso:** landing de S2 funcionando y consola lista para experimentar.
 
 ### 3.2 Leer los datos con una capa de acceso
 
@@ -209,11 +209,10 @@ La versión del ejemplo agrega `buscarPorId`, `crear`, `actualizar` y `eliminar`
 
 ### 3.3 Generar la tabla desde los datos
 
-Crea `js/productos.js`. Espera a las plantillas, lee los datos y pinta:
+Crea `js/productos.js`. Lee los datos y pinta:
 
 ```js
 (async function () {
-  await window.plantillasListas;
   const cuerpoTabla = document.getElementById('tabla-productos');
   const [productos, categorias] = await Promise.all([Api.listar('productos'), Api.listar('categorias')]);
 
@@ -225,11 +224,11 @@ Crea `js/productos.js`. Espera a las plantillas, lee los datos y pinta:
       <td><code>${UI.escapar(p.codigo)}</code></td>
       <td>${UI.escapar(p.nombre)}</td>
       <td>${UI.escapar(nombreCategoria(p.categoriaId))}</td>
-      <td class="text-end">${UI.soles(p.precio)}</td>
-      <td class="text-end ${stockBajo ? 'text-danger fw-semibold' : ''}">${p.stock}</td>
-      <td class="text-end">
-        <button class="btn btn-sm btn-outline-primary" data-accion="editar">Editar</button>
-        <button class="btn btn-sm btn-outline-danger" data-accion="eliminar">Eliminar</button>
+      <td class="num">${UI.soles(p.precio)}</td>
+      <td class="num ${stockBajo ? 'stock-bajo' : ''}">${p.stock}</td>
+      <td>
+        <button class="boton secundario chico" data-accion="editar">Editar</button>
+        <button class="boton peligro chico" data-accion="eliminar">Eliminar</button>
       </td>
     </tr>`;
   }
@@ -262,7 +261,7 @@ function pintar() {
   const lista = filtrados();
   cuerpoTabla.innerHTML = lista.length
     ? lista.map(filaHTML).join('')
-    : '<tr><td colspan="6" class="text-center text-secondary">No hay productos que coincidan.</td></tr>';
+    : '<tr><td colspan="6">No hay productos que coincidan.</td></tr>';
   resumen.textContent = `${lista.length} de ${productos.length} productos`;
 }
 
@@ -296,7 +295,7 @@ Filtra la tabla y comprueba que los botones de las filas nuevas siguen respondie
 
 ### 3.6 Validar el formulario y llenar el objeto relacionado
 
-1. Agrega a `productos.html` un formulario dentro de un `modal` de Bootstrap, con `novalidate`, y un `.invalid-feedback` debajo de cada campo. El campo de categoría es un `<select name="categoriaId" required>`.
+1. Agrega a `productos.html` un formulario dentro de un `<dialog>` nativo, con `novalidate`, y un `<span class="ayuda-error"></span>` debajo de cada campo, todo dentro de un `<div class="campo">`. El campo de categoría es un `<select name="categoriaId" required>`. El diálogo se abre con `dialogo.showModal()` y se cierra con `dialogo.close()`; su fondo se estiliza con el pseudoelemento `dialog::backdrop`.
 2. Llena el `<select>` desde los datos, para que solo se pueda elegir una categoría **existente**:
 
     ```js
@@ -319,9 +318,9 @@ Filtra la tabla y comprueba que los botones de las filas nuevas siguen respondie
       if (campo.validity.valueMissing) mensaje = 'Este campo es obligatorio.';
       else if (campo.validity.rangeUnderflow) mensaje = `El mínimo es ${campo.min}.`;
       else if (reglas[campo.name]) mensaje = reglas[campo.name](campo.value);
-      campo.classList.toggle('is-invalid', mensaje !== '');
-      campo.classList.toggle('is-valid', mensaje === '');
-      campo.parentElement.querySelector('.invalid-feedback').textContent = mensaje;
+      campo.classList.toggle('es-invalido', mensaje !== '');
+      campo.classList.toggle('es-valido', mensaje === '');
+      campo.closest('.campo').querySelector('.ayuda-error').textContent = mensaje;
       return mensaje === '';
     }
     ```
@@ -424,7 +423,7 @@ Cada captura de pantalla del informe debe mostrar, sin recortar, el reloj del si
 
 | Criterio | Peso (%) | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Nivel obtenido |
 |---|---:|---|---|---|---|---:|
-| 1. Vista generada desde los datos* | 25 | Tabla o tarjetas generadas con `map` y plantillas, texto escapado, resumen calculado. | Generada desde los datos con detalles menores. | Generada en parte; quedan filas fijas. | Vista estática. | |
+| 1. Vista generada desde los datos* | 25 | Tabla o tarjetas generadas con `map` y plantillas de texto (`` `${}` ``), texto escapado, resumen calculado. | Generada desde los datos con detalles menores. | Generada en parte; quedan filas fijas. | Vista estática. | |
 | 2. Eventos y delegación* | 25 | Dos o más filtros con eventos adecuados y delegación en la tabla. | Filtros funcionando sin delegación. | Un solo filtro o eventos mal elegidos. | Sin eventos. | |
 | 3. Validación del formulario y objeto relacionado* | 30 | Validación en vivo con mensajes claros, 3+ reglas propias y selección del objeto relacionado desde los datos; seis casos de prueba. | Validación correcta con menos reglas o casos. | Solo validación nativa o mensajes poco claros. | Sin validación. | |
 | 4. Comprensión del DOM y los eventos* | 20 | Explica DOM, propagación, delegación y límites de la validación del cliente con ejemplos propios. | Explicación correcta con imprecisiones menores. | Explicación superficial o con confusiones puntuales. | Confunde los conceptos centrales. | |

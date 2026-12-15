@@ -1,87 +1,102 @@
 # Lenguaje de Programación I - Producto de Unidad 1
 
-**Plantilla-ejemplo del producto.** La estructura es exigible; el contenido se adapta al dominio del equipo.
+**Plantilla-ejemplo del producto.** La estructura es exigible; el contenido se adapta al caso de cada estudiante.
 
 ## Producto
 
-**Página web interactiva (plantillas + formularios)**
+**Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos**
 
-Página web interactiva con estructura cliente-servidor, plantillas reutilizables, formularios, validaciones e interacción con JavaScript.
+Del sílabo: *Página web interactiva con estructura cliente-servidor, plantillas reutilizables, formularios, validaciones e interacción con JavaScript.* En este curso la Unidad 1 se desarrolla sin frameworks ni plantillas: solo HTML, CSS y JavaScript nativos.
 
-En el ejemplo del docente (BomStart, sistema de ventas de una bodega) el producto está en [`lp1/u1-bomstart-web`](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-bomstart-web). Cada equipo entrega el suyo en `lp1/u1-<proyecto>-web` de su repositorio.
+El producto se evalúa en S5 de dos formas:
+
+1. **Evaluación teórica** en Quizizz (HTML, CSS y JavaScript).
+2. **Examen práctico individual** de 2 h 30 min: cada estudiante recibe el mockup de una landing page, distinto para cada uno, y lo convierte en HTML, CSS y JavaScript. Las reglas están en la [guía de S5](../../lp1/sesiones/S05_Evaluacion_Unidad_1.md).
+
+La referencia del docente es la landing de BomStart en [`lp1/u1-bomstart-web`](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-bomstart-web).
 
 ## 1. Componentes del producto
 
-**Tabla 1. Componentes mínimos**
+**Tabla 1. Componentes mínimos de la landing del examen práctico**
 
 | Componente | Rol | Sesión |
 |---|---|---|
-| Estructura del proyecto (`index.html`, `css/`, `js/`, `data/`, `partials/`) servida por HTTP | Base ordenada de la aplicación web. | S1 |
-| Entidad principal como recurso JSON (`data/<entidad>.json`) | Continuidad del modelo de POO como primer recurso web. | S1 |
-| Vistas con HTML semántico, Bootstrap 5 y `css/app.css` | Interfaz responsive coherente con el prototipo de REQ. | S2 |
-| Plantillas reutilizables (`partials/header.html`, `partials/footer.html`, `js/plantillas.js`) | Cabecera y pie escritos una sola vez. | S2 |
-| Entidad de clasificación (`data/<clasificacion>.json`) y su vista | Relación 1 a N con la entidad principal. | S2 |
-| Vista de la entidad principal generada desde los datos, con filtros | Interactividad con DOM y eventos. | S3 |
-| Formulario con validación en vivo y selección del objeto relacionado | Datos correctos antes de enviarse. | S3 |
-| Registro, edición y eliminación con `FormData`, reglas de negocio y de asociación | Procesamiento de datos. | S4 |
-| Estados de carga, éxito y error, y resúmenes calculados | Interacción web y presentación de resultados. | S4 |
-| `README.md` con instrucciones de ejecución y tabla de casos de prueba | Reproducibilidad y evidencia. | S4 |
+| Estructura `index.html`, `css/estilos.css`, `js/app.js`, `img/` | Proyecto web ordenado. | S1 |
+| HTML semántico (`header`, `nav`, `main`, `section`, `footer`), `alt` y `label` | Estructura con significado y accesible. | S2 |
+| CSS mobile first con dos o más media queries `min-width` | Diseño responsive en 375, 768 y 1280 px. | S2 |
+| Flexbox y Grid | Distribución de los bloques del mockup. | S2 |
+| Tres o más pseudoclases y un pseudoelemento | Estados de botones, enlaces, campos y listas. | S2 |
+| Transición, animación `@keyframes` y filtro | Movimiento y efectos con CSS nativo. | S2 |
+| Menú hamburguesa y una segunda interacción con JavaScript | Interacción con el DOM y eventos. | S3 |
+| Formulario validado en el cliente (cuando el mockup lo tiene) | Formularios y procesamiento básico. | S3-S4 |
 
 **Figura 1. Producto de la unidad completo**
 
 ```mermaid
 flowchart TB
-    subgraph Navegador
-        V["Vistas HTML + Bootstrap<br/>index · entidad · clasificación · login"]
-        P["Plantillas<br/>partials/ + plantillas.js"]
-        J["JavaScript<br/>vistas dinámicas · eventos · validación"]
-        F["Formularios procesados<br/>FormData · reglas · estados"]
-        A["api.js<br/>listar · crear · actualizar · eliminar"]
-    end
-    D[("data/*.json<br/>+ localStorage")]
-    P --> V
-    J --> V
-    F --> A
-    J --> A
-    A -->|"HTTP (fetch)"| D
+    M["Mockup JPG<br/>(un caso por estudiante)"] --> H["HTML semántico"]
+    H --> C["CSS nativo mobile first<br/>media queries · Grid · Flexbox"]
+    C --> E["Pseudoclases · transiciones<br/>@keyframes · filtros"]
+    E --> J["JavaScript<br/>menú · interacción · validación"]
+    J --> L["Landing page responsive<br/>(entrega en 2 h 30 min)"]
+    Q["Quizizz<br/>HTML · CSS · JS"] --> N["Nota del producto U1"]
+    L --> N
 ```
 
 ## 2. Rúbrica de evaluación
 
+### 2.1 Ponderación del producto U1
+
+**Tabla 2. Composición de la nota del producto U1 (20 % de la nota final del curso, según el sílabo)**
+
+| Parte | Peso dentro del producto |
+|---|---:|
+| Examen práctico: mockup → landing page | 70 % |
+| Evaluación teórica en Quizizz (nota vigesimal) | 30 % |
+
+### 2.2 Rúbrica del examen práctico
+
 <!-- Los criterios se copian carácter por carácter del sílabo; toda desviación se justifica en prosa. -->
-**Tabla 2. Rúbrica de evaluación**
+**Tabla 3. Rúbrica del examen práctico**
 
 | Criterio | Peso | CE / Nivel | A (20 pts) | B (15 pts) | C (10 pts) | D (5 pts) | Calificación obtenida |
 |---|---:|---|---|---|---|---|---:|
-| 1. Explica la arquitectura web, HTTP y la estructura cliente-servidor. | 15 | CE Programación-N1 | Explica con precisión el flujo request-response de su propia página (DevTools), métodos, códigos de estado y por qué necesita un servidor HTTP. | Explica el flujo con imprecisiones menores. | Explicación superficial o solo teórica, sin su proyecto. | No explica el flujo o confunde cliente y servidor. | |
-| 2. Construye interfaces web con HTML, CSS y plantillas reutilizables. | 25 | CE Programación-N1 | Vistas semánticas y responsive (375, 820 y 1280 px), coherentes con el prototipo de REQ; cabecera y pie como plantillas en todas las páginas. | Cumple con detalles menores de semántica o diseño. | Vistas que se rompen en móvil o plantillas parciales. | Vistas estáticas sin estructura ni plantillas. | |
-| 3. Aplica JavaScript, DOM, eventos y validación de formularios. | 25 | CE Programación-N1 | Vista generada desde los datos, filtros con eventos, delegación y validación en vivo con reglas propias y selección del objeto relacionado. | Cumple con una de las piezas incompleta. | Interactividad mínima o validación solo nativa. | Sin JavaScript funcional. | |
-| 4. Integra formularios, procesamiento básico de datos y presentación responsive. | 20 | CE Programación-N1 | Registro, edición y eliminación sin recargar, conversión de tipos, reglas de negocio y de asociación, estados de carga y error, resúmenes calculados. | Flujo completo con detalles menores. | Solo registro o sin manejo de errores. | El formulario no procesa datos. | |
-| 5. Sustentación | 15 | CG | Cada integrante demuestra su aporte, ejecuta la demo con un caso de éxito y uno de error, y responde con dominio. | Demo completa; respuestas con imprecisiones menores. | Demo parcial o respuestas superficiales. | No demuestra autoría. | |
+| 1. Fidelidad al mockup y estructura semántica* | 20 | CE Programación-N1 | Reproduce colores, tipografía, proporciones y orden del mockup; HTML semántico con un solo `h1`, `alt` y `label`. | Diferencias menores con el mockup o detalles de semántica. | Se aleja visiblemente del mockup o abusa de `div`. | No corresponde al mockup. | |
+| 2. Responsive mobile first y media queries* | 25 | CE Programación-N1 | Base móvil sin media queries, dos o más `min-width`; correcta en 375, 768 y 1280 px sin desplazamiento horizontal. | Correcta en dos tamaños o un detalle en uno. | Usa `max-width` (desktop first) o se rompe en un tamaño. | No es responsive. | |
+| 3. Pseudoclases y pseudoelementos* | 15 | CE Programación-N1 | Tres o más pseudoclases distintas y un pseudoelemento, con sentido en el diseño. | Tres pseudoclases sin pseudoelemento. | Una o dos pseudoclases. | Ninguna. | |
+| 4. Transiciones, animaciones y filtros* | 20 | CE Programación-N1 | Transición en estados, animación `@keyframes` y filtro, fluidos y coherentes con el diseño. | Falta uno de los tres. | Faltan dos o se usan sin relación con el diseño. | Sin movimiento ni filtros. | |
+| 5. Interacción con JavaScript* | 15 | CE Programación-N1 | Menú hamburguesa y una segunda interacción funcionando sin errores en consola. | Menú funcionando; la segunda interacción con fallas. | Solo una interacción o con errores. | Sin JavaScript funcional. | |
+| 6. Organización del código y entrega* | 5 | CE Programación-N1 | Estructura de carpetas pedida, código indentado y comentado, entrega a tiempo con el nombre correcto. | Un detalle de organización. | Dos o más detalles. | Entrega desordenada o fuera de tiempo. | |
 
-Nota final = suma de (`Peso` / 100 × `Puntos de la calificación obtenida`) = ____ / 20.
+\* Agregado manual: el examen práctico evalúa los criterios del sílabo con los requisitos de la landing page.
 
-Los criterios 1 a 4 son cita literal del sílabo 2026-2 (Unidad 1, criterios 1 a 4); el criterio 5 corresponde al criterio 5 del sílabo ("Sustenta la página web interactiva como producto de unidad"). El sílabo no fija pesos por criterio: los pesos de la tabla son una **propuesta del docente** y deben confirmarse con la coordinación antes de publicarse a los estudiantes.
+Nota del examen práctico = suma de (`Peso` / 100 × `Puntos de la calificación obtenida`) = ____ / 20.
 
-**Tabla 3. Subaspectos de la sustentación**
+Nota del producto U1 = 0.70 × examen práctico + 0.30 × Quizizz = ____ / 20.
 
-| Subaspecto | Qué observa |
+Los pesos de las tablas 2 y 3 son una **propuesta del docente**: el sílabo fija solo el peso del producto (20 %) y el de la evaluación de sesiones (5 %). Deben confirmarse con la coordinación antes de publicarse a los estudiantes.
+
+**Tabla 4. Lista de verificación rápida (para el docente, al revisar cada entrega)**
+
+| Verificación | Cómo |
 |---|---|
-| 1. Aporte individual | Cada integrante demuestra lo que construyó. |
-| 2. Comunicación y orden | Claridad, estructura, tiempo y lenguaje técnico. |
-| 3. Presentación personal y actitud | Puntualidad, vestimenta adecuada, actitud profesional, honestidad y coherencia con los valores institucionales. |
-| 4. Repositorio y estándares | Topics académicos, organización y commits ([guía](../index.md)). |
-| 5. MkDocs o equivalente | Documentación publicada, navegable y alineada. |
-| 6. Pitch o demo ejecutiva | Introducción breve del producto y su avance. |
+| Mobile first | Abrir `estilos.css`: las reglas base van fuera de las media queries y estas usan `min-width`. |
+| Tres tamaños | DevTools → modo móvil en 375, 768 y 1280 px; revisar que no haya desplazamiento horizontal. |
+| Pseudoclases y filtros | Buscar `:hover`, `:focus`, `:nth-child`, `::before`, `filter` en el CSS y probarlos. |
+| Animación | Recargar la página: algo debe animarse con `@keyframes`. |
+| JavaScript | Probar el menú en 375 px y la segunda interacción; consola sin errores rojos. |
+| Sin frameworks ni IA | No hay enlaces a CDN de frameworks; el código es coherente con el estilo del estudiante en S1-S4. |
 
 ## 3. Trazabilidad
 
-| Criterio del producto | Sesiones que lo construyen | Evidencia en el repositorio |
-|---|---|---|
-| 1. Arquitectura web y HTTP | S1 | Análisis request-response (informe S1), `data/<entidad>.json`. |
-| 2. Interfaces y plantillas | S2 | `partials/`, `js/plantillas.js`, `css/app.css`, vistas HTML. |
-| 3. JavaScript, DOM, eventos y validación | S3 | `js/<entidad>.js`, `js/validaciones.js`. |
-| 4. Formularios y procesamiento | S4 | `js/api.js`, `js/ui.js`, tabla de casos de prueba en el `README.md`. |
-| 5. Sustentación | S5 | Video pitch, demo, historial de commits por integrante. |
+**Tabla 5. Criterios del sílabo y cómo se evalúan**
 
-El producto de esta unidad es la interfaz que, en la Unidad 2, se conecta a una aplicación MVC con Spring Boot: las vistas pasan a plantillas Thymeleaf, `api.js` se reemplaza por controladores y DAO, y `data/*.json` por la base de datos diseñada en BD1. Las pantallas siguen el prototipo de REQ.
+| Criterio del sílabo (Unidad 1) | Cómo se evalúa |
+|---|---|
+| 1. Explica la arquitectura web, HTTP y la estructura cliente-servidor. | Quizizz (bloque Web y HTTP). |
+| 2. Construye interfaces web con HTML, CSS y plantillas reutilizables. | Examen práctico, criterios 1 a 4 (con CSS nativo, sin plantillas), y Quizizz. |
+| 3. Aplica JavaScript, DOM, eventos y validación de formularios. | Examen práctico, criterio 5, y Quizizz. |
+| 4. Integra formularios, procesamiento básico de datos y presentación responsive. | Examen práctico, criterios 2 y 5, y Quizizz. |
+| 5. Sustenta la página web interactiva como producto de unidad. | El examen práctico individual y presencial demuestra la autoría; el docente puede pedir que se explique una parte del código al entregar. |
+
+El producto de esta unidad es la base de la interfaz que, en la Unidad 2, se conecta a una aplicación MVC con Spring Boot: las páginas pasan a plantillas Thymeleaf y los datos vienen de la base de datos diseñada en BD1.

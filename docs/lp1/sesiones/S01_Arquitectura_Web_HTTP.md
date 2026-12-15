@@ -27,7 +27,7 @@ Al concluir la clase, estarás en condiciones de:
 
 ### 1.4 Producto de sesión
 
-Proyecto `u1-<tu-proyecto>-web` en el repositorio del equipo, con la estructura `index.html`, `css/`, `js/` y `data/`; la entidad principal de POO (por ejemplo `Producto`) convertida en `data/productos.json`; la página servida con *Live Server*; y un análisis del flujo request-response hecho con DevTools → Network.
+Proyecto `u1-<tu-proyecto>-web` en el repositorio del equipo, con la estructura `index.html`, `css/`, `js/`, `img/` y `data/`; la entidad principal de POO (por ejemplo `Producto`) convertida en `data/productos.json`; la página servida con *Live Server*; y un análisis del flujo request-response hecho con DevTools → Network.
 
 ### 1.5 Metodología
 
@@ -60,14 +60,14 @@ Doña Rosa tiene una bodega en Juliaca (caso hipotético). Su sobrino le hizo un
 
 - Unidad: U1 - Fundamentos del Desarrollo Web.
 - Producto del curso: Sistema Web MVC Empresarial.
-- Producto de unidad: Página web interactiva (plantillas + formularios).
+- Producto de unidad: Página web interactiva: landing page responsive y formularios, con HTML, CSS y JavaScript nativos.
 - Avance del producto en esta sesión: estructura del proyecto web y primer recurso (la entidad principal en JSON).
 
 **Figura 1. Roadmap del producto de la unidad**
 
 ```mermaid
 flowchart TB
-    A["S1: Estructura y primer recurso web"] --> B["S2: Vistas responsive con plantillas"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
+    A["S1: Estructura y primer recurso web"] --> B["S2: Landing responsive con CSS nativo"] --> C["S3: Vistas dinámicas y validación"] --> D["S4: Formularios procesados"] --> E["S5: Evaluación U1"]
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#111;
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class A today;
@@ -101,7 +101,7 @@ La **arquitectura web** es la forma en que se reparten las responsabilidades de 
 | | Cliente (navegador) | Servidor |
 |---|---|---|
 | Qué hace | Pide recursos, dibuja la página, ejecuta JavaScript. | Recibe peticiones, aplica reglas de negocio, consulta datos, responde. |
-| Lenguajes en LP1 | HTML, CSS, JavaScript. | Java (Spring Boot) y, al final, PHP (Laravel). |
+| Lenguajes en LP1 | HTML, CSS y JavaScript nativos. | Java (Spring Boot) y, al final, PHP (Laravel). |
 | Dónde corre | En el equipo de cada usuario. | En un equipo central (o en la nube). |
 | Puede confiar en... | Lo que le responde el servidor. | Nada de lo que llega del cliente sin validarlo. |
 
@@ -186,9 +186,9 @@ u1-bomstart-web/
 ├── index.html          página de inicio
 ├── css/app.css         estilos propios (S2)
 ├── js/                 comportamiento (S3-S4)
-├── data/               recursos en JSON: la entidad de POO, hoy
-│   └── productos.json
-└── partials/           plantillas reutilizables (S2)
+├── img/                imágenes e ilustraciones (S2)
+└── data/               recursos en JSON: la entidad de POO, hoy
+    └── productos.json
 ```
 
 La entidad principal no se inventa de nuevo: es la que modelaste en POO. Lo que cambia es la forma en que viaja. En memoria era un objeto Java; por HTTP viaja como texto **JSON** (JavaScript Object Notation).
@@ -257,7 +257,7 @@ Dentro de la carpeta `lp1/` del repositorio del equipo, crea el proyecto de la U
 ```powershell
 mkdir lp1/u1-bomstart-web
 cd lp1/u1-bomstart-web
-mkdir css, js, data, partials
+mkdir css, js, data, img
 New-Item index.html, css/app.css
 ```
 
@@ -426,7 +426,7 @@ Tiempo: 5 min.
 
 **Metacognición:** ¿qué parte del viaje de una petición podrías explicar a alguien que no estudia sistemas, y cuál todavía no?
 
-**Proyección:** en S2 construyes las vistas de tu sistema con HTML semántico, CSS y Bootstrap, y separas la cabecera y el pie en plantillas reutilizables.
+**Proyección:** en S2 construyes la landing page de tu sistema con HTML semántico y CSS nativo: mobile first, media queries, pseudoclases, filtros y animaciones.
 
 ## Bibliografía
 
