@@ -1,0 +1,26 @@
+package com.upeu.bomstart.dao;
+
+import com.upeu.bomstart.models.Producto;
+
+import java.util.List;
+
+/**
+ * DAO (Data Access Object): el contrato de acceso a datos de Producto.
+ *
+ * El servicio solo conoce esta interfaz. Hay dos implementaciones intercambiables:
+ *   - ProductoDaoJdbc: JDBC con JdbcTemplate, SQL escrito a mano (conexión nativa).
+ *   - ProductoDaoJpa:  ORM con JPA/Hibernate a través de Spring Data (sin SQL).
+ * Se elige con la propiedad bomstart.persistencia=jdbc | jpa en application.properties.
+ *
+ * Son los mismos nombres de api.js en la Unidad 1: cambia la implementación, no el contrato.
+ */
+public interface ProductoDao {
+
+    List<Producto> listar();
+
+    long contar();
+
+    long contarActivos();
+
+    long contarStockBajo(int limite);
+}

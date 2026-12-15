@@ -12,7 +12,8 @@
     { n: 2, corto: 'S2', titulo: 'Landing page con HTML y CSS nativo', guia: 'S02_Landing_HTML_CSS_Responsive' },
     { n: 3, corto: 'S3', titulo: 'JavaScript, DOM y eventos', guia: 'S03_JavaScript_DOM_Eventos' },
     { n: 4, corto: 'S4', titulo: 'Formularios y procesamiento de datos', guia: 'S04_Formularios_Procesamiento_Datos' },
-    { n: 5, corto: 'S5', titulo: 'Repaso y evaluación de la Unidad I', guia: 'S05_Evaluacion_Unidad_1' }
+    { n: 5, corto: 'S5', titulo: 'Repaso y evaluación de la Unidad I', guia: 'S05_Evaluacion_Unidad_1' },
+    { n: 6, corto: 'S6', titulo: 'Frameworks, Bootstrap y Spring Boot', guia: 'S06_Frameworks_Bootstrap_Spring_Boot' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------

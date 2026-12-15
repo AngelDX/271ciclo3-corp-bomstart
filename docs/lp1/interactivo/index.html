@@ -31,10 +31,16 @@
       <div class="sesiones-grid" id="sesiones"></div>
     </section>
 
+    <section aria-labelledby="t-u2">
+      <h2 id="t-u2">Unidad II · Desarrollo de aplicaciones web MVC</h2>
+      <p class="bajada">Spring Boot + Thymeleaf + Bootstrap, DAO con JDBC y ORM; al final, Laravel con TALL stack. Evaluación: CRUD de una tabla asignada en 3 horas.</p>
+      <div class="sesiones-grid" id="sesiones-u2"></div>
+    </section>
+
     <section aria-labelledby="t-proximo">
       <h2 id="t-proximo">Próximamente</h2>
       <div class="rejilla dos">
-        <div class="tarjeta"><strong>Unidad II · Aplicaciones web MVC</strong><p class="pista">Spring Boot + Thymeleaf, JDBC y DAO, CRUD validado, objetos relacionados, cabecera–detalle, consultas y reportes. Al final, el mismo flujo en Laravel.</p></div>
+        <div class="tarjeta"><strong>Unidad II · S7 a S12</strong><p class="pista">CRUD con DAO, validación, objetos relacionados, cabecera–detalle, consultas y reportes, Laravel TALL.</p></div>
         <div class="tarjeta"><strong>Unidad III · Proyecto integrador web MVC</strong><p class="pista">Autenticación, autorización, sesiones, integración, pruebas y sustentación.</p></div>
       </div>
     </section>
@@ -57,10 +63,11 @@
       2: 'Del mockup a la landing, mobile first con media queries, taller de filtros, transformaciones y animaciones, pseudoclases en vivo.',
       3: 'Árbol DOM animado, generación de vistas, propagación de eventos y validación en vivo.',
       4: 'Ciclo de vida de un envío, inspector de FormData, estados de carga y error, resúmenes con reduce.',
-      5: 'Simulador del examen de 2 h 30 min con lista de verificación, autoevaluación con la rúbrica y simulacro estilo Quizizz.'
+      5: 'Simulador del examen de 2 h 30 min con lista de verificación, autoevaluación con la rúbrica y simulacro estilo Quizizz.',
+      6: 'Mapa de frameworks, nativo frente a Bootstrap, viaje por Spring MVC con DAO JDBC o JPA, Initializr y simulador de Thymeleaf.'
     };
-    var cont = document.getElementById('sesiones');
     LP1.SESIONES.forEach(function (s) {
+      var cont = document.getElementById(s.n <= 5 ? 'sesiones' : 'sesiones-u2');
       var pct = LP1.progreso.porcentaje(s.n);
       var a = LP1.el('a', { class: 'sesion-card', href: 's' + LP1.nn(s.n) + '/index.html' });
       a.innerHTML = '<div class="tarjeta"><small>Sesión ' + s.n + '</small><h3 style="margin:.2rem 0 .4rem">' + s.titulo + '</h3><p class="pista" style="margin:0">' + RES[s.n] + '</p><div class="barra-progreso" aria-label="Avance ' + pct + ' %"><span style="width:' + pct + '%"></span></div><small>' + pct + ' % completado</small></div>';

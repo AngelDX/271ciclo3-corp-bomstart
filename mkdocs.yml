@@ -93,7 +93,7 @@ nav:
           - "S4 - Formularios y procesamiento de datos": lp1/sesiones/S04_Formularios_Procesamiento_Datos.md
           - "S5 - Evaluación de la Unidad I": lp1/sesiones/S05_Evaluacion_Unidad_1.md
       - "II. Desarrollo de Aplicaciones Web MVC":
-          - "S6 - {{TEMA_S6}}": lp1/sesiones/S06_Tema.md
+          - "S6 - Frameworks, Bootstrap y Spring Boot MVC": lp1/sesiones/S06_Frameworks_Bootstrap_Spring_Boot.md
           - "S7 - {{TEMA_S7}}": lp1/sesiones/S07_Tema.md
           - "S8 - {{TEMA_S8}}": lp1/sesiones/S08_Tema.md
           - "S9 - {{TEMA_S9}}": lp1/sesiones/S09_Tema.md

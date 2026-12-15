@@ -79,7 +79,7 @@ Artefactos de referencia: [Producto integrado U2](u2/index.md).
 |---|---|---|---|
 | REQ | {{PRODUCTO_U2_REQ}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 | BD1 | {{PRODUCTO_U2_BD1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
-| LP1 | Aplicación Web MVC con JDBC y DAO, CRUD validado, objetos relacionados y una operación cabecera–detalle. | {{ARTEFACTOS}} | {{EVIDENCIA}} |
+| LP1 | Aplicación Web MVC con DAO (JDBC y ORM), CRUD validado, objetos relacionados y una operación cabecera–detalle. | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 
 ### Entregables de Unidad 3
 

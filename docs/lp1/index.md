@@ -1,6 +1,6 @@
 # Lenguaje de Programación I 2027-1
 
-Construye, por incrementos, un **sistema web MVC empresarial**: primero la interfaz interactiva en el navegador, solo con HTML, CSS y JavaScript nativos, luego la aplicación MVC en el servidor con **Spring Boot**, JDBC y DAO conectada a la base de datos de BD1 y, al final, el control de acceso, las pruebas y la sustentación. El caso del docente es **BomStart**, el sistema de ventas de una bodega; cada equipo trabaja su propio dominio del proyecto integrador.
+Construye, por incrementos, un **sistema web MVC empresarial**: primero la interfaz interactiva en el navegador, solo con HTML, CSS y JavaScript nativos; luego la aplicación MVC en el servidor con **Spring Boot**, **Bootstrap** y el patrón **DAO con JDBC y ORM (JPA)**, conectada a la base de datos de BD1, y el mismo flujo con **Laravel y el TALL stack**; al final, el control de acceso, las pruebas y la sustentación. El caso del docente es **BomStart**, el sistema de ventas de una bodega; cada equipo trabaja su propio dominio del proyecto integrador.
 
 **Repositorio:** [upeu271/271ciclo3-corp-bomstart](https://github.com/upeu271/271ciclo3-corp-bomstart)
 
@@ -36,22 +36,22 @@ Resultado esperado U1: construye interfaces web interactivas mediante arquitectu
 
 ### U2: Desarrollo de Aplicaciones Web MVC
 
-Producto U2: Aplicación Web MVC con persistencia mediante JDBC y DAO, CRUD validado, objetos relacionados, una operación del dominio con cabecera–detalle, consultas y reportes.
+Producto U2: Aplicación Web MVC con persistencia mediante DAO (JDBC y ORM), CRUD validado, objetos relacionados, una operación del dominio con cabecera–detalle, consultas y reportes. Se evalúa con un examen práctico individual de 3 horas: el CRUD de una tabla distinta para cada estudiante, en Spring Boot y en Laravel.
 
 Resultado esperado U2: desarrolla una aplicación web MVC empresarial aplicando estructura por capas, JDBC, DAO, CRUD, validaciones, manejo de errores, presentación web, objetos relacionados, operaciones del dominio con cabecera–detalle, consultas y reportes.
 
 !!! info "En preparación"
-    Las guías de la Unidad 2 se construyen con **Spring Boot + Thymeleaf + JDBC/DAO + MySQL** en detalle; al cierre de la unidad se muestra el mismo flujo en **Laravel** de forma resumida.
+    S6 está lista. Las siguientes guías siguen con **Spring Boot + Thymeleaf + Bootstrap + DAO (JDBC y JPA) + MySQL** en detalle; al cierre de la unidad, el mismo CRUD con **Laravel y el TALL stack** (Tailwind CSS, Alpine.js, Laravel, Livewire).
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
-| S6 | Arquitectura de aplicaciones Web MVC y acceso inicial a datos | Proyecto Spring Boot | Proyecto, conexión JDBC, primer listado desde la base de datos. |
-| S7 | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con JDBC y DAO. |
+| [S6](sesiones/S06_Frameworks_Bootstrap_Spring_Boot.md) | Arquitectura de aplicaciones Web MVC y acceso inicial a datos | Landing Bootstrap, proyecto Spring Boot | Frameworks CSS, frontend y backend; landing con Bootstrap; proyecto por capas, perfiles, DAO con JDBC y JPA, `/estado` y primer listado. |
+| S7 | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con el DAO en JDBC y JPA, formularios Thymeleaf. |
 | S8 | Validación, manejo de errores y presentación del CRUD MVC | Productos | Validación en el servidor, errores controlados, layout reutilizable. |
 | S9 | Gestión de objetos relacionados en aplicaciones MVC | Categorías | Asociación, selección en formularios y reglas de asociación. |
 | S10 | Procesamiento de operaciones del dominio con cabecera–detalle | Ventas | Venta con detalle, cálculos, existencias y registro atómico. |
-| S11 | Consultas del dominio y reportes web | Reportes | Filtros, ordenamiento, agregaciones y resúmenes. |
-| S12 | Evaluación de la Unidad II | Producto U2 | Evaluación teórico-práctica y sustentación. |
+| S11 | Consultas del dominio y reportes web; Laravel con TALL stack | Reportes, Laravel | Filtros, agregaciones y resúmenes; el CRUD de BomStart con Laravel, Tailwind y Livewire. |
+| S12 | Evaluación de la Unidad II | Producto U2 | Examen práctico de 3 horas: CRUD de una tabla asignada, en Spring Boot y en Laravel. |
 
 ### U3: Proyecto Integrador Web MVC
 
@@ -73,9 +73,12 @@ flowchart TB
     U["Usuario"] --> N["Navegador<br/>HTML + CSS + JavaScript nativos (U1)"]
     N -->|"HTTP"| C["Controladores Spring MVC (U2)"]
     C --> S["Servicios: reglas de negocio"]
-    S --> D["DAO con JDBC"]
-    D --> B[("MySQL<br/>(modelo de BD1)")]
-    C --> V["Vistas Thymeleaf<br/>con plantillas reutilizables"]
+    S --> D{{"DAO"}}
+    D --> J["JDBC: JdbcTemplate"]
+    D --> O["ORM: JPA / Hibernate"]
+    J --> B[("MySQL<br/>(modelo de BD1)")]
+    O --> B
+    C --> V["Vistas Thymeleaf + Bootstrap<br/>con plantillas reutilizables"]
     V --> N
     SEC["Sesiones, roles y rutas protegidas (U3)"] -.-> C
 ```
