@@ -27,4 +27,4 @@ Trazabilidad `Competencia → Nivel → Sesión → Criterio de rúbrica → Pes
 | U2 | S12 | {{CRITERIO}} | {{PESO}} | ≥70% en nivel B o superior | Pendiente |
 | U3 | S15 | {{CRITERIO}} | {{PESO}} | ≥70% en nivel B o superior | Pendiente |
 
-Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según la propuesta registrada en el [producto U1](lp1-producto.md); las filas de U2 y U3 se completan cuando se publiquen sus guías.
+Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según lo definido en el [producto U1](lp1-producto.md); las filas de U2 y U3 se completan cuando se publiquen sus guías.

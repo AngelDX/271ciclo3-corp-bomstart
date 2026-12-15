@@ -74,7 +74,7 @@ Nota del examen práctico = suma de (`Peso` / 100 × `Puntos de la calificación
 
 Nota del producto U1 = 0.70 × examen práctico + 0.30 × Quizizz = ____ / 20.
 
-Los pesos de las tablas 2 y 3 son una **propuesta del docente**: el sílabo fija solo el peso del producto (20 %) y el de la evaluación de sesiones (5 %). Deben confirmarse con la coordinación antes de publicarse a los estudiantes.
+Los pesos de las tablas 2 y 3 son los definidos por el docente para el producto U1; el sílabo fija el peso del producto (20 %) y el de la evaluación de sesiones (5 %).
 
 **Tabla 4. Lista de verificación rápida (para el docente, al revisar cada entrega)**
 

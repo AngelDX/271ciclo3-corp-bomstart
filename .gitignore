@@ -13,3 +13,7 @@ docs/lp1/examenes/*
 # Sílabo 2027-1: en revisión. Quitar esta línea para subirlo.
 docs/**/silabo_*_2027_1.md
 docs/silabo_*_2027_1.md
+
+# Recursos del docente que no se publican (presentaciones)
+*.pptx
+*.ppt
