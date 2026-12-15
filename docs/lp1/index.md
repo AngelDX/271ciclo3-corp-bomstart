@@ -1,72 +1,88 @@
-# Lenguaje de Programación I {{SEMESTRE}}
+# Lenguaje de Programación I 2027-1
 
-{{DESCRIPCION_CORTA}}
+Construye, por incrementos, un **sistema web MVC empresarial**: primero la interfaz interactiva en el navegador (HTML, CSS, Bootstrap y JavaScript), luego la aplicación MVC en el servidor con **Spring Boot**, JDBC y DAO conectada a la base de datos de BD1 y, al final, el control de acceso, las pruebas y la sustentación. El caso del docente es **BomStart**, el sistema de ventas de una bodega; cada equipo trabaja su propio dominio del proyecto integrador.
 
 **Repositorio:** [upeu271/271ciclo3-corp-bomstart](https://github.com/upeu271/271ciclo3-corp-bomstart)
+
+[🧩 Laboratorios interactivos](interactivo/index.html){ .md-button .md-button--primary target=_blank } [📦 Código de ejemplo de la Unidad 1](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-bomstart-web){ .md-button target=_blank }
 
 ## Producto del curso
 
 Producto del curso = Producto U3:
 
 ```text
-{{PRODUCTO_DEL_CURSO}}
+Sistema Web MVC Empresarial: aplicación web monolítica con persistencia mediante DAO y conexión
+nativa, CRUD, objetos relacionados, operación cabecera–detalle, consultas, reportes y control de
+acceso; con ORM opcional.
 ```
 
-Resultado esperado del curso: {{RESULTADO_DEL_CURSO}}
+Resultado esperado del curso: al finalizar el curso, el estudiante desarrolla un sistema web MVC empresarial, integrando interfaces web, formularios, persistencia mediante DAO y conexión nativa, CRUD, objetos relacionados, operaciones cabecera–detalle, consultas, reportes, control de acceso, validaciones, manejo de errores, pruebas funcionales y sustentación técnica; pudiendo utilizar un ORM de manera opcional.
 
 ## Contenido
 
-### U1: {{NOMBRE_UNIDAD_1}}
+### U1: Fundamentos del Desarrollo Web
 
-Producto U1: {{PRODUCTO_UNIDAD_1}}
+Producto U1: Página web interactiva (plantillas + formularios).
 
-Resultado esperado U1: {{RESULTADO_U1}}
-
-| Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
-|---|---|---|---|
-| [S1](sesiones/S01_Tema.md) | {{TEMA_S1}} | {{MODULO}} | {{TRABAJO}} |
-| [S2](sesiones/S02_Tema.md) | {{TEMA_S2}} | {{MODULO}} | {{TRABAJO}} |
-| [S3](sesiones/S03_Tema.md) | {{TEMA_S3}} | {{MODULO}} | {{TRABAJO}} |
-| [S4](sesiones/S04_Tema.md) | {{TEMA_S4}} | {{MODULO}} | {{TRABAJO}} |
-| [S5](sesiones/S05_Evaluacion_Unidad_1.md) | Evaluación de la Unidad I | {{MODULO}} | {{TRABAJO}} |
-
-### U2: {{NOMBRE_UNIDAD_2}}
-
-Producto U2: {{PRODUCTO_UNIDAD_2}}
-
-Resultado esperado U2: {{RESULTADO_U2}}
+Resultado esperado U1: construye interfaces web interactivas mediante arquitectura web, plantillas reutilizables, formularios, JavaScript, DOM, eventos y validación del lado del cliente.
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
-| [S6](sesiones/S06_Tema.md) | {{TEMA_S6}} | {{MODULO}} | {{TRABAJO}} |
-| [S7](sesiones/S07_Tema.md) | {{TEMA_S7}} | {{MODULO}} | {{TRABAJO}} |
-| [S8](sesiones/S08_Tema.md) | {{TEMA_S8}} | {{MODULO}} | {{TRABAJO}} |
-| [S9](sesiones/S09_Tema.md) | {{TEMA_S9}} | {{MODULO}} | {{TRABAJO}} |
-| [S10](sesiones/S10_Tema.md) | {{TEMA_S10}} | {{MODULO}} | {{TRABAJO}} |
-| [S11](sesiones/S11_Tema.md) | {{TEMA_S11}} | {{MODULO}} | {{TRABAJO}} |
-| [S12](sesiones/S12_Evaluacion_Unidad_2.md) | Evaluación de la Unidad II | {{MODULO}} | {{TRABAJO}} |
+| [S1](sesiones/S01_Arquitectura_Web_HTTP.md) | Arquitectura web, HTTP y estructura de aplicaciones cliente-servidor | Proyecto web, entidad principal | Flujo request-response con DevTools; estructura del proyecto; la entidad de POO como recurso JSON. |
+| [S2](sesiones/S02_Interfaces_HTML_CSS_Bootstrap.md) | Interfaces web con HTML, CSS y plantillas reutilizables (Bootstrap) | Vistas, plantillas, entidad de clasificación | Maquetado semántico y responsive; cabecera y pie como plantillas; relación producto–categoría. |
+| [S3](sesiones/S03_JavaScript_DOM_Eventos.md) | Interactividad web con JavaScript, DOM, eventos y validación de formularios | Productos | Tabla generada desde los datos, filtros con eventos, delegación y validación en vivo. |
+| [S4](sesiones/S04_Formularios_Procesamiento_Datos.md) | Formularios, procesamiento de datos e interacción web | Productos, categorías, inicio | Registro y edición con `FormData`, reglas de negocio, estados de carga y error, resúmenes. |
+| [S5](sesiones/S05_Evaluacion_Unidad_1.md) | Evaluación de la Unidad I | Producto U1 | Evaluación teórico-práctica y sustentación de la página web interactiva. |
 
-### U3: {{NOMBRE_UNIDAD_3}}
+### U2: Desarrollo de Aplicaciones Web MVC
 
-Producto U3: {{PRODUCTO_UNIDAD_3}}
+Producto U2: Aplicación Web MVC con persistencia mediante JDBC y DAO, CRUD validado, objetos relacionados, una operación del dominio con cabecera–detalle, consultas y reportes.
 
-Resultado esperado U3: {{RESULTADO_U3}}
+Resultado esperado U2: desarrolla una aplicación web MVC empresarial aplicando estructura por capas, JDBC, DAO, CRUD, validaciones, manejo de errores, presentación web, objetos relacionados, operaciones del dominio con cabecera–detalle, consultas y reportes.
+
+!!! info "En preparación"
+    Las guías de la Unidad 2 se construyen con **Spring Boot + Thymeleaf + JDBC/DAO + MySQL** en detalle; al cierre de la unidad se muestra el mismo flujo en **Laravel** de forma resumida.
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
-| [S13](sesiones/S13_Tema.md) | {{TEMA_S13}} | {{MODULO}} | {{TRABAJO}} |
-| [S14](sesiones/S14_Tema.md) | {{TEMA_S14}} | {{MODULO}} | {{TRABAJO}} |
-| [S15](sesiones/S15_Evaluacion_Unidad_3.md) | Evaluación de la Unidad III | {{MODULO}} | {{TRABAJO}} |
-| [S16](sesiones/S16_Continuacion_Evaluacion.md) | Continuación de la evaluación de la Unidad III | {{MODULO}} | {{TRABAJO}} |
+| S6 | Arquitectura de aplicaciones Web MVC y acceso inicial a datos | Proyecto Spring Boot | Proyecto, conexión JDBC, primer listado desde la base de datos. |
+| S7 | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con JDBC y DAO. |
+| S8 | Validación, manejo de errores y presentación del CRUD MVC | Productos | Validación en el servidor, errores controlados, layout reutilizable. |
+| S9 | Gestión de objetos relacionados en aplicaciones MVC | Categorías | Asociación, selección en formularios y reglas de asociación. |
+| S10 | Procesamiento de operaciones del dominio con cabecera–detalle | Ventas | Venta con detalle, cálculos, existencias y registro atómico. |
+| S11 | Consultas del dominio y reportes web | Reportes | Filtros, ordenamiento, agregaciones y resúmenes. |
+| S12 | Evaluación de la Unidad II | Producto U2 | Evaluación teórico-práctica y sustentación. |
+
+### U3: Proyecto Integrador Web MVC
+
+Producto U3: Sistema Web MVC Empresarial.
+
+Resultado esperado U3: integra autenticación, autorización, sesiones, módulos funcionales, pruebas, correcciones y sustentación técnica para consolidar un sistema web MVC empresarial alineado al proyecto integrador del ciclo.
+
+| Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
+|---|---|---|---|
+| S13 | Autenticación, autorización y gestión de sesiones | Seguridad | Usuarios, hash de contraseñas, roles y rutas protegidas. |
+| S14 | Integración, pruebas y refinamiento del sistema | Todo el sistema | Pruebas de flujos completos, incidencias y correcciones. |
+| S15 | Evaluación de la Unidad III | Producto U3 | Evaluación teórico-práctica y sustentación. |
+| S16 | Continuación de la evaluación de la Unidad III | Producto U3 | Evaluación final individual y sustentaciones pendientes. |
 
 ## Arquitectura
 
 ```mermaid
 flowchart TB
-    U["Usuario"] --> S["{{SISTEMA}}"]
+    U["Usuario"] --> N["Navegador<br/>HTML + CSS + Bootstrap + JavaScript (U1)"]
+    N -->|"HTTP"| C["Controladores Spring MVC (U2)"]
+    C --> S["Servicios: reglas de negocio"]
+    S --> D["DAO con JDBC"]
+    D --> B[("MySQL<br/>(modelo de BD1)")]
+    C --> V["Vistas Thymeleaf<br/>con plantillas reutilizables"]
+    V --> N
+    SEC["Sesiones, roles y rutas protegidas (U3)"] -.-> C
 ```
 
 ## Enlaces
 
 - [Sílabo 2026-2](silabo_lp1_2026_2.md)
 - [Guía del Proyecto Integrador](../proyecto-integrador/index.md)
+- [Producto de la Unidad 1 de LP1](../proyecto-integrador/u1/lp1-producto.md)
+- [Laboratorios interactivos](interactivo/index.html){ target=_blank }

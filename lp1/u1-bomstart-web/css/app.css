@@ -1,0 +1,40 @@
+/* Estilos propios de BomStart (S2). Bootstrap pone la base; aquí solo lo que es de la marca. */
+:root {
+  --bom: #0f5f8c;          /* color principal de la marca */
+  --bom-oscuro: #0a4566;
+  --bom-acento: #f5a524;
+}
+
+.bg-bom { background-color: var(--bom); }
+.text-bom { color: var(--bom); }
+
+.btn-bom {
+  --bs-btn-bg: var(--bom);
+  --bs-btn-border-color: var(--bom);
+  --bs-btn-hover-bg: var(--bom-oscuro);
+  --bs-btn-hover-border-color: var(--bom-oscuro);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+}
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+.portada {
+  background: linear-gradient(120deg, var(--bom) 0%, #1c87bf 100%);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+.indicador { border-left: 4px solid var(--bom-acento); transition: transform .2s ease, box-shadow .2s ease; }
+.indicador:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08); }
+
+.tarjeta-categoria { transition: border-color .2s ease; }
+.tarjeta-categoria:hover { border-color: var(--bom); }
+
+.caja-login { max-width: 420px; }
+
+/* La tabla se desplaza en pantallas pequeñas en lugar de romper el diseño. */
+@media (max-width: 575.98px) {
+  .portada h1 { font-size: 1.6rem; }
+}

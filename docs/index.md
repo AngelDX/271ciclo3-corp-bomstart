@@ -18,7 +18,7 @@ Detalle metodológico: [Proyecto Integrador](proyecto-integrador/index.md).
 |---|---|---|
 | REQ | Ingeniería de Requerimientos | {{PRODUCTO_REQ}} |
 | BD1 | Base de Datos I | {{PRODUCTO_BD1}} |
-| LP1 | Lenguaje de Programación I | {{PRODUCTO_LP1}} |
+| LP1 | Lenguaje de Programación I | Sistema Web MVC Empresarial. |
 
 ## Arquitectura inicial
 
@@ -26,7 +26,7 @@ Detalle metodológico: [Proyecto Integrador](proyecto-integrador/index.md).
 flowchart TB
     REQ["REQ: {{APORTE_REQ}}"] --> P
     BD1["BD1: {{APORTE_BD1}}"] --> P
-    LP1["LP1: {{APORTE_LP1}}"] --> P
+    LP1["LP1: aplicación web MVC"] --> P
     P["{{PRODUCTO_INTEGRADOR}}"]
 ```
 

@@ -22,7 +22,7 @@ No todos los integrantes llevan los 3 cursos. Por eso:
 |---|---|---|---|
 | {{CE_REQ}} | REQ | {{COMPETENCIA}} | {{RELACION}} |
 | {{CE_BD1}} | BD1 | {{COMPETENCIA}} | {{RELACION}} |
-| {{CE_LP1}} | LP1 | {{COMPETENCIA}} | {{RELACION}} |
+| CE Programación | LP1 | Gestiona y desarrolla software de manera eficiente y efectiva, basándose en estándares internacionales de calidad. | Construye la aplicación web del sistema: interfaz (U1), aplicación MVC con persistencia (U2) y control de acceso (U3). |
 
 ## 2. El Proyecto
 
@@ -39,7 +39,7 @@ No se considera proyecto integrador:
 |---|---|---|
 | REQ | {{APORTE_REQ}} | {{PRODUCTO_REQ}} |
 | BD1 | {{APORTE_BD1}} | {{PRODUCTO_BD1}} |
-| LP1 | {{APORTE_LP1}} | {{PRODUCTO_LP1}} |
+| LP1 | Implementa la aplicación web: vistas, lógica MVC, acceso a datos y seguridad. | Sistema Web MVC Empresarial. |
 
 ### Alineamiento por sesiones
 
@@ -69,7 +69,7 @@ Artefactos de referencia: [Producto integrado U1](u1/index.md).
 |---|---|---|---|
 | REQ | {{PRODUCTO_U1_REQ}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 | BD1 | {{PRODUCTO_U1_BD1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
-| LP1 | {{PRODUCTO_U1_LP1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
+| LP1 | Página web interactiva (plantillas + formularios). | Vistas responsive con plantillas, entidad principal y de clasificación, formularios validados y procesados, `README.md`. | Pantallas que siguen el prototipo de REQ; entidades alineadas al modelo de BD1. |
 
 ### Entregables de Unidad 2
 
@@ -79,7 +79,7 @@ Artefactos de referencia: [Producto integrado U2](u2/index.md).
 |---|---|---|---|
 | REQ | {{PRODUCTO_U2_REQ}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 | BD1 | {{PRODUCTO_U2_BD1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
-| LP1 | {{PRODUCTO_U2_LP1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
+| LP1 | Aplicación Web MVC con JDBC y DAO, CRUD validado, objetos relacionados y una operación cabecera–detalle. | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 
 ### Entregables de Unidad 3
 
@@ -89,7 +89,7 @@ Artefactos de referencia: [Producto integrado U3](u3/index.md).
 |---|---|---|---|
 | REQ | {{PRODUCTO_U3_REQ}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 | BD1 | {{PRODUCTO_U3_BD1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
-| LP1 | {{PRODUCTO_U3_LP1}} | {{ARTEFACTOS}} | {{EVIDENCIA}} |
+| LP1 | Sistema Web MVC Empresarial. | {{ARTEFACTOS}} | {{EVIDENCIA}} |
 
 ## 5. Repositorio académico y topics
 

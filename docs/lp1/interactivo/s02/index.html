@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S2 · Interfaces con HTML, CSS y Bootstrap · LP1 BomStart</title>
+  <meta name="description" content="Maqueta semántica, modelo de caja, flexbox, rejilla responsive de Bootstrap y plantillas reutilizables, con laboratorios en vivo.">
+  <link rel="stylesheet" href="../assets/lp1.css">
+  <style>
+    /* ---- Maqueta semántica ---- */
+    .maqueta { display: grid; gap: 6px; grid-template-areas: "header header" "nav nav" "main aside" "footer footer"; grid-template-columns: 3fr 1fr; font: 600 .85rem var(--mono); }
+    .maqueta button { border: 2px dashed var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); padding: .7rem; cursor: pointer; font: inherit; text-align: left; transition: background .2s, border-color .2s; }
+    .maqueta button[aria-pressed="true"] { background: var(--marca-suave); border-color: var(--marca); border-style: solid; }
+    .maqueta .m-main { grid-area: main; min-height: 150px; display: grid; gap: 6px; }
+    .maqueta .m-main > button { min-height: 0; }
+    .linea-codigo { display: block; padding: 0 .3rem; border-radius: 4px; transition: background .25s; }
+    .linea-codigo.on { background: rgba(245, 165, 36, .3); }
+    /* ---- Modelo de caja ---- */
+    .caja-escena { display: grid; place-items: center; min-height: 300px; background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(127,139,163,.08) 8px 16px); border-radius: 10px; overflow: auto; }
+    .capa-margin { background: rgba(245,165,36,.25); position: relative; transition: padding .2s; }
+    .capa-border { background: #3b4252; transition: padding .2s; }
+    .capa-padding { background: rgba(31,138,76,.3); transition: padding .2s; }
+    .capa-contenido { background: #7cc7ff; color: #0b1020; display: grid; place-items: center; font: 700 .8rem var(--mono); min-height: 40px; transition: width .2s; text-align: center; }
+    .etq { position: absolute; font: 700 .7rem var(--mono); color: var(--suave); }
+    /* ---- Flexbox ---- */
+    .flex-escena { border: 2px dashed var(--marca); border-radius: 10px; min-height: 230px; padding: 8px; transition: all .3s; background: var(--fondo); }
+    .flex-escena .item { background: var(--marca); color: #fff; border-radius: 8px; padding: .6rem .8rem; font: 700 .85rem var(--fuente); transition: all .35s; }
+    .flex-escena .item:nth-child(2) { padding-top: 1.4rem; padding-bottom: 1.4rem; background: #1c87bf; }
+    .flex-escena .item:nth-child(4) { background: #f5a524; color: #1d2433; }
+    /* ---- Rejilla Bootstrap simulada ---- */
+    .pantalla { margin: .8rem auto 0; border: 10px solid #2b3240; border-radius: 16px; background: #fff; padding: 10px; transition: width .25s; overflow: hidden; }
+    .rej { display: flex; flex-wrap: wrap; margin: -5px; }
+    .rej > div { padding: 5px; transition: width .35s; }
+    .rej .card-sim { background: #e3f0f8; border: 1px solid #b8d8ea; border-radius: 8px; padding: .5rem; font: 600 .75rem var(--fuente); color: #0f5f8c; min-height: 70px; }
+    .bp { display: flex; gap: 4px; flex-wrap: wrap; margin-top: .5rem; }
+    .bp span { font: 700 .75rem var(--mono); padding: .15rem .5rem; border-radius: 6px; background: var(--borde); color: var(--suave); }
+    .bp span.on { background: var(--marca); color: #fff; }
+    /* ---- Selectores ---- */
+    .muestra-dom { border: 1px solid var(--borde); border-radius: 10px; padding: .8rem; background: var(--fondo); font-size: .9rem; }
+    .muestra-dom * { transition: outline .2s, background .2s; }
+    .muestra-dom .elegido { outline: 3px solid #f5a524; background: rgba(245,165,36,.18); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">LP1 · <span>BomStart</span></a>
+      <nav class="nav-sesiones" data-nav-sesiones aria-label="Sesiones"></nav>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Sesión 2</span>
+      <h1>Interfaces web con HTML, CSS y plantillas reutilizables</h1>
+      <p>HTML dice <strong>qué es</strong> cada parte, CSS dice <strong>cómo se ve</strong> y las plantillas evitan copiar la misma cabecera en cada página. Hoy armas las vistas de BomStart, responsive, con Bootstrap.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la sesión</a>
+        <a class="boton" href="#lab-grid">Rejilla responsive</a>
+        <a class="boton" href="#quiz">Mini-quiz</a>
+      </div>
+    </div>
+
+    <section id="semantica" aria-labelledby="t-sem">
+      <h2 id="t-sem">1. Laboratorio: la maqueta semántica de BomStart</h2>
+      <p class="bajada">Haz clic en una zona de la página: se ilumina su etiqueta en el código y te dice por qué se usa esa y no un <code>&lt;div&gt;</code>.</p>
+      <div class="rejilla dos">
+        <div class="tarjeta">
+          <div class="maqueta" id="maqueta">
+            <button type="button" data-zona="header" style="grid-area:header">&lt;header&gt; logo + marca</button>
+            <button type="button" data-zona="nav" style="grid-area:nav">&lt;nav&gt; Inicio · Productos · Categorías</button>
+            <div class="m-main">
+              <button type="button" data-zona="main">&lt;main&gt; contenido principal</button>
+              <button type="button" data-zona="section">&lt;section&gt; tabla de productos</button>
+              <button type="button" data-zona="article">&lt;article&gt; tarjeta de categoría</button>
+            </div>
+            <button type="button" data-zona="aside" style="grid-area:aside">&lt;aside&gt; formulario nueva categoría</button>
+            <button type="button" data-zona="footer" style="grid-area:footer">&lt;footer&gt; créditos</button>
+          </div>
+          <div id="sem-explica" class="nota" aria-live="polite">Elige una zona.</div>
+        </div>
+        <pre class="codigo" id="sem-codigo" aria-label="Código de la maqueta"></pre>
+      </div>
+    </section>
+
+    <section id="plantillas" aria-labelledby="t-pla">
+      <h2 id="t-pla">2. Plantillas reutilizables: escribir la cabecera una sola vez</h2>
+      <p class="bajada">BomStart tiene 4 páginas y una sola cabecera. Mira cómo se arma cada página y qué cambia cuando en la Unidad 2 lo hace el servidor con Thymeleaf.</p>
+      <div class="tarjeta" id="recorrido-plantillas"></div>
+    </section>
+
+    <section id="lab-caja" aria-labelledby="t-caja">
+      <h2 id="t-caja">3. Laboratorio: el modelo de caja</h2>
+      <p class="bajada">Todo elemento es una caja: contenido, <span style="color:#1f8a4c;font-weight:700">padding</span>, <strong>borde</strong> y <span style="color:#a35d00;font-weight:700">margin</span>. Mueve los controles y mira cuánto mide de verdad.</p>
+      <div class="tarjeta">
+        <div class="rejilla dos">
+          <div>
+            <div class="campo"><label for="c-ancho">width: <output id="o-ancho">160</output>px</label><input id="c-ancho" type="range" min="60" max="260" value="160"></div>
+            <div class="campo"><label for="c-padding">padding: <output id="o-padding">16</output>px</label><input id="c-padding" type="range" min="0" max="40" value="16"></div>
+            <div class="campo"><label for="c-borde">border: <output id="o-borde">4</output>px</label><input id="c-borde" type="range" min="0" max="16" value="4"></div>
+            <div class="campo"><label for="c-margin">margin: <output id="o-margin">20</output>px</label><input id="c-margin" type="range" min="0" max="40" value="20"></div>
+            <label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input id="c-boxsizing" type="checkbox"> <code>box-sizing: border-box</code></label>
+            <pre class="codigo" id="caja-css"></pre>
+            <p id="caja-calculo" class="nota" aria-live="polite"></p>
+          </div>
+          <div class="caja-escena"><div class="capa-margin" id="capa-margin"><span class="etq" style="top:2px;left:6px">margin</span><div class="capa-border" id="capa-border"><div class="capa-padding" id="capa-padding"><div class="capa-contenido" id="capa-contenido">contenido</div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-flex" aria-labelledby="t-flex">
+      <h2 id="t-flex">4. Laboratorio: Flexbox en acción</h2>
+      <p class="bajada">Flexbox alinea elementos en una fila o columna. Es lo que usa Bootstrap por dentro (<code>d-flex</code>, <code>justify-content-between</code>...). Cambia las propiedades del contenedor.</p>
+      <div class="tarjeta">
+        <div id="flex-controles"></div>
+        <div class="rejilla dos" style="margin-top:.8rem">
+          <div class="flex-escena" id="flex-escena">
+            <div class="item">Arroz</div><div class="item">Leche</div><div class="item">Agua</div><div class="item">Detergente</div><div class="item">Azúcar</div>
+          </div>
+          <div><pre class="codigo" id="flex-css"></pre><p class="pista" id="flex-bootstrap"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-grid" aria-labelledby="t-grid">
+      <h2 id="t-grid">5. Laboratorio: la rejilla responsive de Bootstrap</h2>
+      <p class="bajada">Bootstrap divide cada fila en <strong>12 columnas</strong>. Con <code>col-12 col-sm-6 col-lg-3</code> una tarjeta ocupa 12, 6 o 3 columnas según el ancho de la pantalla. Arrastra el ancho de la "pantalla" y cambia las clases.</p>
+      <div class="tarjeta">
+        <div class="fila">
+          <div class="campo"><label for="g-xs">Base (xs)</label><select id="g-xs"></select></div>
+          <div class="campo"><label for="g-sm">≥ 576 px (sm)</label><select id="g-sm"></select></div>
+          <div class="campo"><label for="g-md">≥ 768 px (md)</label><select id="g-md"></select></div>
+          <div class="campo"><label for="g-lg">≥ 992 px (lg)</label><select id="g-lg"></select></div>
+        </div>
+        <div class="campo"><label for="g-ancho">Ancho de pantalla: <output id="g-o-ancho">1024</output> px</label><input id="g-ancho" type="range" min="320" max="1400" value="1024" step="2"></div>
+        <div class="chips" id="g-dispositivos"></div>
+        <div class="bp" id="g-bp" aria-live="polite"></div>
+        <pre class="codigo" id="g-codigo"></pre>
+        <div style="overflow-x:auto"><div class="pantalla" id="g-pantalla"><div class="rej" id="g-rej"></div></div></div>
+      </div>
+    </section>
+
+    <section id="lab-selectores" aria-labelledby="t-sel">
+      <h2 id="t-sel">6. Laboratorio: ¿a quién le aplica mi CSS?</h2>
+      <p class="bajada">Escribe un selector y mira qué elementos atrapa. Prueba los de la lista: etiqueta, clase, id, atributo, descendiente, hijo directo, pseudoclases.</p>
+      <div class="tarjeta">
+        <div class="campo"><label for="sel-entrada">Selector CSS</label><input id="sel-entrada" value=".producto.agotado" spellcheck="false" style="font-family:var(--mono)"></div>
+        <div class="chips" id="sel-ejemplos"></div>
+        <p id="sel-resultado" aria-live="polite" class="pista"></p>
+        <div class="muestra-dom" id="sel-dom">
+          <h3 id="titulo">Productos</h3>
+          <ul class="lista">
+            <li class="producto" data-cat="bebidas">Agua mineral <span class="precio">S/ 1.80</span></li>
+            <li class="producto agotado" data-cat="bebidas">Gaseosa 1.5 L <span class="precio">S/ 6.50</span></li>
+            <li class="producto" data-cat="lacteos">Leche evaporada <span class="precio">S/ 4.30</span></li>
+            <li class="producto oferta" data-cat="abarrotes">Arroz 5 kg <span class="precio">S/ 24.90</span></li>
+          </ul>
+          <p>Total: <span class="precio total">S/ 37.50</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-editor" aria-labelledby="t-ed">
+      <h2 id="t-ed">7. Editor en vivo: tarjeta de categoría con Bootstrap</h2>
+      <p class="bajada">Reto: agrega una cuarta tarjeta "Limpieza", cambia el color del borde con tu propia clase y verifica que en el móvil se apilen (achica la vista previa o usa DevTools). Necesitas internet para cargar Bootstrap.</p>
+      <div id="editor-s2"></div>
+    </section>
+
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">8. Mini-quiz</h2>
+      <div class="tarjeta" id="quiz-caja"></div>
+    </section>
+
+    <footer class="pie">LP1 · Lenguaje de Programación I · UPeU · Proyecto Integrador Ciclo 3 · BomStart</footer>
+  </main>
+
+  <script src="../assets/lp1.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var N = 2, el = LP1.el;
+    LP1.iniciarPagina({ sesion: N });
+
+    // ========== 1. Maqueta semántica ==========
+    var LINEAS = [
+      ['header', '<header class="navbar bg-bom">'], ['header', '  <a class="navbar-brand">BomStart</a>'],
+      ['nav', '  <nav>'], ['nav', '    <a href="productos.html">Productos</a> ...'], ['nav', '  </nav>'], ['header', '</header>'],
+      ['main', '<main class="container">'], ['section', '  <section aria-labelledby="t-prod">'], ['section', '    <h1 id="t-prod">Productos</h1>'], ['section', '    <table class="table">...</table>'], ['section', '  </section>'],
+      ['article', '  <article class="card">'], ['article', '    <h2>Bebidas</h2> <p>4 productos</p>'], ['article', '  </article>'], ['main', '</main>'],
+      ['aside', '<aside>'], ['aside', '  <form>Nueva categoría...</form>'], ['aside', '</aside>'],
+      ['footer', '<footer>BomStart · LP1 · UPeU</footer>']
+    ];
+    var EXPLICA = {
+      header: '<strong>&lt;header&gt;</strong>: la cabecera con la marca. Se repite en todas las páginas, por eso será una <em>plantilla</em>.',
+      nav: '<strong>&lt;nav&gt;</strong>: el menú principal. Los lectores de pantalla permiten saltar directo a la navegación.',
+      main: '<strong>&lt;main&gt;</strong>: el contenido principal. <em>Solo uno por página</em>. Lo que cambia entre páginas vive aquí.',
+      section: '<strong>&lt;section&gt;</strong>: un bloque temático con su propio título (la tabla de productos).',
+      article: '<strong>&lt;article&gt;</strong>: contenido que tiene sentido solo: una tarjeta de categoría podría compartirse aparte.',
+      aside: '<strong>&lt;aside&gt;</strong>: contenido complementario al principal (el formulario lateral).',
+      footer: '<strong>&lt;footer&gt;</strong>: pie de página con créditos. También es plantilla reutilizable.'
+    };
+    var pre = document.getElementById('sem-codigo');
+    pre.innerHTML = LINEAS.map(function (l) { return '<span class="linea-codigo" data-zona="' + l[0] + '">' + LP1.resaltar(l[1], 'html') + '</span>'; }).join('');
+    document.querySelectorAll('#maqueta button').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var z = b.dataset.zona;
+        document.querySelectorAll('#maqueta button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        pre.querySelectorAll('.linea-codigo').forEach(function (l) { l.classList.toggle('on', l.dataset.zona === z); });
+        document.getElementById('sem-explica').innerHTML = EXPLICA[z];
+      });
+    });
+
+    // ========== 2. Recorrido de plantillas ==========
+    LP1.recorrido(document.getElementById('recorrido-plantillas'), {
+      id: 'plantillas', ancho: 900, alto: 300, descripcion: 'Archivos de plantilla que se combinan en una página',
+      nodos: [
+        { id: 'header', x: 20, y: 20, w: 170, h: 60, texto: 'partials/\nheader.html', icono: '' },
+        { id: 'footer', x: 20, y: 210, w: 170, h: 60, texto: 'partials/\nfooter.html', icono: '' },
+        { id: 'pagina', x: 300, y: 105, w: 180, h: 80, texto: 'productos.html\n(data-include)', icono: '📄' },
+        { id: 'js', x: 300, y: 225, w: 180, h: 56, texto: 'plantillas.js\nfetch()', icono: '' },
+        { id: 'final', x: 590, y: 95, w: 160, h: 100, texto: 'Página completa\nen el navegador', icono: '🖥️' },
+        { id: 'thy', x: 590, y: 220, w: 290, h: 60, texto: 'U2: Thymeleaf th:replace\n(lo hace el servidor)', icono: '' }
+      ],
+      aristas: [
+        { id: 'h-p', de: 'header', a: 'pagina' }, { id: 'f-p', de: 'footer', a: 'pagina' },
+        { id: 'j-p', de: 'js', a: 'pagina', texto: 'inserta' }, { id: 'p-f', de: 'pagina', a: 'final' }, { id: 'p-t', de: 'pagina', a: 'thy' }
+      ],
+      pasos: [
+        { titulo: 'El problema: copiar y pegar', activos: ['pagina'], html: '<p>Si cada página trae su propio menú, al agregar "Ventas" tendrías que editar 4 archivos y alguno se te olvidará. Eso es <strong>duplicación</strong>: el enemigo del mantenimiento.</p>' },
+        { titulo: 'Separar lo que se repite', activos: ['header', 'footer'], html: '<p>La cabecera y el pie se mueven a <code>partials/header.html</code> y <code>partials/footer.html</code>. Ahí viven <strong>una sola vez</strong>.</p>' },
+        { titulo: 'La página deja un "hueco"', activos: ['pagina'], html: '<p>Cada página marca dónde va cada plantilla:</p><pre class="codigo">' + LP1.resaltar('<div data-include="partials/header.html"></div>\n<main>...lo propio de la página...</main>\n<div data-include="partials/footer.html"></div>', 'html') + '</pre>' },
+        { titulo: 'JavaScript pide las plantillas', activos: ['js', 'pagina'], aristas: ['j-p'], paquete: { arista: 'j-p', texto: 'GET partials/header.html' },
+          html: '<p><code>plantillas.js</code> busca los <code>[data-include]</code>, pide cada archivo con <code>fetch</code> (¡una petición HTTP más, como en S1!) y reemplaza el hueco con su contenido. Por eso hay que abrir el proyecto con <strong>Live Server</strong>: con doble clic (<code>file://</code>) el navegador bloquea <code>fetch</code>.</p>' },
+        { titulo: 'La página queda completa', activos: ['header', 'footer', 'pagina', 'final'], aristas: ['h-p', 'f-p', 'p-f'], paquete: { arista: 'p-f', texto: 'header + main + footer', color: '#1f8a4c' },
+          html: '<p>El usuario ve una sola página. Para agregar "Ventas" al menú, cambias <strong>un</strong> archivo. Además, <code>plantillas.js</code> marca como activo el enlace de la página actual.</p>' },
+        { titulo: 'Unidad 2: lo hará el servidor', activos: ['pagina', 'thy'], aristas: ['p-t'], paquete: { arista: 'p-t', texto: 'th:replace', color: '#6d4bd1' },
+          html: '<p>Con Spring Boot, el motor de plantillas <strong>Thymeleaf</strong> arma la página <em>antes</em> de enviarla: <code>&lt;div th:replace="~{fragments/header :: header}"&gt;</code>. Mismo concepto, otro lugar. Lo que aprendes hoy se traslada.</p>' }
+      ]
+    }, N);
+
+    // ========== 3. Modelo de caja ==========
+    var cAncho = document.getElementById('c-ancho'), cPad = document.getElementById('c-padding'), cBor = document.getElementById('c-borde'), cMar = document.getElementById('c-margin'), cBox = document.getElementById('c-boxsizing');
+    function caja() {
+      var w = +cAncho.value, p = +cPad.value, b = +cBor.value, m = +cMar.value, bb = cBox.checked;
+      ['ancho', 'padding', 'borde', 'margin'].forEach(function (k, i) { document.getElementById('o-' + k).textContent = [w, p, b, m][i]; });
+      var contenido = bb ? Math.max(0, w - 2 * p - 2 * b) : w;
+      document.getElementById('capa-margin').style.padding = m + 'px';
+      document.getElementById('capa-border').style.padding = b + 'px';
+      document.getElementById('capa-padding').style.padding = p + 'px';
+      var c = document.getElementById('capa-contenido'); c.style.width = contenido + 'px'; c.textContent = contenido + ' px';
+      var visible = contenido + 2 * p + 2 * b;
+      document.getElementById('caja-css').innerHTML = LP1.resaltar('.tarjeta {\n  width: ' + w + 'px;\n  padding: ' + p + 'px;\n  border: ' + b + 'px solid #3b4252;\n  margin: ' + m + 'px;' + (bb ? '\n  box-sizing: border-box;' : '') + '\n}', 'css');
+      document.getElementById('caja-calculo').innerHTML = bb
+        ? 'Con <code>border-box</code> el ancho <strong>incluye</strong> padding y borde: la caja mide <strong>' + visible + ' px</strong>, justo lo que pediste. Bootstrap lo activa para todo.'
+        : 'Sin <code>border-box</code> la caja mide ' + w + ' + 2×' + p + ' + 2×' + b + ' = <strong>' + visible + ' px</strong>, no ' + w + '. El margin (' + m + ' px) es espacio <em>fuera</em> de la caja.';
+    }
+    [cAncho, cPad, cBor, cMar, cBox].forEach(function (x) { x.addEventListener('input', caja); });
+    caja();
+
+    // ========== 4. Flexbox ==========
+    var FLEX = {
+      'flex-direction': ['row', 'column', 'row-reverse'],
+      'justify-content': ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
+      'align-items': ['stretch', 'flex-start', 'center', 'flex-end'],
+      'flex-wrap': ['nowrap', 'wrap'],
+      'gap': ['0px', '8px', '16px']
+    };
+    var BS = {
+      'flex-direction': { row: 'flex-row', column: 'flex-column', 'row-reverse': 'flex-row-reverse' },
+      'justify-content': { 'flex-start': 'justify-content-start', center: 'justify-content-center', 'flex-end': 'justify-content-end', 'space-between': 'justify-content-between', 'space-around': 'justify-content-around', 'space-evenly': 'justify-content-evenly' },
+      'align-items': { stretch: 'align-items-stretch', 'flex-start': 'align-items-start', center: 'align-items-center', 'flex-end': 'align-items-end' },
+      'flex-wrap': { nowrap: 'flex-nowrap', wrap: 'flex-wrap' },
+      'gap': { '0px': 'gap-0', '8px': 'gap-2', '16px': 'gap-3' }
+    };
+    var estadoFlex = { 'flex-direction': 'row', 'justify-content': 'flex-start', 'align-items': 'stretch', 'flex-wrap': 'nowrap', 'gap': '8px' };
+    var ctrl = document.getElementById('flex-controles');
+    Object.keys(FLEX).forEach(function (prop) {
+      var chips = el('div', { class: 'chips', role: 'group', 'aria-label': prop });
+      FLEX[prop].forEach(function (v) {
+        var b = el('button', { type: 'button', texto: v, 'aria-pressed': String(estadoFlex[prop] === v) });
+        b.addEventListener('click', function () { estadoFlex[prop] = v; chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); flex(); });
+        chips.append(b);
+      });
+      ctrl.append(el('div', { style: 'display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.45rem' }, [el('code', { texto: prop, style: 'min-width:9.5rem' }), chips]));
+    });
+    function flex() {
+      var esc = document.getElementById('flex-escena'); esc.style.display = 'flex';
+      Object.keys(estadoFlex).forEach(function (k) { esc.style.setProperty(k, estadoFlex[k]); });
+      document.getElementById('flex-css').innerHTML = LP1.resaltar('.contenedor {\n  display: flex;\n' + Object.keys(estadoFlex).map(function (k) { return '  ' + k + ': ' + estadoFlex[k] + ';'; }).join('\n') + '\n}', 'css');
+      document.getElementById('flex-bootstrap').innerHTML = 'En Bootstrap: <code>class="d-flex ' + Object.keys(estadoFlex).map(function (k) { return BS[k][estadoFlex[k]]; }).join(' ') + '"</code>';
+    }
+    flex();
+
+    // ========== 5. Rejilla Bootstrap ==========
+    var BPS = [['xs', 0], ['sm', 576], ['md', 768], ['lg', 992], ['xl', 1200], ['xxl', 1400]];
+    var sel = { xs: document.getElementById('g-xs'), sm: document.getElementById('g-sm'), md: document.getElementById('g-md'), lg: document.getElementById('g-lg') };
+    var inicial = { xs: '12', sm: '6', md: '', lg: '3' };
+    Object.keys(sel).forEach(function (k) {
+      var ops = (k === 'xs' ? [] : [['', '(hereda)']]).concat(['12', '6', '4', '3', '2'].map(function (v) { return [v, 'col-' + (k === 'xs' ? '' : k + '-') + v + ' (' + (12 / v) + ' por fila)']; }));
+      sel[k].innerHTML = ops.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+      sel[k].value = inicial[k]; sel[k].addEventListener('change', rejilla);
+    });
+    var ancho = document.getElementById('g-ancho');
+    [['📱 Móvil', 375], ['📱 Tablet', 820], ['💻 Laptop', 1280]].forEach(function (d) {
+      document.getElementById('g-dispositivos').append(el('button', { type: 'button', texto: d[0] + ' ' + d[1] + ' px', onclick: function () { ancho.value = d[1]; rejilla(); } }));
+    });
+    ancho.addEventListener('input', rejilla);
+    function rejilla() {
+      var w = +ancho.value; document.getElementById('g-o-ancho').textContent = w;
+      var actual = BPS.filter(function (b) { return w >= b[1]; }).pop()[0];
+      document.getElementById('g-bp').innerHTML = BPS.map(function (b) { return '<span class="' + (b[0] === actual ? 'on' : '') + '">' + b[0] + (b[1] ? ' ≥' + b[1] : '') + '</span>'; }).join('');
+      var span = 12;
+      ['xs', 'sm', 'md', 'lg'].forEach(function (k) { var minimo = BPS.filter(function (b) { return b[0] === k; })[0][1]; if (w >= minimo && sel[k].value) span = +sel[k].value; });
+      var clases = ['xs', 'sm', 'md', 'lg'].filter(function (k) { return sel[k].value; }).map(function (k) { return 'col-' + (k === 'xs' ? '' : k + '-') + sel[k].value; }).join(' ');
+      document.getElementById('g-codigo').innerHTML = LP1.resaltar('<div class="row g-3">\n  <div class="' + clases + '">\n    <article class="card">Abarrotes</article>\n  </div>\n  <!-- ...una por categoría... -->\n</div>', 'html');
+      var pant = document.getElementById('g-pantalla');
+      pant.style.width = Math.min(w, 1100) * (w > 1100 ? 1 : 1) + 'px';
+      pant.style.transform = w > 1100 ? 'scale(' + (1100 / w) + ')' : 'none'; pant.style.transformOrigin = 'top left';
+      var nombres = ['Abarrotes', 'Bebidas', 'Lácteos', 'Limpieza', 'Panadería', 'Snacks'];
+      document.getElementById('g-rej').innerHTML = nombres.map(function (n) { return '<div style="width:' + (span / 12 * 100) + '%"><div class="card-sim">' + n + '<br><small>' + span + '/12 col</small></div></div>'; }).join('');
+    }
+    rejilla();
+
+    // ========== 6. Selectores ==========
+    var entradaSel = document.getElementById('sel-entrada');
+    var EJ = ['li', '.producto', '.producto.agotado', '#titulo', '[data-cat="bebidas"]', '.lista > li', 'li .precio', 'li:nth-child(odd)', 'li:not(.agotado)', 'h3 + ul', '.precio.total'];
+    EJ.forEach(function (s) { document.getElementById('sel-ejemplos').append(el('button', { type: 'button', texto: s, onclick: function () { entradaSel.value = s; probar(); } })); });
+    function probar() {
+      var dom = document.getElementById('sel-dom');
+      dom.querySelectorAll('.elegido').forEach(function (x) { x.classList.remove('elegido'); });
+      var r = document.getElementById('sel-resultado');
+      try {
+        var encontrados = dom.querySelectorAll(entradaSel.value);
+        encontrados.forEach(function (x) { x.classList.add('elegido'); });
+        r.innerHTML = '<strong>' + encontrados.length + '</strong> elemento(s) seleccionado(s). ' + (encontrados.length ? '' : 'Ninguno coincide.');
+      } catch (e) { r.innerHTML = '<span class="mal">Selector no válido.</span>'; }
+    }
+    entradaSel.addEventListener('input', probar); probar();
+
+    // ========== 7. Editor en vivo ==========
+    LP1.editor(document.getElementById('editor-s2'), {
+      pestanas: ['html', 'css'], consola: false,
+      cabecera: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">',
+      html: '<main class="container py-3">\n  <h1 class="h4">Categorías</h1>\n  <div class="row g-3">\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Abarrotes</h2>\n          <p class="card-text small text-secondary">Arroz, azúcar, aceite.</p>\n        </div>\n        <div class="card-footer bg-transparent">3 productos</div>\n      </article>\n    </div>\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Bebidas</h2>\n          <p class="card-text small text-secondary">Aguas, gaseosas, jugos.</p>\n        </div>\n        <div class="card-footer bg-transparent">2 productos</div>\n      </article>\n    </div>\n    <div class="col-12 col-sm-6 col-lg-4">\n      <article class="card h-100 tarjeta-bom">\n        <div class="card-body">\n          <h2 class="h5 card-title">Lácteos</h2>\n          <p class="card-text small text-secondary">Leche, yogur, queso.</p>\n        </div>\n        <div class="card-footer bg-transparent">2 productos</div>\n      </article>\n    </div>\n  </div>\n</main>',
+      css: '/* Tu marca encima de Bootstrap */\n.tarjeta-bom {\n  border-left: 5px solid #0f5f8c;\n  transition: transform .2s, box-shadow .2s;\n}\n.tarjeta-bom:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);\n}'
+    });
+
+    // ========== 8. Quiz ==========
+    LP1.quiz(document.getElementById('quiz-caja'), [
+      { p: '¿Qué etiqueta debe aparecer <strong>una sola vez</strong> por página?', o: ['<code>&lt;section&gt;</code>', '<code>&lt;main&gt;</code>', '<code>&lt;article&gt;</code>', '<code>&lt;nav&gt;</code>'], c: 1, e: 'main marca el contenido principal y solo puede haber uno visible por documento.' },
+      { p: 'Una caja tiene <code>width: 200px; padding: 10px; border: 2px</code> sin <code>border-box</code>. ¿Cuánto mide de ancho visible?', o: ['200 px', '212 px', '224 px', '220 px'], c: 2, e: '200 + 2×10 + 2×2 = 224. Con box-sizing: border-box mediría 200.' },
+      { p: 'Con <code>col-12 col-md-6 col-lg-3</code>, ¿cuántas tarjetas por fila hay en una pantalla de 800 px?', o: ['1', '2', '3', '4'], c: 1, e: '800 ≥ 768 (md) pero < 992 (lg): aplica col-md-6, es decir 2 por fila.' },
+      { p: '¿Para qué sirven las plantillas reutilizables (<code>partials/header.html</code>)?', o: ['Para que la página cargue más rápido', 'Para escribir una sola vez lo que se repite y cambiarlo en un solo lugar', 'Para que funcione sin servidor', 'Para reemplazar al CSS'], c: 1, e: 'Evitan la duplicación: si el menú cambia, se edita un archivo. En la U2 Thymeleaf hará lo mismo en el servidor.' },
+      { p: '¿Qué propiedad de flexbox reparte el espacio sobrante <strong>entre</strong> los elementos, dejando el primero y el último pegados a los bordes?', o: ['<code>align-items: center</code>', '<code>justify-content: space-between</code>', '<code>flex-wrap: wrap</code>', '<code>justify-content: center</code>'], c: 1, e: 'space-between pone el espacio solo entre elementos. Es la clase justify-content-between de Bootstrap.' },
+      { p: 'Abriste <code>productos.html</code> con doble clic y no aparece la cabecera. ¿Por qué?', o: ['Falta Bootstrap', 'Con file:// el navegador bloquea fetch; hay que servirla por HTTP (Live Server)', 'El HTML tiene un error', 'La cabecera debe estar en CSS'], c: 1, e: 'Las plantillas se piden con fetch, que necesita un servidor HTTP. Live Server o npx serve lo resuelven.' }
+    ], N);
+  })();
+  </script>
+</body>
+</html>
