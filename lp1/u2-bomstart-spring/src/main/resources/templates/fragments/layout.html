@@ -40,10 +40,22 @@
         <li class="nav-item">
           <a class="nav-link" th:classappend="${activo == 'ventas'} ? 'active'" th:href="@{/ventas}">Ventas</a>
         </li>
-        <li class="nav-item">
+        <!-- S13: navegación según permisos. Ocultar no protege: la regla real está en SeguridadConfig -->
+        <li class="nav-item" th:if="${esAdmin}">
           <a class="nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes/ventas}">Reportes</a>
         </li>
+        <li class="nav-item" th:if="${esAdmin}">
+          <a class="nav-link" th:classappend="${activo == 'usuarios'} ? 'active'" th:href="@{/usuarios}">Usuarios</a>
+        </li>
       </ul>
+      <!-- S13: quién inició sesión y botón para salir (POST /logout con token CSRF) -->
+      <form th:if="${usuarioActual}" th:action="@{/logout}" method="post" action="#" class="d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+        <span class="navbar-text small text-white">
+          <i class="bi bi-person-circle"></i> <span th:text="${usuarioActual}">admin</span>
+          <span class="badge text-bg-warning ms-1" th:text="${esAdmin} ? 'ADMIN' : 'VENDEDOR'">ADMIN</span>
+        </span>
+        <button type="submit" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </form>
     </div>
   </div>
 </nav>
@@ -67,6 +79,8 @@
 <div th:fragment="modalEliminar(entidad)" class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <form class="modal-content" method="post" action="#" data-form-eliminar>
+      <!-- S13: este formulario no usa th:action (confirmar.js pone la URL), así que el token CSRF se agrega a mano -->
+      <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
       <div class="modal-header">
         <h2 class="modal-title h5" id="tituloEliminar"><i class="bi bi-trash text-danger"></i> <span th:text="'Eliminar ' + ${entidad}">Eliminar</span></h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>

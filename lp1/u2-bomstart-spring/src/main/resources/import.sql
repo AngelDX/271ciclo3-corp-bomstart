@@ -30,3 +30,8 @@ INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, sub
 INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (4, 7, 2, 7.90, 15.80);
 INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (5, 6, 4, 4.30, 17.20);
 INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (5, 1, 1, 24.90, 24.90);
+-- S13: usuarios. La contraseña se guarda como hash BCrypt, NUNCA en texto plano.
+-- admin / admin123 (ADMIN) · vendedor / vendedor123 (VENDEDOR) · lucia / lucia1234 (VENDEDOR desactivada)
+INSERT INTO usuarios (username, password, nombre, rol, activo) VALUES ('admin', '$2a$10$jXqdSdWk0WM8WMhVlBLj8.Bx3tD5qH99lce9cl7URbVbj2zbZcUqS', 'Administrador BomStart', 'ADMIN', TRUE);
+INSERT INTO usuarios (username, password, nombre, rol, activo) VALUES ('vendedor', '$2a$10$SYHOkmypBXHcQ7l0vAVxnevyQBkWTL3bhAJbISgXXtOkmPNftkHEm', 'Vendedor de turno', 'VENDEDOR', TRUE);
+INSERT INTO usuarios (username, password, nombre, rol, activo) VALUES ('lucia', '$2a$10$RQ9.d62BQGrzbIUpDtRH/eh5Zonb3ZnWz6C6rBwXzmRdRydCBSY0C', 'Lucía Condori', 'VENDEDOR', FALSE);

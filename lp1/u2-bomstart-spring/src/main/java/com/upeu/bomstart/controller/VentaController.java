@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -75,7 +76,9 @@ public class VentaController {
     /** POST /ventas/registrar → registra y muestra el comprobante (PRG) */
     @PostMapping("/registrar")
     public String registrar(@Valid @ModelAttribute("venta") Venta venta, BindingResult resultado,
-                            RedirectAttributes flash) {
+                            Principal principal, RedirectAttributes flash) {
+        // S13: el vendedor es quien inició sesión, nunca un dato que venga del formulario
+        venta.setVendedor(principal.getName());
         if (!resultado.hasErrors()) {
             try {
                 Venta registrada = ventas.registrar(venta);
