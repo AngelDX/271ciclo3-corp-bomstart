@@ -14,7 +14,9 @@
     { n: 4, corto: 'S4', titulo: 'Formularios y procesamiento de datos', guia: 'S04_Formularios_Procesamiento_Datos' },
     { n: 5, corto: 'S5', titulo: 'Repaso y evaluación de la Unidad I', guia: 'S05_Evaluacion_Unidad_1' },
     { n: 6, corto: 'S6', titulo: 'Frameworks, Bootstrap y Spring Boot', guia: 'S06_Frameworks_Bootstrap_Spring_Boot' },
-    { n: 7, corto: 'S7', titulo: 'CRUD con DAO en Spring Boot', guia: 'S07_CRUD_DAO_Spring_Boot' }
+    { n: 7, corto: 'S7', titulo: 'CRUD con DAO en Spring Boot', guia: 'S07_CRUD_DAO_Spring_Boot' },
+    { n: 8, corto: 'S8', titulo: 'Validación y manejo de errores', guia: 'S08_Validacion_Errores' },
+    { n: 9, corto: 'S9', titulo: 'Objetos relacionados', guia: 'S09_Objetos_Relacionados' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------
