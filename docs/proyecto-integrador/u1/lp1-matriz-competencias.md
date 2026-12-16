@@ -35,6 +35,11 @@ Trazabilidad `Competencia → Nivel → Sesión → Criterio de rúbrica → Pes
 | U2 | S12 | Sustentación: operación cabecera–detalle atómica | 8 | ≥70% en nivel B o superior | Pendiente |
 | U2 | S12 | Sustentación: consultas y reportes | 6 | ≥70% en nivel B o superior | Pendiente |
 | U2 | S12 | Sustentación (CG) | 6 | ≥70% en nivel B o superior | Pendiente |
-| U3 | S15 | {{CRITERIO}} | {{PESO}} | ≥70% en nivel B o superior | Pendiente |
+| U3 | S15 | Evaluación teórico-práctica (S13-S14) | 30 | ≥70% con nota 13 o más | Pendiente |
+| U3 | S15 | Autenticación, autorización, sesiones y rutas | 17.5 | ≥70% en nivel B o superior | Pendiente |
+| U3 | S15 | Integración de módulos, consultas y reportes | 17.5 | ≥70% en nivel B o superior | Pendiente |
+| U3 | S15 | Pruebas funcionales e incidencias | 14 | ≥70% en nivel B o superior | Pendiente |
+| U3 | S15 | Sustentación técnica de la arquitectura | 10.5 | ≥70% en nivel B o superior | Pendiente |
+| U3 | S15 | Presentación del sistema completo (CG) | 10.5 | ≥70% en nivel B o superior | Pendiente |
 
-Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según lo definido en el [producto U1](lp1-producto.md); los de U2, de la nota del producto U2 (examen práctico 60 % × peso del criterio, considerando solo Spring Boot; sustentación 40 % × peso del criterio), según el [producto U2](../u2/lp1-producto.md). Si hubo ruta A en S11, los pesos del examen se reparten 70/30 entre Spring Boot y el otro framework. Las filas de U3 se completan con su guía.
+Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según lo definido en el [producto U1](lp1-producto.md); los de U2, de la nota del producto U2 (examen práctico 60 % × peso del criterio, considerando solo Spring Boot; sustentación 40 % × peso del criterio), según el [producto U2](../u2/lp1-producto.md). Si hubo ruta A en S11, los pesos del examen se reparten 70/30 entre Spring Boot y el otro framework. Los de U3, de la nota del producto U3 (evaluación teórico-práctica 30 %, sistema y sustentación 70 % × peso del criterio), según el [producto U3](../u3/lp1-producto.md).

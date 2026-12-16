@@ -21,7 +21,9 @@
     { n: 11, corto: 'S11', titulo: 'Otros frameworks MVC', guia: 'S11_Otros_Frameworks_MVC' },
     { n: 12, corto: 'S12', titulo: 'Evaluación U2', guia: 'S12_Evaluacion_Unidad_2' },
     { n: 13, corto: 'S13', titulo: 'Autenticación y sesiones', guia: 'S13_Autenticacion_Sesiones' },
-    { n: 14, corto: 'S14', titulo: 'Integración y pruebas', guia: 'S14_Integracion_Pruebas' }
+    { n: 14, corto: 'S14', titulo: 'Integración y pruebas', guia: 'S14_Integracion_Pruebas' },
+    { n: 15, corto: 'S15', titulo: 'Evaluación U3', guia: 'S15_Evaluacion_Unidad_3' },
+    { n: 16, corto: 'S16', titulo: 'Cierre y continuación', guia: 'S16_Continuacion_Evaluacion' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------
