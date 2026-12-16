@@ -17,7 +17,8 @@
     { n: 7, corto: 'S7', titulo: 'CRUD con DAO en Spring Boot', guia: 'S07_CRUD_DAO_Spring_Boot' },
     { n: 8, corto: 'S8', titulo: 'Validación y manejo de errores', guia: 'S08_Validacion_Errores' },
     { n: 9, corto: 'S9', titulo: 'Objetos relacionados', guia: 'S09_Objetos_Relacionados' },
-    { n: 10, corto: 'S10', titulo: 'Cabecera–detalle y reportes', guia: 'S10_Cabecera_Detalle_Reportes' }
+    { n: 10, corto: 'S10', titulo: 'Cabecera–detalle y reportes', guia: 'S10_Cabecera_Detalle_Reportes' },
+    { n: 11, corto: 'S11', titulo: 'Otros frameworks MVC', guia: 'S11_Otros_Frameworks_MVC' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------
