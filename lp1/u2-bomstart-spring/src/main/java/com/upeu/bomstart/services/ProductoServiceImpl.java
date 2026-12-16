@@ -68,13 +68,14 @@ public class ProductoServiceImpl implements ProductoService {
             p.setActivo(false); // checkbox sin marcar
         }
 
-        // 2. Reglas de negocio (en S8 se suman las validaciones con anotaciones)
+        // 2. Reglas de negocio. El formato (obligatorio, patrón, rangos) ya lo revisó
+        //    Bean Validation en el controlador; aquí va lo que necesita la base de datos.
         if (p.getId() != null) {
             Producto actual = buscar(p.getId());    // ¿existe lo que se quiere editar?
             p.setCreado(actual.getCreado());        // la fecha de registro no se edita
         }
         if (dao.existeCodigo(p.getCodigo(), p.getId())) {
-            throw new ReglaNegocioException("El código " + p.getCodigo() + " ya está registrado en otro producto.");
+            throw new ReglaNegocioException("codigo", "El código " + p.getCodigo() + " ya está registrado en otro producto.");
         }
 
         // 3. Datos que pone el sistema, no el usuario

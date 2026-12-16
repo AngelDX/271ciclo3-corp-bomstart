@@ -30,32 +30,45 @@
         th:object enlaza el formulario con el objeto "producto" del Model.
         th:field="*{codigo}" genera id="codigo", name="codigo" y value="..." a la vez.
         Al enviar, Spring hace lo contrario: name="codigo" → producto.setCodigo(...)
+
+        S8: novalidate apaga la validación del navegador para que veas la del SERVIDOR.
+        En producción puedes dejar ambas: la del navegador es cómoda, la del servidor es obligatoria.
+        th:errorclass="is-invalid" pinta el campo en rojo si tiene errores (clase de Bootstrap)
+        y th:errors="*{codigo}" escribe el mensaje que puso Bean Validation o el servicio.
       -->
-      <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" action="#">
+      <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" action="#" novalidate>
+        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" role="alert">
+          <i class="bi bi-exclamation-octagon"></i> Revisa los campos marcados en rojo.
+        </div>
         <input type="hidden" th:field="*{id}">
 
         <div class="row g-3">
           <div class="col-12 col-sm-4">
             <label for="codigo" class="form-label">Código</label>
-            <input type="text" class="form-control text-uppercase" th:field="*{codigo}"
+            <input type="text" class="form-control text-uppercase" th:field="*{codigo}" th:errorclass="is-invalid"
                    required maxlength="7" placeholder="ABR-001" pattern="[A-Za-z]{3}-[0-9]{3}"
                    title="Tres letras, guion y tres números. Ejemplo: ABR-001">
+            <div class="invalid-feedback" th:errors="*{codigo}">El código es obligatorio.</div>
           </div>
           <div class="col-12 col-sm-8">
             <label for="nombre" class="form-label">Nombre</label>
-            <input type="text" class="form-control" th:field="*{nombre}" required maxlength="60">
+            <input type="text" class="form-control" th:field="*{nombre}" th:errorclass="is-invalid" required maxlength="60">
+            <div class="invalid-feedback" th:errors="*{nombre}">El nombre es obligatorio.</div>
           </div>
           <div class="col-12">
             <label for="descripcion" class="form-label">Descripción <span class="text-secondary">(opcional)</span></label>
-            <textarea class="form-control" th:field="*{descripcion}" rows="2" maxlength="150"></textarea>
+            <textarea class="form-control" th:field="*{descripcion}" th:errorclass="is-invalid" rows="2" maxlength="150"></textarea>
+            <div class="invalid-feedback" th:errors="*{descripcion}">Máximo 150 caracteres.</div>
           </div>
           <div class="col-6 col-md-4">
             <label for="precio" class="form-label">Precio (S/)</label>
-            <input type="number" class="form-control" th:field="*{precio}" required min="0.10" step="0.01">
+            <input type="number" class="form-control" th:field="*{precio}" th:errorclass="is-invalid" required min="0.10" step="0.01">
+            <div class="invalid-feedback" th:errors="*{precio}">El precio es obligatorio.</div>
           </div>
           <div class="col-6 col-md-4">
             <label for="stock" class="form-label">Stock</label>
-            <input type="number" class="form-control" th:field="*{stock}" required min="0" step="1">
+            <input type="number" class="form-control" th:field="*{stock}" th:errorclass="is-invalid" required min="0" step="1">
+            <div class="invalid-feedback" th:errors="*{stock}">El stock es obligatorio.</div>
           </div>
           <div class="col-12 col-md-4 d-flex align-items-end">
             <div class="form-check form-switch mb-2">

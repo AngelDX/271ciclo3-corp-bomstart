@@ -26,3 +26,7 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* S8: páginas de error propias */
+.error-caja { max-width: 560px; }
+.error-codigo { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; line-height: 1; margin-bottom: .5rem; letter-spacing: -.04em; }
