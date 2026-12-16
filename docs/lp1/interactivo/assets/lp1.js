@@ -18,7 +18,8 @@
     { n: 8, corto: 'S8', titulo: 'Validación y manejo de errores', guia: 'S08_Validacion_Errores' },
     { n: 9, corto: 'S9', titulo: 'Objetos relacionados', guia: 'S09_Objetos_Relacionados' },
     { n: 10, corto: 'S10', titulo: 'Cabecera–detalle y reportes', guia: 'S10_Cabecera_Detalle_Reportes' },
-    { n: 11, corto: 'S11', titulo: 'Otros frameworks MVC', guia: 'S11_Otros_Frameworks_MVC' }
+    { n: 11, corto: 'S11', titulo: 'Otros frameworks MVC', guia: 'S11_Otros_Frameworks_MVC' },
+    { n: 12, corto: 'S12', titulo: 'Evaluación U2', guia: 'S12_Evaluacion_Unidad_2' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------

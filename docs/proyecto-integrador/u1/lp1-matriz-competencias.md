@@ -24,7 +24,17 @@ Trazabilidad `Competencia → Nivel → Sesión → Criterio de rúbrica → Pes
 | U1 | S5 | Examen práctico: transiciones, animaciones y filtros | 14 | ≥70% en nivel B o superior | Pendiente |
 | U1 | S5 | Examen práctico: interacción con JavaScript | 10.5 | ≥70% en nivel B o superior | Pendiente |
 | U1 | S5 | Examen práctico: organización del código y entrega | 3.5 | ≥70% en nivel B o superior | Pendiente |
-| U2 | S12 | {{CRITERIO}} | {{PESO}} | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Examen: proyecto, capas y modelo | 9 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Examen: DAO y servicio | 15 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Examen: controlador, vistas y CRUD | 15 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Examen: validación y manejo de errores | 12 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Examen: consulta parametrizada y entrega | 9 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación: CRUD con DAO (JDBC y ORM) | 8 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación: validaciones, errores y responsive | 6 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación: objetos relacionados | 6 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación: operación cabecera–detalle atómica | 8 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación: consultas y reportes | 6 | ≥70% en nivel B o superior | Pendiente |
+| U2 | S12 | Sustentación (CG) | 6 | ≥70% en nivel B o superior | Pendiente |
 | U3 | S15 | {{CRITERIO}} | {{PESO}} | ≥70% en nivel B o superior | Pendiente |
 
-Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según lo definido en el [producto U1](lp1-producto.md); las filas de U2 y U3 se completan cuando se publiquen sus guías.
+Los pesos de U1 son porcentajes de la nota del producto U1 (examen práctico 70 % × peso del criterio, Quizizz 30 %), según lo definido en el [producto U1](lp1-producto.md); los de U2, de la nota del producto U2 (examen práctico 60 % × peso del criterio, considerando solo Spring Boot; sustentación 40 % × peso del criterio), según el [producto U2](../u2/lp1-producto.md). Si hubo ruta A en S11, los pesos del examen se reparten 70/30 entre Spring Boot y el otro framework. Las filas de U3 se completan con su guía.
