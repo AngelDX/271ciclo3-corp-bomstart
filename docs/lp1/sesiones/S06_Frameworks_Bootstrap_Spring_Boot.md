@@ -107,10 +107,10 @@ Una **librería** es código que tú llamas cuando lo necesitas. Un **framework*
 
 | Tipo | Qué resuelve | Dónde corre | Ejemplos | En la carrera |
 |---|---|---|---|---|
-| CSS | Rejilla responsive, componentes visuales, utilidades de espaciado y color. | Navegador | Bootstrap, Tailwind CSS, Bulma | Bootstrap con Spring Boot (LP1); Tailwind con Laravel (S11). |
+| CSS | Rejilla responsive, componentes visuales, utilidades de espaciado y color. | Navegador | Bootstrap, Tailwind CSS, Bulma | Bootstrap con Spring Boot (LP1). |
 | Frontend (JavaScript) | Interfaces que se actualizan sin recargar; componentes y estado en el navegador. | Navegador | React, Angular, Vue | Angular (LP2). |
-| Backend | Rutas, controladores, acceso a datos, seguridad, plantillas del servidor. | Servidor | Spring Boot (Java), Laravel (PHP), Django (Python), Express (Node.js) | Spring Boot y Laravel (LP1). |
-| *Full stack* | Combina varios para un flujo completo. | Ambos | TALL: Tailwind + Alpine.js + Laravel + Livewire | Laravel con TALL u otro stack (S11). |
+| Backend | Rutas, controladores, acceso a datos, seguridad, plantillas del servidor. | Servidor | Spring Boot (Java), Laravel (PHP), Django (Python), Express (Node.js) | Spring Boot (LP1); otros, a elección del docente (S11). |
+| *Full stack* | Combina varios para un flujo completo. | Ambos | TALL: Tailwind + Alpine.js + Laravel + Livewire | Otros stacks, a elección del docente (S11). |
 
 *Nota.* Adaptado de la presentación *Frameworks CSS* y de la infografía *Planos y gobernanza* del material del curso.
 
