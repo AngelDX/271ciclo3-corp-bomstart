@@ -20,7 +20,8 @@
     { n: 10, corto: 'S10', titulo: 'Cabecera–detalle y reportes', guia: 'S10_Cabecera_Detalle_Reportes' },
     { n: 11, corto: 'S11', titulo: 'Otros frameworks MVC', guia: 'S11_Otros_Frameworks_MVC' },
     { n: 12, corto: 'S12', titulo: 'Evaluación U2', guia: 'S12_Evaluacion_Unidad_2' },
-    { n: 13, corto: 'S13', titulo: 'Autenticación y sesiones', guia: 'S13_Autenticacion_Sesiones' }
+    { n: 13, corto: 'S13', titulo: 'Autenticación y sesiones', guia: 'S13_Autenticacion_Sesiones' },
+    { n: 14, corto: 'S14', titulo: 'Integración y pruebas', guia: 'S14_Integracion_Pruebas' }
   ];
 
   // ---------- Almacenamiento seguro (localStorage puede estar bloqueado) ----------
