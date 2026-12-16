@@ -90,6 +90,40 @@ La landing debe cumplir todo lo siguiente:
 
 Practica esta secuencia con el temporizador y la lista de verificación del laboratorio interactivo de S5 (sección 3).
 
+### 4.4 Ejemplo resuelto: FreshBox
+
+Así se ve un mockup convertido en landing page. El caso FreshBox (un restaurante) parte de la imagen de escritorio de la izquierda; la versión móvil no venía en el mockup y se diseñó con mobile first.
+
+[🌐 Ver la demo](https://angeldx.github.io/restaurante/){ .md-button .md-button--primary target=_blank } [📦 Ver el código](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-ejemplo-freshbox){ .md-button target=_blank }
+
+**Figura 1. Mockup de partida, resultado en escritorio y resultado en el celular**
+
+<div class="grid" markdown>
+
+![Mockup del caso FreshBox](../img/freshbox-mockup.png){ loading=lazy }
+
+![Landing FreshBox en escritorio, 1280 px](../img/freshbox-escritorio.jpg){ loading=lazy }
+
+![Landing FreshBox en el celular, 375 px](../img/freshbox-movil.jpg){ loading=lazy }
+
+</div>
+
+Recórrelo con la lista de requisitos de 4.2 en la mano:
+
+**Tabla 5. Requisitos del examen en el ejemplo FreshBox**
+
+| Requisito | Cómo lo resuelve FreshBox |
+|---|---|
+| Mobile first | La base del CSS es la versión de celular; `@media (min-width: 721px)` y `@media (min-width: 993px)` agregan las columnas de tablet y escritorio. |
+| Pseudoclases y pseudoelementos | `:hover` y `:focus` en botones y tarjetas, `:nth-child()` en las barras de música; `::after` para el subrayado animado del menú. |
+| Transición y animación | Transiciones en botones y tarjetas; `@keyframes` para la hamburguesa y el tomate que flotan en el hero y para la aparición de los bloques al hacer scroll (`IntersectionObserver`). |
+| Filtro | `backdrop-filter: blur()` en las capas sobre los videos, las ventanas modales y el fondo del visor de imágenes. |
+| JavaScript | Menú hamburguesa, filtro por categorías, buscador, carrito, recetas en modal y visor de imágenes con `<dialog>`. |
+| Fidelidad al mockup | Mismos colores, tipografías, orden de bloques y proporciones que la imagen de partida (los textos se tradujeron al español). |
+
+!!! note "El ejemplo hace más de lo que pide el examen"
+    FreshBox incluye videos, música, carrito y visor de imágenes: no se espera eso en 2 h 30 min. Úsalo para ver **cómo** se organiza el código, no como meta de tamaño. Fíjate también en que la estructura de carpetas del examen es `css/estilos.css`, `js/app.js` e `img/`.
+
 ## 5. Rúbrica de evaluación
 
 La rúbrica del examen práctico y la ponderación con el Quizizz viven en [`lp1-producto.md`](../../proyecto-integrador/u1/lp1-producto.md); no se duplican aquí.
