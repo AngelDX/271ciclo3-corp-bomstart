@@ -8,6 +8,8 @@ import com.upeu.bomstart.services.ReglaNegocioException;
 import com.upeu.bomstart.services.VentaService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -51,11 +53,14 @@ public class VentaController {
     @GetMapping
     public String listar(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
-                         Model model) {
+                         Authentication auth, Model model) {
         LocalDate hoy = LocalDate.now();
         desde = desde != null ? desde : hoy.withDayOfYear(1); // por defecto: desde el 1 de enero
         hasta = hasta != null ? hasta : hoy;
-        List<Venta> lista = ventas.listar(desde, hasta, null);
+        // S14: la consulta depende del usuario activo. ADMIN ve todas; VENDEDOR, solo las suyas.
+        String vendedor = esAdmin(auth) ? null : auth.getName();
+        List<Venta> lista = ventas.listar(desde, hasta, vendedor);
+        model.addAttribute("soloMias", vendedor != null);
         model.addAttribute("ventas", lista);
         model.addAttribute("totalPeriodo", lista.stream().map(Venta::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add));
         model.addAttribute("desde", desde);
@@ -96,9 +101,19 @@ public class VentaController {
 
     /** GET /ventas/{id} → comprobante con cabecera y detalles */
     @GetMapping("/{id}")
-    public String ver(@PathVariable Long id, Model model) {
-        model.addAttribute("venta", ventas.buscar(id));
+    public String ver(@PathVariable Long id, Authentication auth, Model model) {
+        Venta venta = ventas.buscar(id);
+        // S14: sin esta verificación, un vendedor podía ver la venta de otro cambiando el número en la URL
+        // (incidencia INC-02). AccessDeniedException la atiende Spring Security: página 403.
+        if (!esAdmin(auth) && !auth.getName().equals(venta.getVendedor())) {
+            throw new AccessDeniedException("La venta N.° " + id + " es de otro vendedor.");
+        }
+        model.addAttribute("venta", venta);
         return "ventas/detalle";
+    }
+
+    private static boolean esAdmin(Authentication auth) {
+        return auth.getAuthorities().stream().anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
     }
 
     private static DetalleVenta filaVacia() {
