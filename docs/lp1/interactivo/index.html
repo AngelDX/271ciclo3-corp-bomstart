@@ -37,12 +37,10 @@
       <div class="sesiones-grid" id="sesiones-u2"></div>
     </section>
 
-    <section aria-labelledby="t-proximo">
-      <h2 id="t-proximo">Próximamente</h2>
-      <div class="rejilla dos">
-        <div class="tarjeta"><strong>Unidad II · S8 a S12</strong><p class="pista">Validación y errores, objetos relacionados, cabecera–detalle y reportes, otros frameworks MVC.</p></div>
-        <div class="tarjeta"><strong>Unidad III · Proyecto integrador web MVC</strong><p class="pista">Autenticación, autorización, sesiones, integración, pruebas y sustentación.</p></div>
-      </div>
+    <section aria-labelledby="t-u3">
+      <h2 id="t-u3">Unidad III · Proyecto integrador web MVC</h2>
+      <p class="bajada">Autenticación, autorización y sesiones con Spring Security, integración, pruebas automáticas e incidencias. Evaluación: teórico-práctica y sustentación del Sistema Web MVC Empresarial.</p>
+      <div class="sesiones-grid" id="sesiones-u3"></div>
     </section>
 
     <p class="nota">¿Usas la página sin internet? Funciona igual: abre este archivo con doble clic. Todo es HTML, CSS y JavaScript nativos: nada se descarga de internet.</p>
@@ -65,10 +63,19 @@
       4: 'Ciclo de vida de un envío, inspector de FormData, estados de carga y error, resúmenes con reduce.',
       5: 'Simulador del examen de 2 h 30 min con lista de verificación, autoevaluación con la rúbrica y simulacro estilo Quizizz.',
       6: 'Mapa de frameworks, nativo frente a Bootstrap, viaje por Spring MVC con DAO JDBC o JPA, Initializr y simulador de Thymeleaf.',
-      7: 'Simulador del CRUD por capas con JDBC o JPA, F5 con y sin PRG, data binding de th:field y GET frente a POST.'
+      7: 'Simulador del CRUD por capas con JDBC o JPA, F5 con y sin PRG, data binding de th:field y GET frente a POST.',
+      8: 'Cuatro filtros de validación, anotaciones de Bean Validation, quién atiende cada error y viaje de un 404 por @ControllerAdvice.',
+      9: 'De claves foráneas a objetos, alias del JOIN, del combo al objeto y simulador de reglas de asociación.',
+      10: 'Venta en una transacción con y sin rollback, carrera de dos vendedores por el stock, índices del formulario compuesto y GROUP BY paso a paso.',
+      11: 'Una petición en cualquier framework MVC, comparador de cinco frameworks, reto de capas y stacks.',
+      12: 'Sorteo del caso del banco de tablas, cronómetro de 3 horas, lista de verificación, autoevaluación y preguntas de sustentación.',
+      13: 'Recorrido de un inicio de sesión, simulador de reglas por rol, orden y CSRF, y hash con sal.',
+      14: 'Ataques como vendedor antes y después, severidad de incidencias y ejecución de las pruebas automáticas.',
+      15: 'Simulacro teórico-práctico de S13-S14, ensayo cronometrado de la sustentación y autoevaluación con la rúbrica.',
+      16: 'El camino del curso, retos sorteados de la evaluación final y armado de la reflexión final.'
     };
     LP1.SESIONES.forEach(function (s) {
-      var cont = document.getElementById(s.n <= 5 ? 'sesiones' : 'sesiones-u2');
+      var cont = document.getElementById(s.n <= 5 ? 'sesiones' : (s.n <= 12 ? 'sesiones-u2' : 'sesiones-u3'));
       var pct = LP1.progreso.porcentaje(s.n);
       var a = LP1.el('a', { class: 'sesion-card', href: 's' + LP1.nn(s.n) + '/index.html' });
       a.innerHTML = '<div class="tarjeta"><small>Sesión ' + s.n + '</small><h3 style="margin:.2rem 0 .4rem">' + s.titulo + '</h3><p class="pista" style="margin:0">' + RES[s.n] + '</p><div class="barra-progreso" aria-label="Avance ' + pct + ' %"><span style="width:' + pct + '%"></span></div><small>' + pct + ' % completado</small></div>';

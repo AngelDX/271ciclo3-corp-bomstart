@@ -10,7 +10,7 @@
     .caja-venta td select, .caja-venta td input { font: inherit; padding: .3rem .45rem; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); width: 100%; }
     .caja-venta td input { max-width: 90px; }
     .caja-venta tr.falta td { background: rgba(194,54,43,.08); }
-    .registro { font: .75rem/1.55 var(--mono); background: #0b1020; color: #d6deeb; border-radius: 10px; padding: .6rem; max-height: 320px; overflow-y: auto; }
+    .registro { font: .75rem/1.55 var(--mono); background: #0b1020; color: #d6deeb; border-radius: 10px; padding: .6rem; min-height: 220px; max-height: 360px; overflow-y: auto; }
     .registro div { padding: .08rem 0; }
     .registro .tx { color: #c792ea; } .registro .sql { color: #f78c6c; } .registro .ok { color: #addb67; } .registro .err { color: #ff5370; } .registro .nota-l { color: #7f8ba3; }
     .stock-chip { display: inline-block; min-width: 2.4em; text-align: center; border-radius: 6px; padding: .05rem .35rem; font: 700 .8rem var(--mono); background: var(--marca-suave); transition: background .4s; }
@@ -224,6 +224,7 @@
       nota.innerHTML = 'Venta N.° ' + id + ' por ' + soles(total) + '. ' + (filas.length !== orden.length ? 'Las líneas del mismo producto se juntaron en una sola. ' : '') + 'Los precios salieron de la base de datos, no del formulario.';
     });
     reiniciarBD(); filas = [{ id: 6, cant: 2 }, { id: 4, cant: 3 }]; pintarFilas();
+    linea('-- Aquí verás cada sentencia SQL que ejecuta registrar().', 'nota-l');
 
     // ================= 2. Carrera =================
     var modo = 'leer';

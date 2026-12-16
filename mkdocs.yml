@@ -95,14 +95,14 @@ nav:
       - "II. Desarrollo de Aplicaciones Web MVC":
           - "S6 - Frameworks, Bootstrap y Spring Boot MVC": lp1/sesiones/S06_Frameworks_Bootstrap_Spring_Boot.md
           - "S7 - Modelo, DAO y CRUD Web MVC": lp1/sesiones/S07_CRUD_DAO_Spring_Boot.md
-          - "S8 - {{TEMA_S8}}": lp1/sesiones/S08_Tema.md
-          - "S9 - {{TEMA_S9}}": lp1/sesiones/S09_Tema.md
-          - "S10 - {{TEMA_S10}}": lp1/sesiones/S10_Tema.md
-          - "S11 - {{TEMA_S11}}": lp1/sesiones/S11_Tema.md
+          - "S8 - Validación y manejo de errores": lp1/sesiones/S08_Validacion_Errores.md
+          - "S9 - Objetos relacionados": lp1/sesiones/S09_Objetos_Relacionados.md
+          - "S10 - Cabecera–detalle, consultas y reportes": lp1/sesiones/S10_Cabecera_Detalle_Reportes.md
+          - "S11 - Otros frameworks MVC y stacks": lp1/sesiones/S11_Otros_Frameworks_MVC.md
           - "S12 - Evaluación de la Unidad II": lp1/sesiones/S12_Evaluacion_Unidad_2.md
       - "III. Proyecto Integrador Web MVC":
-          - "S13 - {{TEMA_S13}}": lp1/sesiones/S13_Tema.md
-          - "S14 - {{TEMA_S14}}": lp1/sesiones/S14_Tema.md
+          - "S13 - Autenticación, autorización y sesiones": lp1/sesiones/S13_Autenticacion_Sesiones.md
+          - "S14 - Integración, pruebas y refinamiento": lp1/sesiones/S14_Integracion_Pruebas.md
           - "S15 - Evaluación de la Unidad III": lp1/sesiones/S15_Evaluacion_Unidad_3.md
           - "S16 - Continuación de la evaluación de la Unidad III": lp1/sesiones/S16_Continuacion_Evaluacion.md
 

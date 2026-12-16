@@ -40,18 +40,15 @@ Producto U2: Aplicación Web MVC con persistencia mediante DAO (JDBC y ORM), CRU
 
 Resultado esperado U2: desarrolla una aplicación web MVC empresarial aplicando estructura por capas, JDBC, DAO, CRUD, validaciones, manejo de errores, presentación web, objetos relacionados, operaciones del dominio con cabecera–detalle, consultas y reportes.
 
-!!! info "En preparación"
-    S6 y S7 están listas. Las siguientes guías siguen con **Spring Boot + Thymeleaf + Bootstrap + DAO (JDBC y JPA) + MySQL** en detalle; al cierre de la unidad, **otros frameworks MVC y stacks** a elección del docente.
-
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
 | [S6](sesiones/S06_Frameworks_Bootstrap_Spring_Boot.md) | Arquitectura de aplicaciones Web MVC y acceso inicial a datos | Landing Bootstrap, proyecto Spring Boot | Frameworks CSS, frontend y backend; landing con Bootstrap; proyecto por capas, perfiles, DAO con JDBC y JPA, `/estado` y primer listado. |
 | [S7](sesiones/S07_CRUD_DAO_Spring_Boot.md) | Modelo, DAO y CRUD Web MVC | Productos | CRUD completo con el DAO en JDBC y JPA, formulario Thymeleaf, PRG, mensajes flash y pruebas de contrato. |
-| S8 | Validación, manejo de errores y presentación del CRUD MVC | Productos | Validación en el servidor, errores controlados, layout reutilizable. |
-| S9 | Gestión de objetos relacionados en aplicaciones MVC | Categorías | Asociación, selección en formularios y reglas de asociación. |
-| S10 | Operaciones del dominio con cabecera–detalle, consultas y reportes | Ventas, reportes | Venta con detalle, cálculos, existencias y registro atómico; reporte de ventas con filtros y totales. |
-| S11 | Otros frameworks MVC y stacks para aplicaciones web | Otro framework | Arquitectura MVC en otros frameworks y stacks (Laravel TALL, Django, ASP.NET Core MVC, Rails, Express); el docente elige cuál desarrolla o profundiza en Spring Boot. |
-| S12 | Evaluación de la Unidad II | Producto U2 | Examen práctico de 3 horas: CRUD de una tabla asignada, en Spring Boot y, si se trabajó en S11, en otro framework MVC. |
+| [S8](sesiones/S08_Validacion_Errores.md) | Validación, manejo de errores y presentación del CRUD MVC | Productos | Bean Validation con errores por campo, reglas de negocio en el servicio, `@ControllerAdvice` con páginas 404 y 409, layout reutilizable. |
+| [S9](sesiones/S09_Objetos_Relacionados.md) | Gestión de objetos relacionados en aplicaciones MVC | Categorías | `@ManyToOne`, JOIN en JDBC, combo en el formulario, filtro por categoría y reglas de asociación. |
+| [S10](sesiones/S10_Cabecera_Detalle_Reportes.md) | Operaciones del dominio con cabecera–detalle, consultas y reportes | Ventas, reportes | Venta con detalle, cálculos, existencias y registro atómico con `@Transactional`; reporte de ventas con filtros, totales y `GROUP BY` (SQL y JPQL). |
+| [S11](sesiones/S11_Otros_Frameworks_MVC.md) | Otros frameworks MVC y stacks para aplicaciones web | Otro framework | Arquitectura MVC en otros frameworks y stacks (Laravel TALL, Django, ASP.NET Core MVC, Rails, Express); el docente elige cuál desarrolla o profundiza en Spring Boot. |
+| [S12](sesiones/S12_Evaluacion_Unidad_2.md) | Evaluación de la Unidad II | Producto U2 | Examen práctico de 3 horas: CRUD de una tabla asignada (banco de 20), en Spring Boot y, si se trabajó en S11, en otro framework MVC; sustentación de la aplicación del equipo. |
 
 ### U3: Proyecto Integrador Web MVC
 
@@ -61,10 +58,10 @@ Resultado esperado U3: integra autenticación, autorización, sesiones, módulos
 
 | Sesión | Tema (sílabo) | Módulo que se toca | Trabajo principal |
 |---|---|---|---|
-| S13 | Autenticación, autorización y gestión de sesiones | Seguridad | Usuarios, hash de contraseñas, roles y rutas protegidas. |
-| S14 | Integración, pruebas y refinamiento del sistema | Todo el sistema | Pruebas de flujos completos, incidencias y correcciones. |
-| S15 | Evaluación de la Unidad III | Producto U3 | Evaluación teórico-práctica y sustentación. |
-| S16 | Continuación de la evaluación de la Unidad III | Producto U3 | Evaluación final individual y sustentaciones pendientes. |
+| [S13](sesiones/S13_Autenticacion_Sesiones.md) | Autenticación, autorización y gestión de sesiones | Seguridad, usuarios | Spring Security, usuarios con hash BCrypt mediante el DAO, roles ADMIN y VENDEDOR, login propio, 403, CSRF, sesión que expira, navegación según permisos. |
+| [S14](sesiones/S14_Integracion_Pruebas.md) | Integración, pruebas y refinamiento del sistema | Todo el sistema | Consultas y registros protegidos según el usuario, pruebas con MockMvc y Spring Security Test, registro de incidencias, versión candidata. |
+| [S15](sesiones/S15_Evaluacion_Unidad_3.md) | Evaluación de la Unidad III | Producto U3 | Evaluación teórico-práctica (S13-S14) y sustentación del Sistema Web MVC Empresarial. |
+| [S16](sesiones/S16_Continuacion_Evaluacion.md) | Continuación de la evaluación de la Unidad III | Producto U3 | Evaluación final individual, sustentaciones pendientes, entrega final y cierre del curso. |
 
 ## Arquitectura
 
