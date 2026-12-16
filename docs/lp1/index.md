@@ -50,7 +50,7 @@ Resultado esperado U2: desarrolla una aplicación web MVC empresarial aplicando 
 | S8 | Validación, manejo de errores y presentación del CRUD MVC | Productos | Validación en el servidor, errores controlados, layout reutilizable. |
 | S9 | Gestión de objetos relacionados en aplicaciones MVC | Categorías | Asociación, selección en formularios y reglas de asociación. |
 | S10 | Operaciones del dominio con cabecera–detalle, consultas y reportes | Ventas, reportes | Venta con detalle, cálculos, existencias y registro atómico; reporte de ventas con filtros y totales. |
-| S11 | Otros frameworks MVC y stacks para aplicaciones web | Otro framework | Arquitectura MVC en otros frameworks y stacks (Laravel TALL, Django, ASP.NET Core MVC, Rails, Express); el docente elige cuál desarrolla. Por defecto: el CRUD de BomStart con Laravel, Tailwind y Livewire. |
+| S11 | Otros frameworks MVC y stacks para aplicaciones web | Otro framework | Arquitectura MVC en otros frameworks y stacks (Laravel TALL, Django, ASP.NET Core MVC, Rails, Express); el docente elige cuál desarrolla. |
 | S12 | Evaluación de la Unidad II | Producto U2 | Examen práctico de 3 horas: CRUD de una tabla asignada, en Spring Boot y en el framework de S11 (Laravel por defecto). |
 
 ### U3: Proyecto Integrador Web MVC
