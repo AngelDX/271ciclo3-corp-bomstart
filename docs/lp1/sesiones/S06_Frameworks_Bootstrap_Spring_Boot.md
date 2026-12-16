@@ -69,7 +69,7 @@ Una distribuidora (caso hipotético) tenía un sistema web hecho sin framework p
 
 ```mermaid
 flowchart TB
-    A["S6: Proyecto MVC y primer listado"] --> B["S7: CRUD con DAO"] --> C["S8: Validación y errores"] --> D["S9: Objetos relacionados"] --> E["S10: Cabecera–detalle"] --> F["S11: Consultas, reportes y Laravel TALL"] --> G["S12: Evaluación U2"]
+    A["S6: Proyecto MVC y primer listado"] --> B["S7: CRUD con DAO"] --> C["S8: Validación y errores"] --> D["S9: Objetos relacionados"] --> E["S10: Cabecera–detalle y reportes"] --> F["S11: Otros frameworks MVC"] --> G["S12: Evaluación U2"]
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#111;
     classDef today fill:#ffe08a,stroke:#9a6b00,stroke-width:2px,color:#111;
     class A today;
@@ -110,7 +110,7 @@ Una **librería** es código que tú llamas cuando lo necesitas. Un **framework*
 | CSS | Rejilla responsive, componentes visuales, utilidades de espaciado y color. | Navegador | Bootstrap, Tailwind CSS, Bulma | Bootstrap con Spring Boot (LP1); Tailwind con Laravel (S11). |
 | Frontend (JavaScript) | Interfaces que se actualizan sin recargar; componentes y estado en el navegador. | Navegador | React, Angular, Vue | Angular (LP2). |
 | Backend | Rutas, controladores, acceso a datos, seguridad, plantillas del servidor. | Servidor | Spring Boot (Java), Laravel (PHP), Django (Python), Express (Node.js) | Spring Boot y Laravel (LP1). |
-| *Full stack* | Combina varios para un flujo completo. | Ambos | TALL: Tailwind + Alpine.js + Laravel + Livewire | Laravel con TALL (S11). |
+| *Full stack* | Combina varios para un flujo completo. | Ambos | TALL: Tailwind + Alpine.js + Laravel + Livewire | Laravel con TALL u otro stack (S11). |
 
 *Nota.* Adaptado de la presentación *Frameworks CSS* y de la infografía *Planos y gobernanza* del material del curso.
 

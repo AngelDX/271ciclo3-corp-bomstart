@@ -101,7 +101,7 @@ La **arquitectura web** es la forma en que se reparten las responsabilidades de 
 | | Cliente (navegador) | Servidor |
 |---|---|---|
 | Qué hace | Pide recursos, dibuja la página, ejecuta JavaScript. | Recibe peticiones, aplica reglas de negocio, consulta datos, responde. |
-| Lenguajes en LP1 | HTML, CSS y JavaScript nativos. | Java (Spring Boot) y, al final, PHP (Laravel). |
+| Lenguajes en LP1 | HTML, CSS y JavaScript nativos. | Java (Spring Boot) y, al final, otro framework MVC (Laravel con PHP, por defecto). |
 | Dónde corre | En el equipo de cada usuario. | En un equipo central (o en la nube). |
 | Puede confiar en... | Lo que le responde el servidor. | Nada de lo que llega del cliente sin validarlo. |
 
