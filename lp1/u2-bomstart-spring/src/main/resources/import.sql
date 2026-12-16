@@ -13,3 +13,20 @@ INSERT INTO productos (codigo, nombre, descripcion, precio, stock, activo, cread
 INSERT INTO productos (codigo, nombre, descripcion, precio, stock, activo, creado, categoria_id) VALUES ('LAC-001', 'Leche evaporada 400 g', 'Leche evaporada entera', 4.30, 36, TRUE, '2027-03-03', 3);
 INSERT INTO productos (codigo, nombre, descripcion, precio, stock, activo, creado, categoria_id) VALUES ('LAC-002', 'Yogur de fresa 1 L', 'Yogur bebible', 7.90, 3, TRUE, '2027-03-04', 3);
 INSERT INTO productos (codigo, nombre, descripcion, precio, stock, activo, creado, categoria_id) VALUES ('LIM-001', 'Detergente 900 g', 'Detergente en polvo', 11.40, 15, TRUE, '2027-03-04', 4);
+-- S10: ventas de ejemplo (cabecera y detalle). El stock de arriba ya descuenta estas ventas.
+INSERT INTO ventas (fecha, cliente, total, vendedor) VALUES ('2027-03-05 10:15:00', 'Cliente varios', 55.20, 'vendedor');
+INSERT INTO ventas (fecha, cliente, total, vendedor) VALUES ('2027-03-05 17:40:00', 'María Quispe', 34.20, 'vendedor');
+INSERT INTO ventas (fecha, cliente, total, vendedor) VALUES ('2027-03-08 09:05:00', 'Bodega San Martín', 130.00, 'admin');
+INSERT INTO ventas (fecha, cliente, total, vendedor) VALUES ('2027-03-10 18:20:00', 'Cliente varios', 26.60, 'vendedor');
+INSERT INTO ventas (fecha, cliente, total, vendedor) VALUES ('2027-03-12 12:00:00', 'José Mamani', 42.10, 'admin');
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (1, 1, 2, 24.90, 49.80);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (1, 4, 3, 1.80, 5.40);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (2, 6, 6, 4.30, 25.80);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (2, 2, 2, 4.20, 8.40);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (3, 1, 4, 24.90, 99.60);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (3, 3, 2, 9.50, 19.00);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (3, 8, 1, 11.40, 11.40);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (4, 4, 6, 1.80, 10.80);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (4, 7, 2, 7.90, 15.80);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (5, 6, 4, 4.30, 17.20);
+INSERT INTO detalle_venta (venta_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (5, 1, 1, 24.90, 24.90);

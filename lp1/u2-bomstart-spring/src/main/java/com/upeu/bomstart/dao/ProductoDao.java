@@ -46,4 +46,14 @@ public interface ProductoDao {
 
     /** Cuántos productos usan la categoría (para no eliminar una categoría en uso). */
     long contarPorCategoria(Long categoriaId);
+
+    // ---- Operaciones del dominio (S10) ----
+
+    /**
+     * Descuenta stock SOLO si alcanza, en una sola sentencia:
+     *   UPDATE productos SET stock = stock - ? WHERE id = ? AND stock >= ?
+     * Devuelve false si no había stock suficiente (no se actualizó ninguna fila).
+     * Así dos ventas simultáneas no pueden dejar el stock en negativo.
+     */
+    boolean descontarStock(Long productoId, int cantidad);
 }

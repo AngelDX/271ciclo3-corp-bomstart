@@ -37,6 +37,12 @@
         <li class="nav-item">
           <a class="nav-link" th:classappend="${activo == 'categorias'} ? 'active'" th:href="@{/categorias}">Categorías</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" th:classappend="${activo == 'ventas'} ? 'active'" th:href="@{/ventas}">Ventas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes/ventas}">Reportes</a>
+        </li>
       </ul>
     </div>
   </div>

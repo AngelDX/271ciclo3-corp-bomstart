@@ -3,6 +3,12 @@ package com.upeu.bomstart;
 import com.upeu.bomstart.models.Categoria;
 import com.upeu.bomstart.models.Producto;
 import com.upeu.bomstart.services.CategoriaService;
+import com.upeu.bomstart.services.ReporteService;
+import com.upeu.bomstart.services.VentaService;
+import com.upeu.bomstart.models.DetalleVenta;
+import com.upeu.bomstart.models.Venta;
+import com.upeu.bomstart.dto.ResumenVentas;
+import org.springframework.transaction.annotation.Propagation;
 import com.upeu.bomstart.services.ProductoService;
 import com.upeu.bomstart.services.RecursoNoEncontradoException;
 import com.upeu.bomstart.services.ReglaNegocioException;
@@ -32,6 +38,32 @@ abstract class ProductoServiceContrato {
 
     @Autowired
     CategoriaService categorias;
+
+    @Autowired
+    VentaService ventas;
+
+    @Autowired
+    ReporteService reportes;
+
+    private static final java.time.LocalDate MARZO_1 = java.time.LocalDate.of(2027, 3, 1);
+    private static final java.time.LocalDate MARZO_31 = java.time.LocalDate.of(2027, 3, 31);
+    private static final java.time.LocalDate SIEMPRE_DESDE = java.time.LocalDate.of(2000, 1, 1);
+    private static final java.time.LocalDate SIEMPRE_HASTA = java.time.LocalDate.of(2100, 1, 1);
+
+    /** Una venta como la arma el formulario: solo ids de producto y cantidades. */
+    private Venta venta(long[][] lineas) {
+        Venta v = new Venta();
+        v.setCliente("Cliente de prueba");
+        for (long[] l : lineas) {
+            DetalleVenta d = new DetalleVenta();
+            Producto p = new Producto();
+            p.setId(l[0]);
+            d.setProducto(p);
+            d.setCantidad((int) l[1]);
+            v.getDetalles().add(d);
+        }
+        return v;
+    }
 
     private Producto nuevo(String codigo) {
         Producto p = new Producto();
@@ -155,6 +187,70 @@ abstract class ProductoServiceContrato {
         Categoria c = new Categoria();
         c.setNombre("bebidas");
         assertThatThrownBy(() -> categorias.guardar(c)).isInstanceOf(ReglaNegocioException.class);
+    }
+
+    // ---------------------------------------------------------------- cabecera–detalle y reportes (S10)
+
+    @Test
+    void registraUnaVentaCalculaTotalesYDescuentaStock() {
+        // LAC-001 (id 6, S/ 4.30, stock 36) aparece dos veces: se suman; BEB-001 (id 4, S/ 1.80, stock 60)
+        Venta v = ventas.registrar(venta(new long[][]{{6, 2}, {4, 3}, {6, 1}}));
+
+        assertThat(v.getId()).isNotNull();
+        assertThat(v.getTotal()).isEqualByComparingTo("18.30"); // 3 × 4.30 + 3 × 1.80
+        assertThat(servicio.buscar(6L).getStock()).isEqualTo(33);
+        assertThat(servicio.buscar(4L).getStock()).isEqualTo(57);
+
+        Venta leida = ventas.buscar(v.getId());
+        assertThat(leida.getDetalles()).hasSize(2);
+        assertThat(leida.getDetalles().get(0).getPrecioUnitario()).isEqualByComparingTo("4.30");
+    }
+
+    @Test
+    void rechazaUnaVentaVaciaOConProductoInactivo() {
+        assertThatThrownBy(() -> ventas.registrar(venta(new long[][]{})))
+                .isInstanceOf(ReglaNegocioException.class).hasMessageContaining("al menos un producto");
+        assertThatThrownBy(() -> ventas.registrar(venta(new long[][]{{5, 1}}))) // BEB-002 inactivo
+                .isInstanceOf(ReglaNegocioException.class).hasMessageContaining("inactivo");
+    }
+
+    /**
+     * Atomicidad: la primera línea sí tiene stock, la segunda no. Se debe deshacer TODO.
+     * Esta prueba corre fuera de la transacción de la prueba (NOT_SUPPORTED) para que el
+     * rollback lo haga el servicio, como en la aplicación real.
+     */
+    @Test
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    void siUnaLineaNoTieneStockNoSeGuardaNadaDeLaVenta() {
+        int ventasAntes = ventas.listar(SIEMPRE_DESDE, SIEMPRE_HASTA, null).size();
+        // ABR-003 (id 3) tiene 4; LAC-002 (id 7) tiene 3 y pedimos 10
+        assertThatThrownBy(() -> ventas.registrar(venta(new long[][]{{3, 1}, {7, 10}})))
+                .isInstanceOf(ReglaNegocioException.class).hasMessageContaining("Stock insuficiente");
+
+        assertThat(servicio.buscar(3L).getStock()).isEqualTo(4);   // el descuento de la línea 1 se deshizo
+        assertThat(ventas.listar(SIEMPRE_DESDE, SIEMPRE_HASTA, null)).hasSize(ventasAntes);
+    }
+
+    @Test
+    void elReporteDeMarzoSumaLasVentasDeEjemplo() {
+        ResumenVentas r = reportes.resumen(MARZO_1, MARZO_31);
+        assertThat(r.ventas()).isEqualTo(5);
+        assertThat(r.unidades()).isEqualTo(33);
+        assertThat(r.total()).isEqualByComparingTo("288.10");
+        assertThat(r.getTicketPromedio()).isEqualByComparingTo("57.62");
+
+        assertThat(reportes.productosMasVendidos(MARZO_1, MARZO_31, 3))
+                .extracting(f -> f.codigo() + ":" + f.unidades())
+                .containsExactly("LAC-001:10", "BEB-001:9", "ABR-001:7");
+
+        assertThat(reportes.ventasPorDia(MARZO_1, MARZO_31)).hasSize(4);
+        assertThat(reportes.ventasPorDia(MARZO_1, MARZO_31).get(0).total()).isEqualByComparingTo("89.40");
+    }
+
+    @Test
+    void filtraVentasPorVendedorYValidaElRango() {
+        assertThat(ventas.listar(MARZO_1, MARZO_31, "admin")).hasSize(2);
+        assertThatThrownBy(() -> ventas.listar(MARZO_31, MARZO_1, null)).isInstanceOf(ReglaNegocioException.class);
     }
 
     @Test

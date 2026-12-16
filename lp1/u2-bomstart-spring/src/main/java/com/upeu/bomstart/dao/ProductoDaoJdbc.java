@@ -153,4 +153,13 @@ public class ProductoDaoJdbc implements ProductoDao {
         Long total = jdbc.queryForObject("SELECT COUNT(*) FROM productos WHERE categoria_id = ?", Long.class, categoriaId);
         return total != null ? total : 0;
     }
+
+    // ---------------------------------------------------------------- operaciones del dominio (S10)
+
+    @Override
+    public boolean descontarStock(Long productoId, int cantidad) {
+        int filas = jdbc.update("UPDATE productos SET stock = stock - ? WHERE id = ? AND stock >= ?",
+                cantidad, productoId, cantidad);
+        return filas == 1;
+    }
 }

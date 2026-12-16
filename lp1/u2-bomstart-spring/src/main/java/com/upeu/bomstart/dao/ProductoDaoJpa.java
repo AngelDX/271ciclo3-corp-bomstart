@@ -83,4 +83,11 @@ public class ProductoDaoJpa implements ProductoDao {
     public long contarPorCategoria(Long categoriaId) {
         return repositorio.countByCategoriaId(categoriaId);
     }
+
+    // ---------------------------------------------------------------- operaciones del dominio (S10)
+
+    @Override
+    public boolean descontarStock(Long productoId, int cantidad) {
+        return repositorio.descontarStock(productoId, cantidad) == 1;
+    }
 }

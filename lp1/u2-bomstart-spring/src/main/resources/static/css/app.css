@@ -32,3 +32,10 @@ main { flex: 1; }
 .error-codigo { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; line-height: 1; margin-bottom: .5rem; letter-spacing: -.04em; }
 .categoria-card { border-top: 4px solid var(--bom-acento); transition: transform .2s ease, box-shadow .2s ease; }
 .categoria-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
+
+/* S10: barras proporcionales del reporte (sin librerías de gráficos) */
+.barra { height: 6px; border-radius: 3px; background: #e9eef3; margin-top: .3rem; overflow: hidden; }
+.barra::after { content: ""; display: block; height: 100%; width: var(--valor, 0%); background: var(--bom-acento); border-radius: inherit; animation: crecer .8s ease both; }
+@keyframes crecer { from { width: 0; } }
+.tabla-detalle tbody tr { transition: background-color .2s ease; }
+@media print { .navbar, footer.bg-dark { display: none !important; } .comprobante { box-shadow: none !important; } }

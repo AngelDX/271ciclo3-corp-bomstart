@@ -2,6 +2,9 @@ package com.upeu.bomstart.repository;
 
 import com.upeu.bomstart.models.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -28,4 +31,13 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     /** S9: SELECT COUNT(*) ... WHERE categoria_id = ? */
     long countByCategoriaId(Long categoriaId);
+
+    /**
+     * S10: actualización en bloque con JPQL. @Modifying indica que no es un SELECT;
+     * devuelve cuántas filas cambió (0 si no alcanzaba el stock).
+     * clearAutomatically: después del UPDATE se limpia el contexto para no leer stock viejo.
+     */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update Producto p set p.stock = p.stock - :cantidad where p.id = :id and p.stock >= :cantidad")
+    int descontarStock(@Param("id") Long id, @Param("cantidad") int cantidad);
 }
