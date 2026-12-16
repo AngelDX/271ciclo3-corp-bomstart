@@ -71,4 +71,16 @@ public class ProductoDaoJpa implements ProductoDao {
     public void eliminar(Long id) {
         repositorio.deleteById(id);
     }
+
+    // ---------------------------------------------------------------- objetos relacionados (S9)
+
+    @Override
+    public List<Producto> listarPorCategoria(Long categoriaId) {
+        return repositorio.findByCategoriaIdOrderByNombre(categoriaId);
+    }
+
+    @Override
+    public long contarPorCategoria(Long categoriaId) {
+        return repositorio.countByCategoriaId(categoriaId);
+    }
 }

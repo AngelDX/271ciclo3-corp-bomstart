@@ -30,3 +30,5 @@ main { flex: 1; }
 /* S8: páginas de error propias */
 .error-caja { max-width: 560px; }
 .error-codigo { font-size: clamp(4rem, 18vw, 7rem); font-weight: 800; line-height: 1; margin-bottom: .5rem; letter-spacing: -.04em; }
+.categoria-card { border-top: 4px solid var(--bom-acento); transition: transform .2s ease, box-shadow .2s ease; }
+.categoria-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }

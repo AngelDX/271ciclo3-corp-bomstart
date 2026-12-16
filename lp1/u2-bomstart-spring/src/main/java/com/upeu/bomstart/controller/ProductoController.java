@@ -1,6 +1,8 @@
 package com.upeu.bomstart.controller;
 
+import com.upeu.bomstart.models.Categoria;
 import com.upeu.bomstart.models.Producto;
+import com.upeu.bomstart.services.CategoriaService;
 import com.upeu.bomstart.services.ProductoService;
 import com.upeu.bomstart.services.ReglaNegocioException;
 import jakarta.validation.Valid;
@@ -12,7 +14,10 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 /**
  * Controlador (la C de MVC): recibe la petición, pide los datos al servicio,
@@ -34,15 +39,35 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class ProductoController {
 
     private final ProductoService servicio;
+    private final CategoriaService categoriaService;
 
-    public ProductoController(ProductoService servicio) {
+    public ProductoController(ProductoService servicio, CategoriaService categoriaService) {
         this.servicio = servicio;
+        this.categoriaService = categoriaService;
     }
 
-    /** GET /productos → templates/productos/listar.html */
+    /**
+     * S9: un método con @ModelAttribute se ejecuta antes de CADA método de este controlador
+     * y pone las categorías en el Model: el formulario las necesita para el select
+     * y el listado para el filtro.
+     */
+    @ModelAttribute("categorias")
+    public List<Categoria> categorias() {
+        return categoriaService.listar();
+    }
+
+    /**
+     * GET /productos              → todos
+     * GET /productos?categoria=2  → solo los de la categoría 2 (S9: navegación entre objetos)
+     */
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("productos", servicio.listar());
+    public String listar(@RequestParam(required = false) Long categoria, Model model) {
+        if (categoria != null) {
+            model.addAttribute("productos", servicio.listarPorCategoria(categoria));
+            model.addAttribute("categoriaActual", categoriaService.buscar(categoria));
+        } else {
+            model.addAttribute("productos", servicio.listar());
+        }
         model.addAttribute("stockBajo", servicio.contarStockBajo());
         return "productos/listar";
     }
@@ -50,7 +75,9 @@ public class ProductoController {
     /** GET /productos/nuevo → formulario con un Producto vacío */
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
-        model.addAttribute("producto", new Producto());
+        Producto producto = new Producto();
+        producto.setCategoria(new Categoria()); // el select usa categoria.id
+        model.addAttribute("producto", producto);
         return "productos/formulario";
     }
 

@@ -1,5 +1,6 @@
 package com.upeu.bomstart.dao;
 
+import com.upeu.bomstart.models.Categoria;
 import com.upeu.bomstart.models.Producto;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -23,7 +24,16 @@ import java.util.Optional;
 @ConditionalOnProperty(name = "bomstart.persistencia", havingValue = "jdbc")
 public class ProductoDaoJdbc implements ProductoDao {
 
-    private static final String COLUMNAS = "id, codigo, nombre, descripcion, precio, stock, activo, creado";
+    /**
+     * S9: cada producto se lee junto con su categoría con un JOIN.
+     * Los alias (c.nombre AS categoria_nombre) evitan que choquen las columnas con el mismo nombre.
+     */
+    private static final String SELECT = """
+            SELECT p.id, p.codigo, p.nombre, p.descripcion, p.precio, p.stock, p.activo, p.creado,
+                   c.id AS categoria_id, c.nombre AS categoria_nombre
+              FROM productos p
+              JOIN categorias c ON c.id = p.categoria_id
+            """;
 
     /** Convierte una fila de la tabla "productos" en un objeto Producto. */
     private static final RowMapper<Producto> MAPEADOR = (fila, numero) -> {
@@ -37,6 +47,9 @@ public class ProductoDaoJdbc implements ProductoDao {
         p.setActivo(fila.getBoolean("activo"));
         Date creado = fila.getDate("creado");
         p.setCreado(creado != null ? creado.toLocalDate() : null);
+        Categoria c = new Categoria(fila.getLong("categoria_id"));
+        c.setNombre(fila.getString("categoria_nombre"));
+        p.setCategoria(c);
         return p;
     };
 
@@ -49,7 +62,7 @@ public class ProductoDaoJdbc implements ProductoDao {
         this.jdbc = jdbc;
         this.insertar = new SimpleJdbcInsert(jdbc)
                 .withTableName("productos")
-                .usingColumns("codigo", "nombre", "descripcion", "precio", "stock", "activo", "creado")
+                .usingColumns("codigo", "nombre", "descripcion", "precio", "stock", "activo", "creado", "categoria_id")
                 .usingGeneratedKeyColumns("id");
     }
 
@@ -57,7 +70,7 @@ public class ProductoDaoJdbc implements ProductoDao {
 
     @Override
     public List<Producto> listar() {
-        return jdbc.query("SELECT " + COLUMNAS + " FROM productos ORDER BY nombre", MAPEADOR);
+        return jdbc.query(SELECT + " ORDER BY p.nombre", MAPEADOR);
     }
 
     @Override
@@ -84,7 +97,7 @@ public class ProductoDaoJdbc implements ProductoDao {
     @Override
     public Optional<Producto> buscarPorId(Long id) {
         // query devuelve una lista (vacía si no hay fila); así evitamos la excepción de queryForObject
-        List<Producto> filas = jdbc.query("SELECT " + COLUMNAS + " FROM productos WHERE id = ?", MAPEADOR, id);
+        List<Producto> filas = jdbc.query(SELECT + " WHERE p.id = ?", MAPEADOR, id);
         return filas.stream().findFirst();
     }
 
@@ -108,16 +121,17 @@ public class ProductoDaoJdbc implements ProductoDao {
             valores.put("stock", p.getStock());
             valores.put("activo", p.getActivo());
             valores.put("creado", p.getCreado() != null ? Date.valueOf(p.getCreado()) : null);
+            valores.put("categoria_id", p.getCategoria().getId());
             Number id = insertar.executeAndReturnKey(valores);
             p.setId(id.longValue());
         } else {
             // UPDATE: no se cambia la fecha de registro
             jdbc.update("""
                     UPDATE productos
-                       SET codigo = ?, nombre = ?, descripcion = ?, precio = ?, stock = ?, activo = ?
+                       SET codigo = ?, nombre = ?, descripcion = ?, precio = ?, stock = ?, activo = ?, categoria_id = ?
                      WHERE id = ?""",
                     p.getCodigo(), p.getNombre(), p.getDescripcion(), p.getPrecio(),
-                    p.getStock(), p.getActivo(), p.getId());
+                    p.getStock(), p.getActivo(), p.getCategoria().getId(), p.getId());
         }
         return p;
     }
@@ -125,5 +139,18 @@ public class ProductoDaoJdbc implements ProductoDao {
     @Override
     public void eliminar(Long id) {
         jdbc.update("DELETE FROM productos WHERE id = ?", id);
+    }
+
+    // ---------------------------------------------------------------- objetos relacionados (S9)
+
+    @Override
+    public List<Producto> listarPorCategoria(Long categoriaId) {
+        return jdbc.query(SELECT + " WHERE p.categoria_id = ? ORDER BY p.nombre", MAPEADOR, categoriaId);
+    }
+
+    @Override
+    public long contarPorCategoria(Long categoriaId) {
+        Long total = jdbc.queryForObject("SELECT COUNT(*) FROM productos WHERE categoria_id = ?", Long.class, categoriaId);
+        return total != null ? total : 0;
     }
 }

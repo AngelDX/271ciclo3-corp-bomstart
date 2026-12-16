@@ -1,6 +1,8 @@
 package com.upeu.bomstart.services;
 
+import com.upeu.bomstart.dao.CategoriaDao;
 import com.upeu.bomstart.dao.ProductoDao;
+import com.upeu.bomstart.models.Categoria;
 import com.upeu.bomstart.models.Producto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,9 +25,11 @@ public class ProductoServiceImpl implements ProductoService {
     private static final int STOCK_MINIMO = 5;
 
     private final ProductoDao dao;
+    private final CategoriaDao categoriaDao;
 
-    public ProductoServiceImpl(ProductoDao dao) {
+    public ProductoServiceImpl(ProductoDao dao, CategoriaDao categoriaDao) {
         this.dao = dao;
+        this.categoriaDao = categoriaDao;
     }
 
     // ---------------------------------------------------------------- consultas (S6)
@@ -74,6 +78,7 @@ public class ProductoServiceImpl implements ProductoService {
             Producto actual = buscar(p.getId());    // ¿existe lo que se quiere editar?
             p.setCreado(actual.getCreado());        // la fecha de registro no se edita
         }
+        p.setCategoria(categoriaValida(p.getCategoria()));   // S9: la asociación debe existir
         if (dao.existeCodigo(p.getCodigo(), p.getId())) {
             throw new ReglaNegocioException("codigo", "El código " + p.getCodigo() + " ya está registrado en otro producto.");
         }
@@ -90,5 +95,26 @@ public class ProductoServiceImpl implements ProductoService {
     public void eliminar(Long id) {
         buscar(id); // lanza RecursoNoEncontradoException si no existe
         dao.eliminar(id);
+    }
+
+    // ---------------------------------------------------------------- objetos relacionados (S9)
+
+    @Override
+    public List<Producto> listarPorCategoria(Long categoriaId) {
+        categoriaDao.buscarPorId(categoriaId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoría con id " + categoriaId + "."));
+        return dao.listarPorCategoria(categoriaId);
+    }
+
+    /**
+     * Regla de asociación: todo producto pertenece a una categoría que existe.
+     * Del formulario llega solo el id (categoria.id); aquí se reemplaza por la categoría completa.
+     */
+    private Categoria categoriaValida(Categoria elegida) {
+        if (elegida == null || elegida.getId() == null) {
+            throw new ReglaNegocioException("categoria", "Elige una categoría.");
+        }
+        return categoriaDao.buscarPorId(elegida.getId())
+                .orElseThrow(() -> new ReglaNegocioException("categoria", "La categoría elegida ya no existe."));
     }
 }

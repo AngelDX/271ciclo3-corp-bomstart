@@ -10,15 +10,28 @@
 <main class="container py-4">
   <div class="card shadow-sm">
     <div class="card-header bg-bom text-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
-      <h1 class="h4 mb-0"><i class="bi bi-box-seam"></i> Productos</h1>
+      <h1 class="h4 mb-0"><i class="bi bi-box-seam"></i> Productos
+        <small th:if="${categoriaActual}" class="fs-6 fw-normal" th:text="'· ' + ${categoriaActual.nombre}">· Abarrotes</small></h1>
       <a th:href="@{/productos/nuevo}" href="formulario.html" class="btn btn-warning btn-sm"><i class="bi bi-plus-lg"></i> Nuevo producto</a>
     </div>
     <div class="card-body">
       <div th:replace="~{fragments/layout :: alertas}"></div>
-      <p class="text-secondary">
-        <span th:text="${#lists.size(productos)}">8</span> productos ·
-        <span class="text-danger fw-semibold" th:text="${stockBajo} + ' con stock bajo'">3 con stock bajo</span>
-      </p>
+      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <p class="text-secondary mb-0">
+          <span th:text="${#lists.size(productos)}">8</span> productos ·
+          <span class="text-danger fw-semibold" th:text="${stockBajo} + ' con stock bajo'">3 con stock bajo</span>
+        </p>
+        <!-- S9: filtro por categoría. Es un formulario GET: la categoría viaja en la URL (?categoria=2) -->
+        <form th:action="@{/productos}" method="get" class="d-flex gap-2" role="search">
+          <label for="filtro-categoria" class="visually-hidden">Categoría</label>
+          <select id="filtro-categoria" name="categoria" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">Todas las categorías</option>
+            <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"
+                    th:selected="${categoriaActual != null and categoriaActual.id == c.id}">Abarrotes</option>
+          </select>
+          <noscript><button class="btn btn-sm btn-outline-primary">Filtrar</button></noscript>
+        </form>
+      </div>
 
       <div class="table-responsive">
         <table class="table table-hover align-middle">
@@ -26,6 +39,7 @@
           <tr>
             <th scope="col">Código</th>
             <th scope="col">Nombre</th>
+            <th scope="col">Categoría</th>
             <th scope="col" class="text-end">Precio</th>
             <th scope="col" class="text-end">Stock</th>
             <th scope="col">Estado</th>
@@ -41,6 +55,8 @@
               <span th:text="${p.nombre}">Arroz superior 5 kg</span>
               <br><small class="text-secondary" th:text="${p.descripcion}">Arroz extra</small>
             </td>
+            <td><a class="badge rounded-pill text-bg-light text-decoration-none border"
+                   th:href="@{/productos(categoria=${p.categoria.id})}" th:text="${p.categoria.nombre}">Abarrotes</a></td>
             <td class="text-end text-nowrap" th:text="'S/ ' + ${#numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">S/ 24.90</td>
             <td class="text-end" th:classappend="${p.stockBajo} ? 'text-danger fw-bold'">
               <span th:text="${p.stock}">18</span>
@@ -66,7 +82,7 @@
             </td>
           </tr>
           <tr th:if="${#lists.isEmpty(productos)}">
-            <td colspan="7" class="text-center text-secondary">No hay productos registrados.</td>
+            <td colspan="8" class="text-center text-secondary">No hay productos registrados.</td>
           </tr>
           </tbody>
         </table>
@@ -75,24 +91,8 @@
   </div>
 </main>
 
-<!-- Un solo modal para todas las filas. El formulario usa POST: eliminar nunca va por GET. -->
-<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <form class="modal-content" method="post" action="#" data-form-eliminar>
-      <div class="modal-header">
-        <h2 class="modal-title h5" id="tituloEliminar"><i class="bi bi-trash text-danger"></i> Eliminar producto</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-      </div>
-      <div class="modal-body">
-        ¿Seguro que quieres eliminar <strong data-nombre-eliminar>este producto</strong>? Esta acción no se puede deshacer.
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-      </div>
-    </form>
-  </div>
-</div>
+<!-- Un solo modal para todas las filas (fragmento reutilizable del layout) -->
+<div th:replace="~{fragments/layout :: modalEliminar('producto')}"></div>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>

@@ -29,4 +29,9 @@ public interface ProductoService {
 
     /** Elimina el producto o lanza RecursoNoEncontradoException. */
     void eliminar(Long id);
+
+    // ---- Objetos relacionados (S9) ----
+
+    /** Productos de una categoría (la categoría debe existir). */
+    List<Producto> listarPorCategoria(Long categoriaId);
 }

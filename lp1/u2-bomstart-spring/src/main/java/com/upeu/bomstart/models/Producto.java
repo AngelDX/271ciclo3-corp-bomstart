@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
@@ -73,6 +75,17 @@ public class Producto {
     private Boolean activo = true;
 
     private LocalDate creado;
+
+    /**
+     * S9: asociación muchos a uno. En la tabla productos es la columna categoria_id (llave foránea).
+     * En el formulario llega solo el id (name="categoria.id"); el servicio carga la categoría completa.
+     * @ManyToOne carga la categoría junto con el producto (EAGER por defecto), por eso la vista
+     * puede mostrar p.categoria.nombre.
+     */
+    @NotNull(message = "Elige una categoría.")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria;
 
     /** Regla de negocio pequeña: el stock está bajo si hay menos de 5 unidades. */
     public boolean isStockBajo() {

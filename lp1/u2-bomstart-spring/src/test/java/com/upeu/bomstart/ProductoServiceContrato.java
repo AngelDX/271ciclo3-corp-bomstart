@@ -1,6 +1,8 @@
 package com.upeu.bomstart;
 
+import com.upeu.bomstart.models.Categoria;
 import com.upeu.bomstart.models.Producto;
+import com.upeu.bomstart.services.CategoriaService;
 import com.upeu.bomstart.services.ProductoService;
 import com.upeu.bomstart.services.RecursoNoEncontradoException;
 import com.upeu.bomstart.services.ReglaNegocioException;
@@ -28,6 +30,9 @@ abstract class ProductoServiceContrato {
     @Autowired
     ProductoService servicio;
 
+    @Autowired
+    CategoriaService categorias;
+
     private Producto nuevo(String codigo) {
         Producto p = new Producto();
         p.setCodigo(codigo);
@@ -35,6 +40,7 @@ abstract class ProductoServiceContrato {
         p.setPrecio(new BigDecimal("3.80"));
         p.setStock(25);
         p.setActivo(true);
+        p.setCategoria(new Categoria(1L)); // S9: del formulario llega solo el id
         return p;
     }
 
@@ -108,6 +114,47 @@ abstract class ProductoServiceContrato {
 
         assertThat(servicio.contar()).isEqualTo(7);
         assertThatThrownBy(() -> servicio.buscar(id)).isInstanceOf(RecursoNoEncontradoException.class);
+    }
+
+    // ---------------------------------------------------------------- objetos relacionados (S9)
+
+    @Test
+    void cadaProductoTraeSuCategoria() {
+        Producto aceite = servicio.listar().get(0);
+        assertThat(aceite.getCategoria().getNombre()).isEqualTo("Abarrotes");
+        assertThat(servicio.listarPorCategoria(3L)).extracting(Producto::getCodigo).containsExactly("LAC-001", "LAC-002");
+    }
+
+    @Test
+    void elServicioCargaLaCategoriaCompletaAlGuardar() {
+        Producto guardado = servicio.guardar(nuevo("ABR-010"));
+        assertThat(guardado.getCategoria().getNombre()).isEqualTo("Abarrotes");
+    }
+
+    @Test
+    void rechazaUnProductoSinCategoriaOConCategoriaInexistente() {
+        Producto sin = nuevo("ABR-011");
+        sin.setCategoria(new Categoria());
+        assertThatThrownBy(() -> servicio.guardar(sin)).isInstanceOf(ReglaNegocioException.class).hasMessageContaining("Elige");
+
+        Producto otra = nuevo("ABR-012");
+        otra.setCategoria(new Categoria(99L));
+        assertThatThrownBy(() -> servicio.guardar(otra)).isInstanceOf(ReglaNegocioException.class).hasMessageContaining("ya no existe");
+    }
+
+    @Test
+    void noEliminaUnaCategoriaConProductosPeroSiUnaVacia() {
+        assertThatThrownBy(() -> categorias.eliminar(1L))
+                .isInstanceOf(ReglaNegocioException.class).hasMessageContaining("tiene 3 productos");
+        categorias.eliminar(5L); // Snacks no tiene productos
+        assertThat(categorias.listar()).hasSize(4);
+    }
+
+    @Test
+    void elNombreDeCategoriaEsUnicoSinImportarMayusculas() {
+        Categoria c = new Categoria();
+        c.setNombre("bebidas");
+        assertThatThrownBy(() -> categorias.guardar(c)).isInstanceOf(ReglaNegocioException.class);
     }
 
     @Test

@@ -38,4 +38,12 @@ public interface ProductoDao {
     Producto guardar(Producto producto);
 
     void eliminar(Long id);
+
+    // ---- Objetos relacionados (S9) ----
+
+    /** Productos de una categoría, ordenados por nombre. */
+    List<Producto> listarPorCategoria(Long categoriaId);
+
+    /** Cuántos productos usan la categoría (para no eliminar una categoría en uso). */
+    long contarPorCategoria(Long categoriaId);
 }
