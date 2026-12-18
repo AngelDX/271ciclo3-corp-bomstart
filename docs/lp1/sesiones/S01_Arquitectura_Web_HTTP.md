@@ -2,7 +2,7 @@
 
 *Por: Angel Rosendo Condori Coaquira - 2027*
 
-[🧩 Abrir los laboratorios interactivos de S1](../interactivo/s01/index.html){ .md-button .md-button--primary target=_blank } [📦 Código de ejemplo BomStart](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-bomstart-web){ .md-button target=_blank }
+[🧩 Abrir los laboratorios interactivos de S1](../interactivo/s01/index.html){ .md-button .md-button--primary target=_blank }
 
 ## 1. Introducción
 
