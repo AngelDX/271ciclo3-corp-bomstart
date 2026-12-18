@@ -4,7 +4,7 @@ Construye, por incrementos, un **sistema web MVC empresarial**: primero la inter
 
 **Repositorio:** [upeu271/271ciclo3-corp-bomstart](https://github.com/upeu271/271ciclo3-corp-bomstart)
 
-[🧩 Laboratorios interactivos](interactivo/index.html){ .md-button .md-button--primary target=_blank } [📦 Código de ejemplo de la Unidad 1](https://github.com/upeu271/271ciclo3-corp-bomstart/tree/main/lp1/u1-bomstart-web){ .md-button target=_blank }
+[🧩 Laboratorios interactivos](interactivo/index.html){ .md-button .md-button--primary target=_blank }
 
 ## Producto del curso
 
